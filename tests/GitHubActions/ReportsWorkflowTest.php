@@ -31,6 +31,58 @@ final class ReportsWorkflowTest extends TestCase
      * @return void
      */
     #[Test]
+    public function nativeReportsWillResolveOneSelectedTemplateForVersionAndAssetVerification(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports-native.yml');
+        $steps = $workflow['jobs']['reports']['steps'];
+        $wrapper = Yaml::parseFile(__DIR__ . '/../../resources/github-actions-optional/reports-native.yml');
+        $job = $wrapper['jobs']['reports'];
+        $setup = $this->findStep($steps, 'Setup PHP and plugin-free dependencies');
+
+        self::assertStringEndsWith('@v' . $job['with']['dev-tools-version'], $job['uses']);
+        self::assertSame('${{ vars.DEV_TOOLS_SHA256 }}', $job['with']['dev-tools-sha256']);
+        self::assertSame('${{ inputs.dev-tools-sha256 }}', $setup['with']['dev-tools-sha256']);
+
+        self::assertStringContainsString(
+            'resolve-report-template.php',
+            $this->findStep($steps, 'Verify selected template version')['run'],
+        );
+        self::assertStringContainsString(
+            "getenv('DEV_TOOLS_REPORTS_TEMPLATE')",
+            $this->findStep($steps, 'Verify generated identity assets')['run'],
+        );
+        self::assertSame(
+            './.dev-tools-actions/.github/actions/php/setup-phpdoc',
+            $this->findStep($steps, 'Install signed documentation generator in isolation')['uses'],
+        );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function consumerWrappersWillPinWorkflowAndRuntimeToTheSameRelease(): void
+    {
+        foreach (['tests', 'reports', 'wiki', 'auto-assign', 'label-sync', 'review'] as $name) {
+            $workflow = Yaml::parseFile(__DIR__ . '/../../resources/github-actions/' . $name . '.yml');
+            foreach ($workflow['jobs'] as $job) {
+                if (! isset($job['uses']) || ! str_starts_with($job['uses'], 'php-fast-forward/dev-tools/')) {
+                    continue;
+                }
+
+                self::assertStringEndsWith('@v2.0.0', $job['uses']);
+                if (\in_array($name, ['tests', 'reports', 'wiki'], true)) {
+                    self::assertSame('2.0.0', $job['with']['dev-tools-version']);
+                    self::assertSame('${{ vars.DEV_TOOLS_SHA256 }}', $job['with']['dev-tools-sha256']);
+                }
+            }
+        }
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function reportsWillRetainThePublisherRevisionWhenVerificationIsRerun(): void
     {
         $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');

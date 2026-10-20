@@ -261,10 +261,7 @@ final class GitHooksCommandTest extends TestCase
         $this->filesystem->dumpFile(
             '/app/.githooks/pre-commit',
             Argument::that(
-                static fn(string $contents): bool => str_contains(
-                    $contents,
-                    escapeshellarg(DevToolsPathResolver::getPackagePathRelativeToProject('grumphp.yml', '/app'))
-                )
+                static fn(string $contents): bool => str_contains($contents, escapeshellarg('./grumphp.yml'))
             ),
         )->shouldBeCalledOnce();
         $this->filesystem->chmod(Argument::type('string'), 0o755)
