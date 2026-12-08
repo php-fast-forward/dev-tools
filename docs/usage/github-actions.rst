@@ -394,8 +394,9 @@ the workflow itself.
 *   Inspects failed job logs for transient GitHub-side signatures such as
     checkout or fetch HTTP 500 failures, Git transport RPC errors, and related
     internal-server-error patterns.
-*   Requests a rerun of failed jobs only when every failed job matches those
-    transient signatures.
+*   Requests a rerun only when every failed job matches those transient
+    signatures. It reruns all jobs for ``Run PHPUnit Tests`` so every PHP
+    version has a current-attempt result; other workflows rerun failed jobs.
 *   Stops after one rerun attempt, so repeated failures still surface clearly
     to maintainers.
 *   Appends a deterministic summary describing whether a rerun was requested or

@@ -231,10 +231,10 @@ The packaged tests, reports, wiki, and changelog workflows also append concise
 Markdown outcomes to
 `GITHUB_STEP_SUMMARY` so maintainers can scan versions, URLs, preview refs,
 verification status, and release results without expanding full logs. This
-repository also keeps a bounded retry workflow that reruns failed jobs once
-when failed job logs match transient GitHub-side checkout or transport errors
-such as HTTP 500 fetch failures, while leaving genuine logic and quality
-failures untouched.
+repository also keeps a bounded retry workflow that retries once when failed
+job logs match transient GitHub-side checkout or transport errors such as HTTP
+500 fetch failures. It reruns all jobs for the test workflow and failed jobs
+for other workflows, while leaving genuine logic and quality failures untouched.
 
 The packaged changelog caller uses
 `php-fast-forward/changelog/.github/workflows/changelog.yml@v0`.
