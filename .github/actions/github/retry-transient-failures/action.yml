@@ -15,6 +15,10 @@ inputs:
     description: Maximum workflow run attempts before retry is skipped.
     required: false
     default: '2'
+  rerun-all-jobs:
+    description: Request a full workflow rerun instead of rerunning failed jobs.
+    required: false
+    default: 'false'
 
 outputs:
   status:
@@ -34,4 +38,5 @@ runs:
         INPUT_RUN_ATTEMPT: ${{ inputs.run-attempt }}
         INPUT_WORKFLOW_NAME: ${{ inputs.workflow-name }}
         INPUT_MAX_RUN_ATTEMPTS: ${{ inputs.max-run-attempts }}
+        INPUT_RERUN_ALL_JOBS: ${{ inputs.rerun-all-jobs }}
       run: ${{ github.action_path }}/run.sh
