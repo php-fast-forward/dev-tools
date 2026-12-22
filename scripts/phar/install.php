@@ -2,30 +2,52 @@
 
 declare(strict_types=1);
 
+/**
+ * Fast Forward Development Tools for PHP projects.
+ *
+ * This file is part of fast-forward/dev-tools project.
+ *
+ * @author   Felipe Sayão Lobato Abreu <github@mentordosnerds.com>
+ * @license  https://opensource.org/licenses/MIT MIT License
+ *
+ * @see      https://github.com/php-fast-forward/
+ * @see      https://github.com/php-fast-forward/dev-tools
+ * @see      https://github.com/php-fast-forward/dev-tools/issues
+ * @see      https://php-fast-forward.github.io/dev-tools/
+ * @see      https://datatracker.ietf.org/doc/html/rfc2119
+ */
+
+namespace FastForward\DevTools\Distribution;
+
+use RuntimeException;
+use Throwable;
+
 try {
     if ($argc < 4 || $argc > 5
-        || !preg_match('/\A[0-9a-f]{64}\z/', $argv[2])
-        || !preg_match('/\A(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z/', $argv[3])) {
-        throw new RuntimeException('Usage: php scripts/phar/install.php SOURCE_PHAR TRUSTED_SHA256 EXACT_VERSION [PROJECT_DIR]');
+        || ! preg_match('/\A[0-9a-f]{64}\z/', $argv[2])
+        || ! preg_match('/\A(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z/', $argv[3])) {
+        throw new RuntimeException(
+            'Usage: php scripts/phar/install.php SOURCE_PHAR TRUSTED_SHA256 EXACT_VERSION [PROJECT_DIR]'
+        );
     }
 
     [, $source, $digest, $version] = $argv;
     $project = realpath($argv[4] ?? '.');
-    if ($project === false || !is_dir($project) || !is_file($source) || hash_file('sha256', $source) !== $digest) {
+    if (false === $project || ! is_dir($project) || ! is_file($source) || hash_file('sha256', $source) !== $digest) {
         throw new RuntimeException('The project directory or trusted PHAR digest could not be verified.');
     }
 
     $directory = $project;
     foreach (['.dev-tools', 'bin'] as $segment) {
         $directory .= '/' . $segment;
-        if (is_link($directory) || (!is_dir($directory) && !@mkdir($directory, 0700) && !is_dir($directory))) {
+        if (is_link($directory) || (! is_dir($directory) && ! @mkdir($directory, 0o700) && ! is_dir($directory))) {
             throw new RuntimeException('Cannot use installation directory: ' . $directory);
         }
     }
 
     $lockPath = $directory . '/.install.lock';
-    $lock = !is_link($lockPath) ? fopen($lockPath, 'c') : false;
-    if ($lock === false || !flock($lock, LOCK_EX)) {
+    $lock = ! is_link($lockPath) ? fopen($lockPath, 'c') : false;
+    if (false === $lock || ! flock($lock, \LOCK_EX)) {
         throw new RuntimeException('Cannot lock the DevTools installation.');
     }
 
@@ -35,24 +57,24 @@ try {
     }
 
     $staged = tempnam($directory, '.dev-tools-');
-    if ($staged === false) {
+    if (false === $staged) {
         throw new RuntimeException('Could not stage DevTools.');
     }
     try {
-        if (!copy($source, $staged) || hash_file('sha256', $staged) !== $digest || !chmod($staged, 0755)) {
+        if (! copy($source, $staged) || hash_file('sha256', $staged) !== $digest || ! chmod($staged, 0o755)) {
             throw new RuntimeException('The staged PHAR failed verification.');
         }
         $process = proc_open(
-            [PHP_BINARY, $staged, '--version', '--no-interaction', '--no-ansi'],
-            [STDIN, STDOUT, STDERR],
+            [\PHP_BINARY, $staged, '--version', '--no-interaction', '--no-ansi'],
+            [\STDIN, \STDOUT, \STDERR],
             $pipes,
             $project,
         );
-        if (!is_resource($process) || proc_close($process) !== 0) {
+        if (! \is_resource($process) || 0 !== proc_close($process)) {
             throw new RuntimeException('The staged PHAR is incompatible with this PHP runtime.');
         }
-        if ((!is_file($target) || hash_file('sha256', $target) !== $digest || !is_executable($target))
-            && !rename($staged, $target)) {
+        if ((! is_file($target) || hash_file('sha256', $target) !== $digest || ! is_executable($target))
+            && ! rename($staged, $target)) {
             throw new RuntimeException('Could not select the verified DevTools PHAR.');
         }
     } finally {
@@ -61,8 +83,8 @@ try {
         }
         fclose($lock);
     }
-    fwrite(STDOUT, "Selected DevTools {$version} at {$target} ({$digest}).\n");
+    fwrite(\STDOUT, "Selected DevTools {$version} at {$target} ({$digest}).\n");
 } catch (Throwable $error) {
-    fwrite(STDERR, $error->getMessage() . PHP_EOL);
+    fwrite(\STDERR, $error->getMessage() . \PHP_EOL);
     exit(1);
 }

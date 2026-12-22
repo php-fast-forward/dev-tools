@@ -145,7 +145,13 @@ final class RetryTransientFailuresActionTest extends TestCase
     #[Test]
     public function actionCanRequestAFullRerunForTheTestWorkflow(): void
     {
-        $this->writeJobsJson(['jobs' => [['id' => 99, 'name' => 'Run Tests (8.5)', 'conclusion' => 'failure']]]);
+        $this->writeJobsJson([
+            'jobs' => [[
+                'id' => 99,
+                'name' => 'Run Tests (8.5)',
+                'conclusion' => 'failure',
+            ]],
+        ]);
         $this->writeLogFixture(99, '200', 'RPC failed; HTTP 500');
         $this->createMockExecutables();
 
@@ -166,7 +172,10 @@ final class RetryTransientFailuresActionTest extends TestCase
         $action = Yaml::parseFile(self::ACTION_PATH . '/action.yml');
         $retryStep = $workflow['jobs']['retry']['steps'][1];
 
-        self::assertSame("\${{ github.event.workflow_run.name == 'Run PHPUnit Tests' }}", $retryStep['with']['rerun-all-jobs']);
+        self::assertSame(
+            "\${{ github.event.workflow_run.name == 'Run PHPUnit Tests' }}",
+            $retryStep['with']['rerun-all-jobs']
+        );
         self::assertSame('false', $action['inputs']['rerun-all-jobs']['default']);
         self::assertSame('${{ inputs.rerun-all-jobs }}', $action['runs']['steps'][0]['env']['INPUT_RERUN_ALL_JOBS']);
     }

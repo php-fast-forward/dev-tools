@@ -106,10 +106,17 @@ final class PendingTestStatusWorkflowTest extends TestCase
         }
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function pendingPublisherWaitsForTheSameRunAndAttemptToStart(): void
     {
-        [$code, $output] = $this->executePublisher(['status' => 'queued'], [['status' => 'in_progress']]);
+        [$code, $output] = $this->executePublisher([
+            'status' => 'queued',
+        ], [[
+            'status' => 'in_progress',
+        ]]);
 
         self::assertSame(0, $code, $output);
         self::assertSame(2, substr_count($output, 'RUN_READ'));
@@ -117,20 +124,32 @@ final class PendingTestStatusWorkflowTest extends TestCase
         self::assertLessThan(strpos($output, 'STATUS_WRITE'), strrpos($output, 'RUN_READ'));
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function pendingPublisherStopsAfterEightSnapshotsWithoutWrites(): void
     {
-        [$code, $output] = $this->executePublisher(['status' => 'queued']);
+        [$code, $output] = $this->executePublisher([
+            'status' => 'queued',
+        ]);
 
         self::assertNotSame(0, $code);
         self::assertSame(8, substr_count($output, 'RUN_READ'));
         self::assertStringNotContainsString('STATUS_WRITE', $output);
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function pendingPublisherRejectsASupersedingAttemptDuringPolling(): void
     {
-        [$code, $output] = $this->executePublisher(['status' => 'queued'], [['run_attempt' => 2]]);
+        [$code, $output] = $this->executePublisher([
+            'status' => 'queued',
+        ], [[
+            'run_attempt' => 2,
+        ]]);
 
         self::assertNotSame(0, $code);
         self::assertSame(2, substr_count($output, 'RUN_READ'));
@@ -165,7 +184,8 @@ final class PendingTestStatusWorkflowTest extends TestCase
             'run_attempt' => 1,
             'status' => 'in_progress',
         ];
-        $runs = array_map(static fn (array $snapshot): array => array_replace($default, $snapshot), [$overrides, ...$subsequent]);
+        $snapshots = [$overrides, ...$subsequent];
+        $runs = array_map(static fn(array $snapshot): array => array_replace($default, $snapshot), $snapshots);
         $transport = 'function sleep(int $seconds): int { return 0; }' . "\n"
             . 'function githubApi(array $arguments): array {'
             . 'if ($arguments[0] === "--method") { echo "STATUS_WRITE\\n" . var_export($arguments, true) . "\\n"; return []; }'
@@ -173,7 +193,7 @@ final class PendingTestStatusWorkflowTest extends TestCase
             . 'return $runs[min($poll++, count($runs) - 1)]; }' . "\n";
         $program = substr($program, 0, $start) . $transport . substr($program, $end);
         $process = proc_open(
-            escapeshellarg(\PHP_BINARY),
+            escapeshellarg(\PHP_BINARY) . ' -d disable_functions=sleep',
             [['pipe', 'r'], ['pipe', 'w'], ['redirect', 1]],
             $pipes,
             null,

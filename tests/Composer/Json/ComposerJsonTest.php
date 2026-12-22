@@ -349,6 +349,30 @@ final class ComposerJsonTest extends TestCase
      * @return void
      */
     #[Test]
+    public function getAutoloadWillDiscoverOnlyTheDevToolsCheckoutSource(): void
+    {
+        $manifest = [
+            'name' => 'fast-forward/dev-tools',
+            'autoload-dev' => [
+                'psr-4' => [
+                    'FastForward\\DevTools\\' => 'src/',
+                    'FastForward\\DevTools\\Tests\\' => 'tests/',
+                ],
+            ],
+        ];
+        $composerJson = $this->createComposerJson($manifest);
+
+        self::assertSame([
+            'FastForward\\DevTools\\' => 'src/',
+        ], $composerJson->getAutoload('psr-4'));
+        $manifest['name'] = 'other/project';
+        self::assertSame([], $this->createComposerJson($manifest)->getAutoload());
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function getAutoloadDevWillReturnConfiguredMappings(): void
     {
         $composerJson = $this->createComposerJson([

@@ -137,15 +137,23 @@ final class UpdateComposerJsonCommandTest extends TestCase
 
         self::assertSame(
             '@php vendor/bin/dev-tools',
-            $scripts->invoke($this->command, ['require-dev' => ['fast-forward/dev-tools' => '2.4.1']])['dev-tools'],
+            $scripts->invoke($this->command, [
+                'require-dev' => [
+                    'fast-forward/dev-tools' => '2.4.1',
+                ],
+            ])['dev-tools'],
         );
         self::assertSame(
             '@php bin/dev-tools',
-            $scripts->invoke($this->command, ['name' => 'fast-forward/dev-tools'])['dev-tools'],
+            $scripts->invoke($this->command, [
+                'name' => 'fast-forward/dev-tools',
+            ])['dev-tools'],
         );
         self::assertSame(
             '@php .dev-tools/bin/dev-tools',
-            $scripts->invoke($this->command, ['name' => 'example/package'])['dev-tools'],
+            $scripts->invoke($this->command, [
+                'name' => 'example/package',
+            ])['dev-tools'],
         );
     }
 

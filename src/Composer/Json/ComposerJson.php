@@ -352,8 +352,8 @@ final class ComposerJson implements ComposerJsonInterface
      *
      * This method SHALL inspect the `autoload` section and return the
      * nested configuration for the requested type, such as `psr-4`.
-     * When the `autoload` section or the requested type is not defined,
-     * the method MUST return an empty array.
+     * For the DevTools checkout, the source namespace lives in `autoload-dev`.
+     * Other missing sections or types MUST return an empty array.
      *
      * @param string|null $type The autoload mapping type to retrieve. This
      *                          defaults to the complete section when null.
@@ -364,6 +364,17 @@ final class ComposerJson implements ComposerJsonInterface
     public function getAutoload(?string $type = null): array
     {
         $autoload = $this->data['autoload'] ?? [];
+        if ([] === $autoload && 'fast-forward/dev-tools' === $this->getName()) {
+            $namespace = 'FastForward\\DevTools\\';
+            $source = $this->getAutoloadDev('psr-4')[$namespace] ?? null;
+            if (null !== $source) {
+                $autoload = [
+                    'psr-4' => [
+                        $namespace => $source,
+                    ],
+                ];
+            }
+        }
 
         if (! \is_array($autoload)) {
             return [];

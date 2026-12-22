@@ -147,7 +147,10 @@ final class GitHooksCommand extends Command
         if (0 === $hooksPathStatus) {
             $customPath = rtrim($hooksPath->getOutput(), "\r\n");
 
-            $context = ['hooks_path' => $customPath, 'preserved_hooks' => ['pre-commit', 'commit-msg']];
+            $context = [
+                'hooks_path' => $customPath,
+                'preserved_hooks' => ['pre-commit', 'commit-msg'],
+            ];
             $message = 'Preserved pre-commit and commit-msg: Git uses custom core.hooksPath {hooks_path}.';
 
             return $check ? $this->failure($message, $input, $context) : $this->success($message, $input, $context);
@@ -334,7 +337,9 @@ final class GitHooksCommand extends Command
             $installFailure = ! $this->installManagedHooks($targetPath, $managedUpdates, $input);
         }
 
-        $context = ['target' => $targetPath];
+        $context = [
+            'target' => $targetPath,
+        ];
         if ([] !== $preservedHooks) {
             $context['preserved_hooks'] = $preservedHooks;
         }
@@ -357,16 +362,15 @@ final class GitHooksCommand extends Command
             );
         }
 
-        return $this->success(
-            'Git hook synchronization completed successfully.',
-            $input,
-            $context,
-        );
+        return $this->success('Git hook synchronization completed successfully.', $input, $context);
     }
 
     /**
      * Stages both hooks before replacing either and restores previous files if replacement fails.
+     *
      * @param array<string, array{string, ?string}> $updates
+     * @param string $targetPath
+     * @param InputInterface $input
      */
     private function installManagedHooks(string $targetPath, array $updates, InputInterface $input): bool
     {
@@ -426,12 +430,18 @@ final class GitHooksCommand extends Command
                     $this->failure(
                         'Could not restore {path}: {error}',
                         $input,
-                        ['path' => $path, 'error' => $rollbackException->getMessage(), 'backup' => $backup],
+                        [
+                            'path' => $path,
+                            'error' => $rollbackException->getMessage(),
+                            'backup' => $backup,
+                        ],
                     );
                 }
             }
 
-            $this->failure('Could not install managed Git hooks: {error}', $input, ['error' => $exception->getMessage()]);
+            $this->failure('Could not install managed Git hooks: {error}', $input, [
+                'error' => $exception->getMessage(),
+            ]);
 
             return false;
         } finally {
@@ -442,7 +452,10 @@ final class GitHooksCommand extends Command
             $this->success(
                 'Installed {hook_name} hook.',
                 $input,
-                ['hook_name' => $this->filesystem->getBasename($path), 'hook_path' => $path],
+                [
+                    'hook_name' => $this->filesystem->getBasename($path),
+                    'hook_path' => $path,
+                ],
             );
         }
 

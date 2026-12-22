@@ -242,7 +242,8 @@ final class GitHooksCommandTest extends TestCase
         mkdir($target);
         $this->filesystem->getAbsolutePath('.githooks')
             ->willReturn($target);
-        $this->filesystem->mkdir($target)->shouldBeCalledOnce();
+        $this->filesystem->mkdir($target)
+            ->shouldBeCalledOnce();
         $this->filesystem->remove(Argument::type('array'))->shouldBeCalledOnce();
         $this->filesystem->exists($target . '/post-merge')
             ->willReturn(false);
@@ -279,6 +280,9 @@ final class GitHooksCommandTest extends TestCase
         }
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function executeWillRestoreTheFirstHookWhenTheSecondCannotBeReplaced(): void
     {
@@ -294,24 +298,31 @@ final class GitHooksCommandTest extends TestCase
             file_put_contents($target . '/' . $name, $content);
             $filesystem->chmod($target . '/' . $name, 0o710);
             file_put_contents($this->sourceDirectory . '/' . $name, "#!/bin/sh\nexit 0\n");
-            $this->filesystem->readFile(Argument::containingString(basename($this->sourceDirectory) . '/' . $name))->willReturn("#!/bin/sh\nexit 0\n");
+            $this->filesystem->readFile(
+                Argument::containingString(basename($this->sourceDirectory) . '/' . $name)
+            )->willReturn("#!/bin/sh\nexit 0\n");
             $this->filesystem->exists($target . '/' . $name)->willReturn(true);
         }
 
-        $this->input->getOption('source')->willReturn('resources/git-hooks');
-        $this->input->getOption('target')->willReturn('.githooks');
-        $this->input->getOption('no-overwrite')->willReturn(false);
-        $this->fileLocator->locate('resources/git-hooks')->willReturn($this->sourceDirectory);
-        $this->finderFactory->create()->willReturn(new Finder());
-        $this->filesystem->getAbsolutePath('.githooks')->willReturn($target);
-        $this->filesystem->mkdir($target)->shouldBeCalledOnce();
+        $this->input->getOption('source')
+            ->willReturn('resources/git-hooks');
+        $this->input->getOption('target')
+            ->willReturn('.githooks');
+        $this->input->getOption('no-overwrite')
+            ->willReturn(false);
+        $this->fileLocator->locate('resources/git-hooks')
+            ->willReturn($this->sourceDirectory);
+        $this->finderFactory->create()
+            ->willReturn(new Finder());
+        $this->filesystem->getAbsolutePath('.githooks')
+            ->willReturn($target);
+        $this->filesystem->mkdir($target)
+            ->shouldBeCalledOnce();
         $this->filesystem->readFile($target . '/commit-msg')->willReturn($legacy['commit-msg']);
         $this->filesystem->readFile($target . '/pre-commit')->will(
-            static function () use ($legacy, $target): string {
-                return "#!/bin/sh\nexit 0\n" === file_get_contents($target . '/commit-msg')
+            static fn(): string => "#!/bin/sh\nexit 0\n" === file_get_contents($target . '/commit-msg')
                     ? 'A competing update'
-                    : $legacy['pre-commit'];
-            }
+                    : $legacy['pre-commit']
         );
         $this->fileDiffer->diff(Argument::type('string'), Argument::type('string'))
             ->willReturn(new FileDiff(FileDiff::STATUS_CHANGED, 'Changed summary'));

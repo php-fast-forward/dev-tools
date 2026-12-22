@@ -94,6 +94,9 @@ final class ECSConfigTest extends TestCase
         self::assertInstanceOf(ArrayListItemNewlineFixer::class, $config->make(ArrayListItemNewlineFixer::class));
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function standalonePresetWillRegisterTheUpstreamDocblockFixers(): void
     {
@@ -116,8 +119,8 @@ final class ECSConfigTest extends TestCase
             'SingleLineInlineVarDocBlockFixer',
             'SwitchedTypeAndNameFixer',
         ];
-        $expectedNames = array_map(static fn (string $name): string => $family . $name, $fixers);
-        if (count(array_filter($expectedNames, class_exists(...))) !== count($expectedNames)) {
+        $expectedNames = array_map(static fn(string $name): string => $family . $name, $fixers);
+        if (\count(array_filter($expectedNames, class_exists(...))) !== \count($expectedNames)) {
             $expectedNames = [$family . 'ParamReturnAndVarTagMalformsFixer'];
         }
 

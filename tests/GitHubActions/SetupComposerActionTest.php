@@ -122,11 +122,17 @@ final class SetupComposerActionTest extends TestCase
         self::assertSame("wiki\n--target=directory with spaces\n", $command->getOutput());
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function consumerRuntimeWillRejectMismatchedDigestBeforeExecutingPhar(): void
     {
         $digest = $this->createPharFixture();
-        file_put_contents($this->workspace . '/.dev-tools-actions/dist/dev-tools', "<?php file_put_contents('executed', 'yes');");
+        file_put_contents(
+            $this->workspace . '/.dev-tools-actions/dist/dev-tools',
+            "<?php file_put_contents('executed', 'yes');"
+        );
 
         $process = $this->runScript('expose-dev-tools-runtime.sh', [
             'INPUT_DEV_TOOLS_VERSION' => '2.0.1',
@@ -138,6 +144,9 @@ final class SetupComposerActionTest extends TestCase
         self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function consumerRuntimeWillRejectMissingAutoload(): void
     {
@@ -150,6 +159,9 @@ final class SetupComposerActionTest extends TestCase
         self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function consumerRuntimeWillRejectFloatingVersions(): void
     {
@@ -162,6 +174,9 @@ final class SetupComposerActionTest extends TestCase
         self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function consumerRuntimeWillRequireAnExplicitTrustedDigest(): void
     {
@@ -193,23 +208,30 @@ final class SetupComposerActionTest extends TestCase
         chmod($root . '/bin/dev-tools', 0o755);
     }
 
+    /**
+     * @param string|null $contents
+     *
+     * @return string
+     */
     private function createPharFixture(?string $contents = null): string
     {
         $root = $this->workspace . '/.dev-tools-actions/dist';
         mkdir($root, 0o755, true);
         $path = $root . '/dev-tools';
-        file_put_contents($path, $contents ?? <<<'PHP'
-            #!/usr/bin/env php
-            <?php
+        file_put_contents(
+            $path,
+            $contents ?? <<<'PHP'
+                #!/usr/bin/env php
+                <?php
 
-            if ('--extract-runtime' === $argv[1]) {
-                mkdir($argv[2] . '/vendor', 0700, true);
-                file_put_contents($argv[2] . '/vendor/autoload.php', '<?php');
-                exit(0);
-            }
+                if ('--extract-runtime' === $argv[1]) {
+                    mkdir($argv[2] . '/vendor', 0700, true);
+                    file_put_contents($argv[2] . '/vendor/autoload.php', '<?php');
+                    exit(0);
+                }
 
-            echo implode(PHP_EOL, array_slice($argv, 1)), PHP_EOL;
-            PHP
+                echo implode(PHP_EOL, array_slice($argv, 1)), PHP_EOL;
+                PHP
         );
 
         return hash_file('sha256', $path);

@@ -29,7 +29,9 @@ final class HookContentRenderer
      */
     public const string MANAGED_GRUMPHP_CONFIG_PLACEHOLDER = '__DEV_TOOLS_GRUMPHP_CONFIG__';
 
-    /** @var array<string, list<string>> Exact rendered hooks from the pre-PHAR and CPX distributions. */
+    /**
+     * @var array<string, list<string>> exact rendered hooks from the pre-PHAR and CPX distributions
+     */
     private const array LEGACY_HOOK_HASHES = [
         'pre-commit' => [
             '3c1a60c48aecb5633310f79255986f34663b1f2b7a3f915a8d11080e797cbc16',
@@ -41,16 +43,25 @@ final class HookContentRenderer
         ],
     ];
 
-    /** Checks whether DevTools manages this hook name. */
+    /**
+     * Checks whether DevTools manages this hook name.
+     *
+     * @param string $name
+     */
     public function isManagedHook(string $name): bool
     {
         return isset(self::LEGACY_HOOK_HASHES[$name]);
     }
 
-    /** Matches only byte-for-byte copies of known legacy hooks. */
+    /**
+     * Matches only byte-for-byte copies of known legacy hooks.
+     *
+     * @param string $name
+     * @param string $contents
+     */
     public function ownsLegacyHook(string $name, string $contents): bool
     {
-        return in_array(hash('sha256', $contents), self::LEGACY_HOOK_HASHES[$name], true);
+        return \in_array(hash('sha256', $contents), self::LEGACY_HOOK_HASHES[$name], true);
     }
 
     /**

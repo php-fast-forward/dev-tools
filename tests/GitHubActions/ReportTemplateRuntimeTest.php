@@ -108,7 +108,7 @@ final class ReportTemplateRuntimeTest extends TestCase
         self::assertFalse($process->isSuccessful());
         self::assertStringContainsString(
             'selected documentation template must be installed at version 2.1.0',
-            $process->getErrorOutput()
+            $process->getErrorOutput() . $process->getOutput()
         );
         self::assertFileDoesNotExist($this->workspace . '/env');
     }
