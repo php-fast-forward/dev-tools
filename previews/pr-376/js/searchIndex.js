@@ -631,16 +631,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/FastForward-DevTools-Config-ComposerDependencyAnalyserConfig.html#constant_ENV_SHOW_SHADOW_DEPENDENCIES"
         },                {
-            "fqsen": "\\FastForward\\DevTools\\Config\\ComposerDependencyAnalyserConfig\u003A\u003ADEFAULT_PACKAGED_UNUSED_DEPENDENCIES",
-            "name": "DEFAULT_PACKAGED_UNUSED_DEPENDENCIES",
-            "summary": "Dependencies\u0020that\u0020are\u0020only\u0020required\u0020by\u0020the\u0020packaged\u0020DevTools\u0020distribution\u0020itself.",
-            "url": "classes/FastForward-DevTools-Config-ComposerDependencyAnalyserConfig.html#constant_DEFAULT_PACKAGED_UNUSED_DEPENDENCIES"
-        },                {
-            "fqsen": "\\FastForward\\DevTools\\Config\\ComposerDependencyAnalyserConfig\u003A\u003ADEFAULT_PACKAGED_PROD_ONLY_IN_DEV_DEPENDENCIES",
-            "name": "DEFAULT_PACKAGED_PROD_ONLY_IN_DEV_DEPENDENCIES",
-            "summary": "Production\u0020dependencies\u0020intentionally\u0020kept\u0020in\u0020require\u0020for\u0020the\u0020packaged\u0020toolchain.",
-            "url": "classes/FastForward-DevTools-Config-ComposerDependencyAnalyserConfig.html#constant_DEFAULT_PACKAGED_PROD_ONLY_IN_DEV_DEPENDENCIES"
-        },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig",
             "name": "ECSConfig",
             "summary": "Provides\u0020the\u0020default\u0020ECS\u0020configuration.",
