@@ -27,6 +27,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Yaml\Yaml;
 use function Safe\chmod;
 use function Safe\file_get_contents;
 use function Safe\file_put_contents;
@@ -133,7 +134,40 @@ final class RetryTransientFailuresActionTest extends TestCase
 
         self::assertSame('rerun-requested', $outputs['status']);
         self::assertStringContainsString('Update Wiki Preview', $outputs['summary']);
-        self::assertFileExists($this->workspace . '/rerun-requested');
+        self::assertStringContainsString('rerun of failed jobs', $outputs['summary']);
+        self::assertSame('rerun-failed-jobs', file_get_contents($this->workspace . '/rerun-requested'));
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function actionCanRequestAFullRerunForTheTestWorkflow(): void
+    {
+        $this->writeJobsJson(['jobs' => [['id' => 99, 'name' => 'Run Tests (8.5)', 'conclusion' => 'failure']]]);
+        $this->writeLogFixture(99, '200', 'RPC failed; HTTP 500');
+        $this->createMockExecutables();
+
+        $outputs = $this->runAction('true');
+
+        self::assertSame('rerun-requested', $outputs['status']);
+        self::assertStringContainsString('rerun of all jobs', $outputs['summary']);
+        self::assertSame('rerun', file_get_contents($this->workspace . '/rerun-requested'));
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function retryWorkflowSelectsAFullRerunForTheTestWorkflow(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/retry-transient-failures.yml');
+        $action = Yaml::parseFile(self::ACTION_PATH . '/action.yml');
+        $retryStep = $workflow['jobs']['retry']['steps'][1];
+
+        self::assertSame("\${{ github.event.workflow_run.name == 'Run PHPUnit Tests' }}", $retryStep['with']['rerun-all-jobs']);
+        self::assertSame('false', $action['inputs']['rerun-all-jobs']['default']);
+        self::assertSame('${{ inputs.rerun-all-jobs }}', $action['runs']['steps'][0]['env']['INPUT_RERUN_ALL_JOBS']);
     }
 
     /**
@@ -193,8 +227,8 @@ final class RetryTransientFailuresActionTest extends TestCase
                     GET:repos/php-fast-forward/dev-tools/actions/runs/123/jobs?per_page=100)
                         cat "${MOCK_JOBS_FILE}"
                         ;;
-                    POST:repos/php-fast-forward/dev-tools/actions/runs/123/rerun-failed-jobs)
-                        touch "${MOCK_RERUN_FILE}"
+                    POST:repos/php-fast-forward/dev-tools/actions/runs/123/rerun-failed-jobs|POST:repos/php-fast-forward/dev-tools/actions/runs/123/rerun)
+                        printf '%s' "${endpoint##*/}" > "${MOCK_RERUN_FILE}"
                         ;;
                     *)
                         echo "Unexpected gh api endpoint: ${method}:${endpoint}" >&2
@@ -251,9 +285,11 @@ final class RetryTransientFailuresActionTest extends TestCase
     }
 
     /**
+     * @param string $rerunAllJobs
+     *
      * @return array<string, string>
      */
-    private function runAction(): array
+    private function runAction(string $rerunAllJobs = 'false'): array
     {
         $outputFile = $this->workspace . '/github-output';
         $process = new Process(
@@ -264,6 +300,7 @@ final class RetryTransientFailuresActionTest extends TestCase
                 'GITHUB_OUTPUT' => $outputFile,
                 'GITHUB_REPOSITORY' => 'php-fast-forward/dev-tools',
                 'INPUT_MAX_RUN_ATTEMPTS' => '2',
+                'INPUT_RERUN_ALL_JOBS' => $rerunAllJobs,
                 'INPUT_RUN_ATTEMPT' => '1',
                 'INPUT_RUN_ID' => '123',
                 'INPUT_WORKFLOW_NAME' => 'Maintain Wiki',

@@ -28,7 +28,7 @@ concurrency:
 jobs:
   retry:
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
-    name: Retry Failed Jobs When GitHub Infrastructure Looks Transient
+    name: Retry Workflow When GitHub Infrastructure Looks Transient
     runs-on: ubuntu-latest
 
     steps:
@@ -42,6 +42,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           run-attempt: ${{ github.event.workflow_run.run_attempt }}
           workflow-name: ${{ github.event.workflow_run.name }}
+          rerun-all-jobs: ${{ github.event.workflow_run.name == 'Run PHPUnit Tests' }}
 
       - name: Write step summary
         env:
