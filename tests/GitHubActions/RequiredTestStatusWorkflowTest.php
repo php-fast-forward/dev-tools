@@ -25,6 +25,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Yaml\Yaml;
+
 use function Safe\fclose;
 use function Safe\json_encode;
 use function Safe\proc_open;
@@ -33,6 +34,9 @@ use function Safe\stream_get_contents;
 #[CoversNothing]
 final class RequiredTestStatusWorkflowTest extends TestCase
 {
+    /**
+     * @return void
+     */
     #[Test]
     public function publisherWaitsForCompleteCurrentAttemptAcrossAllPages(): void
     {
@@ -43,10 +47,20 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         $failed = self::job('8.5', 2, 'completed', 'failure');
 
         [$code, $output] = $this->executePublisher([
-            [['jobs' => [$success, self::job('8.4', 1), $oldSuccess]]],
-            [['jobs' => [$success, $oldSuccess, $inProgress]]],
-            [['jobs' => [$success, $oldSuccess, $nullConclusion, $inProgress]]],
-            [['jobs' => [$success, $oldSuccess]], ['jobs' => [self::job('8.4', 2), $failed]]],
+            [[
+                'jobs' => [$success, self::job('8.4', 1), $oldSuccess],
+            ]],
+            [[
+                'jobs' => [$success, $oldSuccess, $inProgress],
+            ]],
+            [[
+                'jobs' => [$success, $oldSuccess, $nullConclusion, $inProgress],
+            ]],
+            [[
+                'jobs' => [$success, $oldSuccess],
+            ], [
+                'jobs' => [self::job('8.4', 2), $failed],
+            ]],
         ], 'failure');
 
         self::assertSame(0, $code, $output);
@@ -60,11 +74,21 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         self::assertStringContainsString('state=failure|Run Tests (8.5)', $output);
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function publisherStopsAfterEightSnapshotsWithoutPublishingAnOlderSuccess(): void
     {
         [$code, $output] = $this->executePublisher([
-            [['jobs' => [self::job('8.3', 1), self::job('8.4', 1), self::job('8.5', 1), self::job('8.5', 2, 'queued', null)]]],
+            [[
+                'jobs' => [
+                    self::job('8.3', 1),
+                    self::job('8.4', 1),
+                    self::job('8.5', 1),
+                    self::job('8.5', 2, 'queued', null),
+                ],
+            ]],
         ]);
 
         self::assertSame(75, $code, $output);
@@ -73,11 +97,16 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         self::assertStringNotContainsString('STATUS_WRITE', $output);
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function publisherWillNotMirrorAnEntirelyGreenCurrentAttemptWhenTheDependencyFailed(): void
     {
         [$code, $output] = $this->executePublisher([
-            [['jobs' => [self::job('8.3', 2), self::job('8.4', 2), self::job('8.5', 2)]]],
+            [[
+                'jobs' => [self::job('8.3', 2), self::job('8.4', 2), self::job('8.5', 2)],
+            ]],
         ], 'failure');
 
         self::assertSame(75, $code, $output);
@@ -86,12 +115,19 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         self::assertStringNotContainsString('STATUS_WRITE', $output);
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function publisherWaitsWhenACurrentAttemptFailureContradictsASuccessfulDependency(): void
     {
         [$code, $output] = $this->executePublisher([
-            [['jobs' => [self::job('8.3', 2), self::job('8.4', 2), self::job('8.5', 2, 'completed', 'failure')]]],
-            [['jobs' => [self::job('8.3', 2), self::job('8.4', 2), self::job('8.5', 2)]]],
+            [[
+                'jobs' => [self::job('8.3', 2), self::job('8.4', 2), self::job('8.5', 2, 'completed', 'failure')],
+            ]],
+            [[
+                'jobs' => [self::job('8.3', 2), self::job('8.4', 2), self::job('8.5', 2)],
+            ]],
         ]);
 
         self::assertSame(0, $code, $output);
@@ -102,11 +138,16 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         self::assertStringNotContainsString('state=failure', $output);
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function publisherOnlyRerunCannotMirrorPreviouslyCompletedMatrixJobs(): void
     {
         [$code, $output] = $this->executePublisher([
-            [['jobs' => [self::job('8.3', 1), self::job('8.4', 1), self::job('8.5', 1)]]],
+            [[
+                'jobs' => [self::job('8.3', 1), self::job('8.4', 1), self::job('8.5', 1)],
+            ]],
         ]);
 
         self::assertSame(75, $code, $output);
@@ -124,6 +165,11 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         yield 'visible incomplete and later disappears' => [true];
     }
 
+    /**
+     * @param bool $initiallyVisible
+     *
+     * @return void
+     */
     #[Test]
     #[DataProvider('incompleteLegVisibility')]
     public function publisherWillNotSubstituteAnOlderSuccessEvenWhenAnotherFailureMatchesTheAggregate(
@@ -132,9 +178,13 @@ final class RequiredTestStatusWorkflowTest extends TestCase
         $stale = [self::job('8.3', 2), self::job('8.4', 2, 'completed', 'failure'), self::job('8.5', 1)];
         $snapshots = [];
         if ($initiallyVisible) {
-            $snapshots[] = [['jobs' => [...$stale, self::job('8.5', 2, 'in_progress', null)]]];
+            $snapshots[] = [[
+                'jobs' => [...$stale, self::job('8.5', 2, 'in_progress', null)],
+            ]];
         }
-        $snapshots[] = [['jobs' => $stale]];
+        $snapshots[] = [[
+            'jobs' => $stale,
+        ]];
 
         [$code, $output] = $this->executePublisher($snapshots, 'failure');
 
@@ -150,11 +200,27 @@ final class RequiredTestStatusWorkflowTest extends TestCase
     public static function invalidSnapshots(): iterable
     {
         $job = self::job('8.5', 2);
-        yield 'ambiguous' => [[['jobs' => [$job, $job]]], 'Ambiguous current-attempt workflow job for 8.5'];
-        yield 'wrong run' => [[['jobs' => [array_replace($job, ['run_id' => 99])]]], 'Invalid workflow job attempt for 8.5'];
-        yield 'superseding attempt' => [[['jobs' => [self::job('8.5', 3)]]], 'Invalid workflow job attempt for 8.5'];
-        yield 'malformed response' => [[['jobs' => false]], 'Malformed workflow jobs response.'];
-        yield 'invalid result' => [[['jobs' => [array_replace($job, ['conclusion' => false])]]], 'Invalid current-attempt workflow job result for 8.5'];
+        yield 'ambiguous' => [[[
+            'jobs' => [$job, $job],
+        ]], 'Ambiguous current-attempt workflow job for 8.5'];
+        yield 'wrong run' => [[[
+            'jobs' => [
+                array_replace($job, [
+                    'run_id' => 99,
+                ])],
+        ]], 'Invalid workflow job attempt for 8.5'];
+        yield 'superseding attempt' => [[[
+            'jobs' => [self::job('8.5', 3)],
+        ]], 'Invalid workflow job attempt for 8.5'];
+        yield 'malformed response' => [[[
+            'jobs' => false,
+        ]], 'Malformed workflow jobs response.'];
+        yield 'invalid result' => [[[
+            'jobs' => [
+                array_replace($job, [
+                    'conclusion' => false,
+                ])],
+        ]], 'Invalid current-attempt workflow job result for 8.5'];
     }
 
     /**
@@ -173,12 +239,21 @@ final class RequiredTestStatusWorkflowTest extends TestCase
     }
 
     /**
-     * @return array{name: string, run_id: int, run_attempt: int, status: string, conclusion: null|string}
+     * @param string $version
+     * @param int $attempt
+     * @param string $status
+     * @param ?string $conclusion
+     *
+     * @return array{name: string, run_id: int, run_attempt: int, status: string, conclusion: string|null}
      */
-    private static function job(string $version, int $attempt, string $status = 'completed', ?string $conclusion = 'success'): array
-    {
+    private static function job(
+        string $version,
+        int $attempt,
+        string $status = 'completed',
+        ?string $conclusion = 'success'
+    ): array {
         return [
-            'name' => "tests / Run Tests ($version)",
+            'name' => "tests / Run Tests ({$version})",
             'run_id' => 7,
             'run_attempt' => $attempt,
             'status' => $status,
@@ -190,6 +265,8 @@ final class RequiredTestStatusWorkflowTest extends TestCase
      * Execute the exact GitHub Actions shell step with deterministic API snapshots.
      *
      * @param list<array<array-key, mixed>> $snapshots
+     * @param string $testResult
+     *
      * @return array{int, string}
      */
     private function executePublisher(array $snapshots, string $testResult = 'success'): array
@@ -209,7 +286,7 @@ final class RequiredTestStatusWorkflowTest extends TestCase
             $filesystem->dumpFile($directory . '/counter', '0');
             $filesystem->dumpFile($directory . '/publish', $shell);
             $filesystem->dumpFile($directory . '/sleep', "#!/bin/bash\nexit 0\n");
-            $filesystem->symlink(PHP_BINARY, $directory . '/php');
+            $filesystem->symlink(\PHP_BINARY, $directory . '/php');
             $filesystem->dumpFile($directory . '/gh', <<<'BASH'
                 #!/bin/bash
                 set -eu
@@ -228,7 +305,7 @@ final class RequiredTestStatusWorkflowTest extends TestCase
                   exit 1
                 fi
                 BASH);
-            $filesystem->chmod([$directory . '/gh', $directory . '/sleep'], 0755);
+            $filesystem->chmod([$directory . '/gh', $directory . '/sleep'], 0o755);
             $process = proc_open(
                 'bash --noprofile --norc -eo pipefail ' . escapeshellarg($directory . '/publish'),
                 [['pipe', 'r'], ['pipe', 'w'], ['redirect', 1]],
@@ -237,7 +314,7 @@ final class RequiredTestStatusWorkflowTest extends TestCase
                 array_merge(getenv(), [
                     'PATH' => $directory . ':' . getenv('PATH'),
                     'RUNNER_TEMP' => $directory,
-                    'FIXTURE_COUNT' => (string) count($snapshots),
+                    'FIXTURE_COUNT' => (string) \count($snapshots),
                     'GITHUB_REPOSITORY' => 'example/repo',
                     'GITHUB_RUN_ID' => '7',
                     'GITHUB_RUN_ATTEMPT' => '2',

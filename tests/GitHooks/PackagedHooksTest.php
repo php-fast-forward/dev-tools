@@ -220,6 +220,9 @@ final class PackagedHooksTest extends TestCase
         self::assertSame("called\n", file_get_contents($this->project . '/calls'));
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function gitWillRejectCommitsAtEitherInstalledHookWithoutChangingHead(): void
     {
@@ -231,7 +234,10 @@ final class PackagedHooksTest extends TestCase
         foreach (['pre-commit', 'commit-msg'] as $hook) {
             $path = $this->project . '/.git/hooks/' . $hook;
             $contents = file_get_contents(\dirname(__DIR__, 2) . '/resources/git-hooks/' . $hook);
-            file_put_contents($path, str_replace(HookContentRenderer::MANAGED_GRUMPHP_CONFIG_PLACEHOLDER, "'./grumphp.yml'", $contents));
+            file_put_contents(
+                $path,
+                str_replace(HookContentRenderer::MANAGED_GRUMPHP_CONFIG_PLACEHOLDER, "'./grumphp.yml'", $contents)
+            );
             chmod($path, 0o755);
         }
 
@@ -245,7 +251,10 @@ final class PackagedHooksTest extends TestCase
             SH);
         chmod($runner, 0o755);
 
-        foreach (['git:pre-commit' => "git:pre-commit\n", 'git:commit-msg' => "git:pre-commit\ngit:commit-msg\n"] as $reject => $calls) {
+        foreach ([
+            'git:pre-commit' => "git:pre-commit\n",
+            'git:commit-msg' => "git:pre-commit\ngit:commit-msg\n",
+        ] as $reject => $calls) {
             $this->filesystem->remove($this->project . '/hook-calls');
             $process = new Process(['git', 'commit', '--quiet', '-m', 'rejected'], $this->project, [
                 'REJECT_HOOK' => $reject,
@@ -259,6 +268,9 @@ final class PackagedHooksTest extends TestCase
         }
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function synchronizationWillPreserveAnEffectiveCustomHooksPath(): void
     {
@@ -296,6 +308,9 @@ final class PackagedHooksTest extends TestCase
         self::assertSame("custom\n", $commit->getErrorOutput());
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function synchronizationWillPreserveAnUnknownHookAndInstallTheMissingHook(): void
     {

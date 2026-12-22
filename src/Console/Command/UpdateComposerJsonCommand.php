@@ -253,7 +253,9 @@ final class UpdateComposerJsonCommand extends Command
 
     /**
      * Returns the Composer scripts managed by this command.
+     *
      * @param array<string, mixed> $manifest
+     *
      * @return array<string, string>
      */
     private function getScripts(array $manifest): array

@@ -9,9 +9,9 @@ $extract = ($argv[1] ?? '') === '--extract-runtime';
 $runtime = $extract
     ? ($argv[2] ?? '')
     : sys_get_temp_dir() . '/fast-forward-dev-tools-' . bin2hex(random_bytes(16));
-if (($extract && (count($argv) !== 3 || !preg_match('~^(?:/|[A-Za-z]:[/\\\\\\\\])~', $runtime)))
-    || !mkdir($runtime, 0700)) {
-    fwrite(STDERR, "Could not create the new DevTools runtime directory.\n");
+if (($extract && (3 !== count($argv) || ! preg_match('~^(?:/|[A-Za-z]:[/\\\\\\\\])~', $runtime)))
+    || ! mkdir($runtime, 0o700)) {
+    fwrite(\STDERR, "Could not create the new DevTools runtime directory.\n");
     exit(1);
 }
 $keepRuntime = false;
@@ -25,7 +25,7 @@ register_shutdown_function(static function () use ($runtime, &$keepRuntime): voi
         RecursiveIteratorIterator::CHILD_FIRST,
     );
     foreach ($files as $file) {
-        if ($file->isDir() && !$file->isLink()) {
+        if ($file->isDir() && ! $file->isLink()) {
             rmdir($file->getPathname());
         } else {
             unlink($file->getPathname());
@@ -45,8 +45,8 @@ define('FAST_FORWARD_DEV_TOOLS_PHAR', __FILE__);
 
 if (($argv[1] ?? '') === 'hook:grumphp') {
     $process = proc_open(
-        [PHP_BINARY, $runtime . '/vendor/bin/grumphp', ...array_slice($argv, 2)],
-        [STDIN, STDOUT, STDERR],
+        [\PHP_BINARY, $runtime . '/vendor/bin/grumphp', ...array_slice($argv, 2)],
+        [\STDIN, \STDOUT, \STDERR],
         $pipes,
     );
     exit(is_resource($process) ? proc_close($process) : 1);

@@ -130,9 +130,6 @@
                 "/rector.php"
             ]
         },
-        "skills": {
-            "source": "resources/skills"
-        },
         "phar": {
             "runtime-packages": [
                 "container-interop/service-provider",
@@ -176,6 +173,9 @@
                 "thecodingmachine/safe",
                 "twig/twig"
             ]
+        },
+        "skills": {
+            "source": "resources/skills"
         }
     },
     "scripts": {

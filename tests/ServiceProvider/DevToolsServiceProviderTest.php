@@ -112,6 +112,9 @@ final class DevToolsServiceProviderTest extends TestCase
         self::assertNotEmpty($factories);
     }
 
+    /**
+     * @return void
+     */
     #[Test]
     public function detectorResolvesToTheSharedEnvironmentDetector(): void
     {
