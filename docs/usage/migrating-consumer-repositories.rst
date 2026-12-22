@@ -128,7 +128,9 @@ Consumer repositories commonly protect ``main``. That is compatible with the
 Fast Forward model:
 
 - pull requests receive generated previews and bot updates on the PR branch;
-- report previews are published under PR-specific Pages paths;
+- branches in the same repository receive a Pages preview for each pull
+  request, while pull requests from forks receive a reports artifact in the
+  Actions run;
 - the direct Wiki workflow generates a read-only artifact on pull requests,
   without publishing a preview branch or committing a submodule pointer;
 - post-merge jobs publish final reports and wiki content from ``main``.
@@ -147,7 +149,8 @@ Use one migration pull request per consumer repository:
 3. review and adapt generated files;
 4. run the smallest relevant local verification command;
 5. open the pull request and let GitHub Actions create previews;
-6. verify report preview links and the generated Wiki artifact before merge;
+6. verify the Pages preview or reports artifact and the generated Wiki
+   artifact before merge;
 7. merge through the protected ``main`` branch.
 
 After merge, confirm that the final reports and wiki pages reflect the merged
