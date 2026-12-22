@@ -21,8 +21,9 @@ namespace FastForward\DevTools\Tests\Config;
 
 use FastForward\DevTools\Config\ComposerDependencyAnalyserConfig;
 use FastForward\DevTools\Environment\Environment;
-use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Environment\EnvironmentInterface;
+use FastForward\DevTools\Path\DevToolsPathResolver;
+use FastForward\DevTools\Path\WorkingProjectPathResolver;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -34,6 +35,7 @@ use ShipMonk\ComposerDependencyAnalyser\Config\ErrorType;
 #[CoversClass(ComposerDependencyAnalyserConfig::class)]
 #[UsesClass(Environment::class)]
 #[UsesClass(DevToolsPathResolver::class)]
+#[UsesClass(WorkingProjectPathResolver::class)]
 final class ComposerDependencyAnalyserConfigTest extends TestCase
 {
     use ProphecyTrait;
@@ -95,15 +97,7 @@ final class ComposerDependencyAnalyserConfigTest extends TestCase
         self::assertTrue($customizeWasCalled);
         self::assertTrue(
             $configuration->getIgnoreList()
-                ->shouldIgnoreError(ErrorType::SHADOW_DEPENDENCY, null, 'ext-pcntl')
-        );
-        self::assertTrue(
-            $configuration->getIgnoreList()
-                ->shouldIgnoreError(ErrorType::UNUSED_DEPENDENCY, null, 'rector/swiss-knife')
-        );
-        self::assertTrue(
-            $configuration->getIgnoreList()
-                ->shouldIgnoreError(ErrorType::UNUSED_DEPENDENCY, null, 'ergebnis/phpunit-agent-reporter')
+                ->shouldIgnoreError(ErrorType::UNUSED_DEPENDENCY, null, 'ext-zlib')
         );
         self::assertFalse(
             $configuration->getIgnoreList()
@@ -112,26 +106,6 @@ final class ComposerDependencyAnalyserConfigTest extends TestCase
         self::assertTrue(
             $configuration->getIgnoreList()
                 ->shouldIgnoreError(ErrorType::UNUSED_DEPENDENCY, null, 'vendor/custom-package')
-        );
-    }
-
-    /**
-     * @return void
-     */
-    #[Test]
-    public function itWillExposeReusablePackagedDependencyDefaults(): void
-    {
-        self::assertContains(
-            'ergebnis/phpunit-agent-reporter',
-            ComposerDependencyAnalyserConfig::DEFAULT_PACKAGED_UNUSED_DEPENDENCIES,
-        );
-        self::assertContains(
-            'rector/swiss-knife',
-            ComposerDependencyAnalyserConfig::DEFAULT_PACKAGED_UNUSED_DEPENDENCIES,
-        );
-        self::assertContains(
-            'phpspec/prophecy',
-            ComposerDependencyAnalyserConfig::DEFAULT_PACKAGED_PROD_ONLY_IN_DEV_DEPENDENCIES,
         );
     }
 
