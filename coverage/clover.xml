@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1797946825">
-  <project timestamp="1797946825" name="Clover Coverage">
+<coverage generated="1797947946">
+  <project timestamp="1797947946" name="Clover Coverage">
     <package name="FastForward\DevTools\CodeOwners">
       <file name="/home/runner/work/dev-tools/dev-tools/src/CodeOwners/CodeOwnersGenerator.php">
         <class name="FastForward\DevTools\CodeOwners\CodeOwnersGenerator" namespace="FastForward\DevTools\CodeOwners">
@@ -4033,75 +4033,76 @@
     <package name="FastForward\DevTools\Container\ServiceProvider">
       <file name="/home/runner/work/dev-tools/dev-tools/src/Container/ServiceProvider/DevToolsServiceProvider.php">
         <class name="FastForward\DevTools\Container\ServiceProvider\DevToolsServiceProvider" namespace="FastForward\DevTools\Container\ServiceProvider">
-          <metrics complexity="2" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="64" coveredstatements="64" elements="66" coveredelements="66"/>
+          <metrics complexity="2" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="65" coveredstatements="65" elements="67" coveredelements="67"/>
         </class>
-        <line num="125" type="method" name="getFactories" visibility="public" complexity="1" crap="1" count="2"/>
-        <line num="127" type="stmt" count="2"/>
-        <line num="129" type="stmt" count="2"/>
-        <line num="130" type="stmt" count="2"/>
-        <line num="131" type="stmt" count="2"/>
-        <line num="132" type="stmt" count="2"/>
-        <line num="133" type="stmt" count="2"/>
-        <line num="134" type="stmt" count="2"/>
-        <line num="135" type="stmt" count="2"/>
-        <line num="136" type="stmt" count="2"/>
-        <line num="137" type="stmt" count="2"/>
-        <line num="138" type="stmt" count="2"/>
-        <line num="139" type="stmt" count="2"/>
-        <line num="142" type="stmt" count="2"/>
-        <line num="143" type="stmt" count="2"/>
-        <line num="144" type="stmt" count="2"/>
-        <line num="145" type="stmt" count="2"/>
-        <line num="146" type="stmt" count="2"/>
-        <line num="149" type="stmt" count="2"/>
-        <line num="150" type="stmt" count="2"/>
-        <line num="153" type="stmt" count="2"/>
-        <line num="156" type="stmt" count="2"/>
-        <line num="159" type="stmt" count="2"/>
-        <line num="162" type="stmt" count="2"/>
-        <line num="163" type="stmt" count="2"/>
-        <line num="164" type="stmt" count="2"/>
-        <line num="165" type="stmt" count="2"/>
-        <line num="166" type="stmt" count="2"/>
-        <line num="167" type="stmt" count="2"/>
-        <line num="170" type="stmt" count="2"/>
-        <line num="171" type="stmt" count="2"/>
-        <line num="174" type="stmt" count="2"/>
-        <line num="175" type="stmt" count="2"/>
-        <line num="176" type="stmt" count="2"/>
-        <line num="177" type="stmt" count="2"/>
-        <line num="178" type="stmt" count="2"/>
-        <line num="179" type="stmt" count="2"/>
-        <line num="180" type="stmt" count="2"/>
-        <line num="181" type="stmt" count="2"/>
-        <line num="182" type="stmt" count="2"/>
-        <line num="183" type="stmt" count="2"/>
-        <line num="184" type="stmt" count="2"/>
-        <line num="185" type="stmt" count="2"/>
-        <line num="186" type="stmt" count="2"/>
-        <line num="187" type="stmt" count="2"/>
-        <line num="188" type="stmt" count="2"/>
-        <line num="191" type="stmt" count="2"/>
-        <line num="194" type="stmt" count="2"/>
-        <line num="195" type="stmt" count="2"/>
-        <line num="198" type="stmt" count="2"/>
-        <line num="199" type="stmt" count="2"/>
-        <line num="200" type="stmt" count="2"/>
-        <line num="203" type="stmt" count="2"/>
-        <line num="204" type="stmt" count="2"/>
-        <line num="205" type="stmt" count="2"/>
-        <line num="206" type="stmt" count="2"/>
-        <line num="207" type="stmt" count="2"/>
-        <line num="208" type="stmt" count="2"/>
-        <line num="211" type="stmt" count="2"/>
-        <line num="212" type="stmt" count="2"/>
-        <line num="215" type="stmt" count="2"/>
-        <line num="216" type="stmt" count="2"/>
-        <line num="217" type="stmt" count="2"/>
-        <line num="218" type="stmt" count="2"/>
-        <line num="224" type="method" name="getExtensions" visibility="public" complexity="1" crap="1" count="1"/>
-        <line num="226" type="stmt" count="1"/>
-        <metrics loc="229" ncloc="191" classes="1" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="64" coveredstatements="64" elements="66" coveredelements="66"/>
+        <line num="127" type="method" name="getFactories" visibility="public" complexity="1" crap="1" count="3"/>
+        <line num="129" type="stmt" count="3"/>
+        <line num="131" type="stmt" count="3"/>
+        <line num="132" type="stmt" count="3"/>
+        <line num="133" type="stmt" count="3"/>
+        <line num="134" type="stmt" count="3"/>
+        <line num="135" type="stmt" count="3"/>
+        <line num="136" type="stmt" count="3"/>
+        <line num="137" type="stmt" count="3"/>
+        <line num="138" type="stmt" count="3"/>
+        <line num="139" type="stmt" count="3"/>
+        <line num="140" type="stmt" count="3"/>
+        <line num="141" type="stmt" count="3"/>
+        <line num="142" type="stmt" count="3"/>
+        <line num="145" type="stmt" count="3"/>
+        <line num="146" type="stmt" count="3"/>
+        <line num="147" type="stmt" count="3"/>
+        <line num="148" type="stmt" count="3"/>
+        <line num="149" type="stmt" count="3"/>
+        <line num="152" type="stmt" count="3"/>
+        <line num="153" type="stmt" count="3"/>
+        <line num="156" type="stmt" count="3"/>
+        <line num="159" type="stmt" count="3"/>
+        <line num="162" type="stmt" count="3"/>
+        <line num="165" type="stmt" count="3"/>
+        <line num="166" type="stmt" count="3"/>
+        <line num="167" type="stmt" count="3"/>
+        <line num="168" type="stmt" count="3"/>
+        <line num="169" type="stmt" count="3"/>
+        <line num="170" type="stmt" count="3"/>
+        <line num="173" type="stmt" count="3"/>
+        <line num="174" type="stmt" count="3"/>
+        <line num="177" type="stmt" count="3"/>
+        <line num="178" type="stmt" count="3"/>
+        <line num="179" type="stmt" count="3"/>
+        <line num="180" type="stmt" count="3"/>
+        <line num="181" type="stmt" count="3"/>
+        <line num="182" type="stmt" count="3"/>
+        <line num="183" type="stmt" count="3"/>
+        <line num="184" type="stmt" count="3"/>
+        <line num="185" type="stmt" count="3"/>
+        <line num="186" type="stmt" count="3"/>
+        <line num="187" type="stmt" count="3"/>
+        <line num="188" type="stmt" count="3"/>
+        <line num="189" type="stmt" count="3"/>
+        <line num="190" type="stmt" count="3"/>
+        <line num="191" type="stmt" count="3"/>
+        <line num="194" type="stmt" count="3"/>
+        <line num="197" type="stmt" count="3"/>
+        <line num="198" type="stmt" count="3"/>
+        <line num="201" type="stmt" count="3"/>
+        <line num="202" type="stmt" count="3"/>
+        <line num="203" type="stmt" count="3"/>
+        <line num="206" type="stmt" count="3"/>
+        <line num="207" type="stmt" count="3"/>
+        <line num="208" type="stmt" count="3"/>
+        <line num="209" type="stmt" count="3"/>
+        <line num="210" type="stmt" count="3"/>
+        <line num="211" type="stmt" count="3"/>
+        <line num="214" type="stmt" count="3"/>
+        <line num="215" type="stmt" count="3"/>
+        <line num="218" type="stmt" count="3"/>
+        <line num="219" type="stmt" count="3"/>
+        <line num="220" type="stmt" count="3"/>
+        <line num="221" type="stmt" count="3"/>
+        <line num="227" type="method" name="getExtensions" visibility="public" complexity="1" crap="1" count="1"/>
+        <line num="229" type="stmt" count="1"/>
+        <metrics loc="232" ncloc="194" classes="1" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="65" coveredstatements="65" elements="67" coveredelements="67"/>
       </file>
     </package>
     <package name="FastForward\DevTools\Environment">
@@ -4123,8 +4124,8 @@
         <class name="FastForward\DevTools\Environment\RuntimeEnvironment" namespace="FastForward\DevTools\Environment">
           <metrics complexity="8" methods="6" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="10" coveredstatements="9" elements="16" coveredelements="14"/>
         </class>
-        <line num="33" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="14"/>
-        <line num="36" type="stmt" count="14"/>
+        <line num="33" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="16"/>
+        <line num="36" type="stmt" count="16"/>
         <line num="43" type="method" name="isEnabled" visibility="public" complexity="1" crap="1" count="11"/>
         <line num="45" type="stmt" count="11"/>
         <line num="51" type="method" name="isGithubActions" visibility="public" complexity="1" crap="1" count="3"/>
@@ -4137,8 +4138,8 @@
         <line num="73" type="stmt" count="2"/>
         <line num="74" type="stmt" count="2"/>
         <line num="77" type="stmt" count="0"/>
-        <line num="83" type="method" name="isAgentPresent" visibility="public" complexity="1" crap="1" count="1"/>
-        <line num="85" type="stmt" count="1"/>
+        <line num="83" type="method" name="isAgentPresent" visibility="public" complexity="1" crap="1" count="3"/>
+        <line num="85" type="stmt" count="3"/>
         <metrics loc="88" ncloc="50" classes="1" methods="6" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="10" coveredstatements="9" elements="16" coveredelements="14"/>
       </file>
     </package>
@@ -6157,6 +6158,6 @@
         <metrics loc="148" ncloc="58" classes="1" methods="8" coveredmethods="8" conditionals="0" coveredconditionals="0" statements="8" coveredstatements="8" elements="16" coveredelements="16"/>
       </file>
     </package>
-    <metrics files="143" loc="20247" ncloc="12316" classes="104" methods="531" coveredmethods="407" conditionals="0" coveredconditionals="0" statements="4794" coveredstatements="4361" elements="5325" coveredelements="4768"/>
+    <metrics files="143" loc="20250" ncloc="12319" classes="104" methods="531" coveredmethods="407" conditionals="0" coveredconditionals="0" statements="4795" coveredstatements="4362" elements="5326" coveredelements="4769"/>
   </project>
 </coverage>

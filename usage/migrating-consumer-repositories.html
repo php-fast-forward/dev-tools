@@ -3338,7 +3338,9 @@ Fast Forward model:</p>
 <ul>
     <li class="dash">pull requests receive generated previews and bot updates on the PR branch;</li>
 
-    <li class="dash">report previews are published under PR-specific Pages paths;</li>
+    <li class="dash">branches in the same repository receive a Pages preview for each pull
+request, while pull requests from forks receive a reports artifact in the
+Actions run;</li>
 
     <li class="dash">the direct Wiki workflow generates a read-only artifact on pull requests,
 without publishing a preview branch or committing a submodule pointer;</li>
@@ -3376,7 +3378,8 @@ maintainers must apply those bot-managed changes manually before merge.</p>
 
     <li value="5">open the pull request and let GitHub Actions create previews;</li>
 
-    <li value="6">verify report preview links and the generated Wiki artifact before merge;</li>
+    <li value="6">verify the Pages preview or reports artifact and the generated Wiki
+artifact before merge;</li>
 
     <li value="7">merge through the protected <code>main</code>
  branch.</li>
