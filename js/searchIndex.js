@@ -791,6 +791,11 @@ Search.appendIndex(
             "summary": "Registers\u0020PHP\u002DCS\u002DFixer\u0020presets\u0020and\u0020the\u0020legacy\u0020Symplify\u0020set\u0020without\u0020deprecated\u0020ECS\u0020APIs.",
             "url": "classes/FastForward-DevTools-Config-ECSConfig.html#method_applyPhpCsFixerSets"
         },                {
+            "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003AphpdocTagFixers\u0028\u0029",
+            "name": "phpdocTagFixers",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Config-ECSConfig.html#method_phpdocTagFixers"
+        },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003ADEFAULT_PHP_CS_FIXER_SETS",
             "name": "DEFAULT_PHP_CS_FIXER_SETS",
             "summary": "",
@@ -810,6 +815,16 @@ Search.appendIndex(
             "name": "DEFAULT_CONFIGURED_RULES",
             "summary": "",
             "url": "classes/FastForward-DevTools-Config-ECSConfig.html#constant_DEFAULT_CONFIGURED_RULES"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003APHPDOC_TAG_FIXERS",
+            "name": "PHPDOC_TAG_FIXERS",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Config-ECSConfig.html#constant_PHPDOC_TAG_FIXERS"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003ALEGACY_PHPDOC_TAG_FIXER",
+            "name": "LEGACY_PHPDOC_TAG_FIXER",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Config-ECSConfig.html#constant_LEGACY_PHPDOC_TAG_FIXER"
         },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\RectorConfig",
             "name": "RectorConfig",
