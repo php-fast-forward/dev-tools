@@ -2,7 +2,7 @@
 name: fast-forward-sphinx-docs
 description: Generate or refresh Sphinx reStructuredText documentation for Fast Forward PHP packages. Use when an agent needs to create package docs in `docs/`, expand existing `.rst` sections, document APIs or workflows, or keep Fast Forward documentation structure consistent.
 license: MIT
-compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the isolated CLI with CPX or a repository-defined script. Inspect the repository PHP and tool versions before use.
+compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the installed PHAR or a repository-defined script. Inspect the repository PHP and tool versions before use.
 metadata:
   api-baseline: "2.0.0"
 ---

@@ -35,7 +35,7 @@ changelog, without PR progress or execution receipts.
 
 ```bash
 # Build HTML docs locally
-cpx --skip-local fast-forward/dev-tools:2.0.0 docs
+vendor/bin/dev-tools docs
 
 # View in browser (from public/)
 # Or serve locally

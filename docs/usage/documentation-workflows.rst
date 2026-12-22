@@ -44,10 +44,10 @@ Common Examples
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs
+   vendor/bin/dev-tools docs
    vendor/bin/dev-tools docs --source=docs --target=.dev-tools
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports
+   vendor/bin/dev-tools wiki
+   vendor/bin/dev-tools reports
 
 What Each Command Is For
 ------------------------

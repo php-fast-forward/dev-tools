@@ -14,9 +14,9 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" license
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" license [options]
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" license [options]
+   vendor/bin/dev-tools license
+   vendor/bin/dev-tools license [options]
+   vendor/bin/dev-tools license [options]
    vendor/bin/dev-tools license [options]
 
 Options
@@ -48,13 +48,13 @@ Generate LICENSE file:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" license
+   vendor/bin/dev-tools license
 
 Generate to custom path:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" license --target=LICENCE
+   vendor/bin/dev-tools license --target=LICENCE
 
 Exit Codes
 ---------

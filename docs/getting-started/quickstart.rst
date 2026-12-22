@@ -5,9 +5,9 @@ Follow :doc:`installation` to select an exact published runtime version.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" standards
+   vendor/bin/dev-tools tests
+   vendor/bin/dev-tools code-style
+   vendor/bin/dev-tools standards
 
 Use ``--fix`` to allow quality tools to modify files, ``--json`` for structured
 results and ``--working-dir`` to select a project. Create ``docs/index.rst``

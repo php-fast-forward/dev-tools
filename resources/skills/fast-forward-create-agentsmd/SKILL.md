@@ -2,7 +2,7 @@
 name: fast-forward-create-agentsmd
 description: Generate or refresh repository-level AGENTS.md files with actionable setup, workflow, testing, style, and contribution guidance for coding agents. Use when a repository is missing AGENTS.md, when an existing AGENTS.md is stale, or when agent-facing project instructions need to be aligned with the current checkout.
 license: MIT
-compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the isolated CLI with CPX or a repository-defined script. Inspect the repository PHP and tool versions before use.
+compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the installed PHAR or a repository-defined script. Inspect the repository PHP and tool versions before use.
 metadata:
   api-baseline: "2.0.0"
 ---

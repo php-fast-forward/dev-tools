@@ -7,7 +7,12 @@ on:
         description: Published isolated DevTools runtime version for consumer repositories.
         required: false
         type: string
-        default: '2.0.0'
+        default: ''
+      dev-tools-sha256:
+        description: Trusted SHA-256 of dist/dev-tools from the selected release.
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -26,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: php-fast-forward/dev-tools
-          ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('v{0}', inputs.dev-tools-version || '2.0.0') }}
+          ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
           path: .dev-tools-actions
           persist-credentials: false
       - name: Resolve PHP version
@@ -36,6 +41,7 @@ jobs:
         uses: ./.dev-tools-actions/.github/actions/php/setup-composer
         with:
           dev-tools-version: ${{ inputs.dev-tools-version }}
+          dev-tools-sha256: ${{ inputs.dev-tools-sha256 }}
           php-version: ${{ steps.php.outputs.php-version }}
           root-version: dev-main
           install-options: --prefer-dist --no-progress --no-interaction --no-plugins --no-scripts

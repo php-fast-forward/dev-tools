@@ -66,22 +66,41 @@ helpers that already exist in this repository:
 - Keep generated or synchronized surfaces consistent when a change affects
   workflows, wiki output, consumer sync assets, or packaged skills.
 
+## Build and check the PHAR
+
+Install the locked development dependencies and use Box to build the executable
+from a clean staging tree. The staging manifest selects exact package records
+from `composer.lock` using `extra.phar.runtime-packages`. Box and the root
+development dependencies are build-time inputs.
+
+```bash
+work_dir=$(mktemp -d)
+php scripts/phar/prepare.php "$work_dir/runtime"
+box validate "$work_dir/runtime/box.json"
+box compile --no-parallel --sort-compiled-files --config="$work_dir/runtime/box.json"
+box verify "$work_dir/runtime/dist/dev-tools"
+php "$work_dir/runtime/dist/dev-tools" --version
+```
+
+Qualify the executable from outside the source checkout before refreshing
+`dist/dev-tools` in the repository. Composer consumes that tracked executable,
+so check its presence in the package export and verify a fresh consumer install.
+
 ## Changelog Expectations
 
 Notable pull requests add an independent Markdown fragment in `.changelog/`.
-Use the external Fast Forward Changelog CLI with PHP 8.5 and CPX:
-
-Typical flow:
+Use an exact verified Fast Forward Changelog release as described in the
+[Changelog command guide](docs/commands/changelog.rst).
 
 ```bash
-cpx --skip-local fast-forward/changelog add "Describe the notable change." --category=changed --no-interaction
-cpx --skip-local fast-forward/changelog check --no-interaction
+changelog add "Describe the notable change." --category=changed --no-interaction
+changelog check --no-interaction
 ```
 
 After committing the fragment, compare the contribution with `origin/main`:
 
 ```bash
-cpx --skip-local fast-forward/changelog check --since=origin/main --no-interaction
+changelog check --since=origin/main --no-interaction
 ```
 
 The external workflow resolves verified PR links during consolidation; a

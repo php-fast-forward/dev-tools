@@ -14,15 +14,15 @@ shared QA tooling can constrain or bootstrap each other.
 Version 2 separates three contracts:
 
 * Composer dependencies provide application/library PHP APIs.
-* CPX provides the independently resolved DevTools executable and bundled tools.
+* The Box PHAR supplies the DevTools CLI and its bundled tools.
 * LLM Skills provides procedural instructions from an explicitly chosen owner.
 
 A released config/container library can therefore be required by DevTools while
-its own repository invokes DevTools externally. Do not move DevTools into a
-global Composer dependency of the component or install it back into the
-consumer in CI. ``--skip-local`` makes the isolated execution policy explicit.
+its own repository invokes DevTools as a Composer binary or verified
+standalone executable. Composer installs only the DevTools package and checks
+its platform requirements.
 
-A CPX process boundary does not isolate every class loaded by a nested tool.
+Nested tools can load consumer classes within their PHP process.
 PHPUnit tests, custom extensions, Rector rules and configuration imports can
 still share APIs. Keep directly used test libraries in the consumer as needed
 and test real compatibility; do not remove every development dependency just
@@ -31,25 +31,25 @@ because DevTools no longer needs to be one.
 Version 2 contract
 ------------------
 
-* DevTools is a library with ``bin/dev-tools``, without a Composer plugin,
+* DevTools exposes a compiled ``dist/dev-tools``, without a Composer plugin,
   command provider, proxy commands or automatic post-install/update sync.
 * Consumers select an exact published runtime version, for example
-  ``cpx --skip-local fast-forward/dev-tools:2.0.0 tests`` after that release
+  ``vendor/bin/dev-tools tests`` after that release
   has been published and independently verified.
 * ``runtime --json --no-ansi --no-interaction`` supplies actual binary,
-  autoload, package/project root and version paths to automation.
-* CI uses the CPX runtime for consumers and the checked-out binary for DevTools
+  autoload, package/project root and version paths. The PHAR’s runtime paths
+  are temporary.
+* CI uses a verified PHAR for consumers and the checked-out binary for DevTools
   itself. The project's Composer installation stays separate.
 * ``code-style`` checks normalize/ECS without a preliminary
   ``composer update --lock``. Manifest normalization fixes remain explicit.
 * ``dev-tools:sync`` remains an explicit operation for metadata, workflow
   callers, repository defaults, hooks and local Wiki generation.
-* Non-global ``self-update`` runs ``cpx update fast-forward/dev-tools``; global
-  installation retains ``composer global update``. Neither route changes a
-  consumer's exact reviewed runtime or skill-source pin.
+* Upgrade Composer installations by reviewing the package pin. For standalone
+  installations, select verified bytes through explicit setup.
 * Composer Normalize runs as a plugin from the isolated runtime root against
   the absolute consumer manifest with ``--no-update-lock``.
-* Hooks prefer local GrumPHP, otherwise pinned CPX GrumPHP; explicit sync copies
+* Hooks prefer local GrumPHP, then the selected standalone PHAR; explicit sync copies
   local ``grumphp.yml`` without persisting temporary runtime/cache paths.
 * LLM Skills replaces DevTools skill installation. ``skills`` and ``agents``
   commands and generic symlink synchronization are removed. Custom project
@@ -62,11 +62,11 @@ Publish first, migrate consumers second
 ---------------------------------------
 
 The packaged workflow callers target ``@v2.0.0`` and pass the exact
-``dev-tools-version: '2.0.0'`` runtime pin where supported. These templates are
-prepared for the future release; do not copy or synchronize them into consumers
-until the tag and package are published and independently verified. When
-updating a consumer later, update both the reusable-workflow ref and runtime
-version together.
+``dev-tools-version: '2.0.0'`` runtime pin where supported. Once the tag and
+package are published and independently verified, set the consumer repository's
+``DEV_TOOLS_SHA256`` to the trusted digest for that exact release's
+``dist/dev-tools``. Update the reusable-workflow ref, runtime version and
+digest together during consumer migration.
 
 1. Validate DevTools independently against a clean consumer fixture: no
    ``fast-forward/dev-tools`` dependency, independent Composer lockfile,
@@ -81,15 +81,16 @@ version together.
    hooks, workflow callers and skill/agent links. Refresh the inventory live;
    do not assume only Fast Forward repositories consume the public package.
 4. Open one migration PR per consumer. Replace DevTools commands with pinned
-   CPX or reviewed script wrappers. Remove its ``require-dev`` entry and only
-   its obsolete allowlist/configuration entries; regenerate the consumer lock
+   the Composer binary or the verified standalone executable. Update its
+   ``require-dev`` pin for Composer delivery, or remove the entry for standalone
+   delivery. Remove obsolete plugin settings and regenerate the consumer lock
    through Composer, preserving unrelated dependencies and custom scripts.
 5. Configure LLM Skills with a pinned GitHub source for external tools and
    Composer Trusted for libraries actually installed. Review the skill preview,
    provenance and one-owner rule. Preserve local edited instructions.
 6. Preview explicit sync. Compare workflows and hooks deliberately, preserve
    Dependabot policy, and avoid broad overwrite adoption. Replace hard-coded
-   vendor runtime paths with supported runtime discovery.
+   vendor runtime paths with the installed executable or published domain APIs.
 7. Run focused quality commands and full CI on the exact consumer PR head.
    Verify required status identities, coverage, reports and read-only Wiki
    artifacts. Merge remains a maintainer decision.
@@ -149,9 +150,9 @@ acceptance-criteria review before changing them.
      - Composer installer-paths and a required agents bundle conflict with the
        external-tool model. Separate skill distribution from custom role prompts.
    * - `#197 <https://github.com/php-fast-forward/dev-tools/issues/197>`_
-     - Supersede shim prerequisite
-     - CPX addresses tool dependency isolation without a Box/Scoper release
-       pipeline. Retain explicit investigation of shared PHPUnit/public APIs.
+     - Evaluate optional distribution
+     - Phive may distribute the same verified artifact. Keep validation of
+       shared PHPUnit and public APIs with their responsible domains.
    * - `#367 <https://github.com/php-fast-forward/dev-tools/issues/367>`_
      - Retain, align adoption contract
      - Independent docs/Wiki PHP library, CLI, skill and automation fit this
@@ -171,7 +172,7 @@ acceptance-criteria review before changing them.
    * - #14, #8, #262, #265, #266, #267, #268, #269
      - Retain capability questions
      - Static analysis, parallel tests and optional quality tools still require
-       evidence and focused design; CPX changes distribution, not their value.
+       evidence and focused design as separate capabilities.
    * - #246, #248, #142, #163, #164
      - Revalidate against version 2
      - Matrix discovery, structured output, doctor, paths and process dispatch

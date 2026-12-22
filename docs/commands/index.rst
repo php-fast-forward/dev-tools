@@ -1,10 +1,8 @@
 Command Reference
 =================
 
-Detailed documentation for each DevTools command. CPX examples assume
-``DEV_TOOLS_VERSION`` contains an exact published 2.x numeric version selected
-as described in :doc:`../getting-started/installation`. The consumer's own
-Composer dependencies remain separate from the DevTools runtime.
+Examples use the Composer-installed executable. For standalone setup,
+substitute ``.dev-tools/bin/dev-tools``. See :doc:`../getting-started/installation`.
 
 .. toctree::
    :maxdepth: 1

@@ -49,6 +49,9 @@ final class SkillsDistributionTest extends TestCase
         self::assertSame('resources/skills', $composer['extra']['skills']['source']);
         self::assertArrayHasKey('llm/skills', $composer['suggest']);
         self::assertSame('library', $composer['type']);
+        self::assertSame(['dist/dev-tools'], $composer['bin']);
+        self::assertSame(['php', 'ext-phar', 'ext-zlib'], array_keys($composer['require']));
+        self::assertArrayNotHasKey('autoload', $composer);
         self::assertArrayNotHasKey('class', $composer['extra']);
 
         $entrypoints = glob($root . '/resources/skills/*/SKILL.md');

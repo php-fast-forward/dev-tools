@@ -21,8 +21,8 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports [options]
+   vendor/bin/dev-tools reports
+   vendor/bin/dev-tools reports [options]
    vendor/bin/dev-tools reports -- [options]
 
 Options
@@ -70,25 +70,25 @@ Generate reports with defaults:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports
+   vendor/bin/dev-tools reports
 
 Generate to custom directories:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports --target=.dev-tools --coverage=.dev-tools/coverage
+   vendor/bin/dev-tools reports --target=.dev-tools --coverage=.dev-tools/coverage
 
 Generate reports with a custom metrics directory:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports --metrics=.dev-tools/metrics
+   vendor/bin/dev-tools reports --metrics=.dev-tools/metrics
 
 Generate reports with cache disabled for nested docs and tests:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports --no-cache
+   vendor/bin/dev-tools reports --no-cache
 
 Exit Codes
 ---------

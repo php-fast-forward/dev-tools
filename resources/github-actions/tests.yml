@@ -30,6 +30,7 @@ jobs:
     uses: php-fast-forward/dev-tools/.github/workflows/tests.yml@v2.0.0
     with:
       dev-tools-version: '2.0.0'
+      dev-tools-sha256: ${{ vars.DEV_TOOLS_SHA256 }}
       max-outdated: ${{ inputs.max-outdated || -1 }}
       publish-required-statuses: ${{ inputs.publish-required-statuses || false }}
     secrets: inherit

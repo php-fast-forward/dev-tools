@@ -1,0 +1,36 @@
+name: PHAR distribution
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.3'
+          extensions: curl, dom, iconv, mbstring, phar, simplexml, xml, xmlwriter, zlib
+          tools: composer:2.11.4, box:4.7.1
+          coverage: none
+      - name: Compile the locked runtime
+        run: |
+          composer install --no-plugins --no-scripts --prefer-dist --no-interaction --no-progress
+          php scripts/phar/prepare.php "$RUNNER_TEMP/dev-tools-runtime"
+          box validate "$RUNNER_TEMP/dev-tools-runtime/box.json"
+          box compile --no-parallel --sort-compiled-files --config="$RUNNER_TEMP/dev-tools-runtime/box.json"
+          box verify "$RUNNER_TEMP/dev-tools-runtime/dist/dev-tools"
+          cmp "$RUNNER_TEMP/dev-tools-runtime/dist/dev-tools" dist/dev-tools
+      - name: Verify the Composer consumer and offline runtime
+        run: bash tests/Distribution/verify-phar.sh dist/dev-tools

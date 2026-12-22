@@ -4,7 +4,7 @@ FAQ
 How can I use DevTools without require-dev?
 ------------------------------------------
 
-Use CPX with ``--skip-local`` and an exact published version. Follow
+Use the Box PHAR from an exact published version. Follow
 :doc:`getting-started/installation` and :doc:`usage/dev-tools-2-migration`.
 
 Does installation synchronize repository files?
@@ -42,7 +42,7 @@ Use the ``tests`` command with ``--filter``:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --filter=SyncCommandTest
+   vendor/bin/dev-tools tests --filter=SyncCommandTest
 
 Why can my tests double final classes?
 --------------------------------------

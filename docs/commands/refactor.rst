@@ -14,10 +14,10 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" refactor
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" refactor --fix
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" standards --fix refactor
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" refactor [options]
+   vendor/bin/dev-tools refactor
+   vendor/bin/dev-tools refactor --fix
+   vendor/bin/dev-tools standards --fix refactor
+   vendor/bin/dev-tools refactor [options]
    vendor/bin/dev-tools refactor [options]
 
 Options
@@ -47,13 +47,13 @@ Run Rector in dry-run mode:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" refactor
+   vendor/bin/dev-tools refactor
 
 Apply fixes automatically:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" refactor --fix
+   vendor/bin/dev-tools refactor --fix
 
 Exit Codes
 ---------

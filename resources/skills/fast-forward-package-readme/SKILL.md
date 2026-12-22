@@ -2,7 +2,7 @@
 name: fast-forward-package-readme
 description: Generate or refresh README.md files for Fast Forward PHP packages. Use when an agent needs to create a new package README, reorganize an existing README, improve onboarding and discoverability, or align README structure with the Fast Forward ecosystem.
 license: MIT
-compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the isolated CLI with CPX or a repository-defined script. Inspect the repository PHP and tool versions before use.
+compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the installed PHAR or a repository-defined script. Inspect the repository PHP and tool versions before use.
 metadata:
   api-baseline: "2.0.0"
 ---

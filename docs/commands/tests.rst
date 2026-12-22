@@ -21,9 +21,9 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests [path] [options]
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests [path] [options]
+   vendor/bin/dev-tools tests
+   vendor/bin/dev-tools tests [path] [options]
+   vendor/bin/dev-tools tests [path] [options]
    vendor/bin/dev-tools tests [path] [options]
 
 Arguments
@@ -81,62 +81,62 @@ Run all tests:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests
+   vendor/bin/dev-tools tests
 
 Run tests in a specific directory:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests ./tests/unit
+   vendor/bin/dev-tools tests ./tests/unit
 
 Run with coverage report:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --coverage=.dev-tools/coverage
+   vendor/bin/dev-tools tests --coverage=.dev-tools/coverage
 
 Run with concise coverage text output:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --coverage=.dev-tools/coverage --coverage-summary
+   vendor/bin/dev-tools tests --coverage=.dev-tools/coverage --coverage-summary
 
 Run tests matching a pattern:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --filter=EventTracerTest
+   vendor/bin/dev-tools tests --filter=EventTracerTest
 
 Run with minimum coverage enforcement:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --min-coverage=80
+   vendor/bin/dev-tools tests --min-coverage=80
 
 Run with structured JSON output:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --json
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --pretty-json
+   vendor/bin/dev-tools tests --json
+   vendor/bin/dev-tools tests --pretty-json
 
 Run without cache:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --no-cache
+   vendor/bin/dev-tools tests --no-cache
 
 Force cache on explicitly:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --cache
+   vendor/bin/dev-tools tests --cache
 
 Run with PHPUnit progress output enabled:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --progress
+   vendor/bin/dev-tools tests --progress
 
 Exit Codes
 ---------

@@ -17,11 +17,11 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style
+   vendor/bin/dev-tools code-style
+   vendor/bin/dev-tools code-style
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style --fix
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" standards --fix code-style
+   vendor/bin/dev-tools code-style --fix
+   vendor/bin/dev-tools standards --fix code-style
 
    vendor/bin/dev-tools code-style [options]
 
@@ -48,14 +48,14 @@ Check code style (dry-run):
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style
+   vendor/bin/dev-tools code-style
 
 Fix code style automatically:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style --fix
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" standards --fix code-style
+   vendor/bin/dev-tools code-style --fix
+   vendor/bin/dev-tools standards --fix code-style
 
 Exit Codes
 ---------

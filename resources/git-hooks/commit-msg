@@ -33,18 +33,16 @@ run_grumphp() {
     vendor/bin/grumphp "$@"
   elif [ -x "vendor/bin/grumphp.phar" ]; then
     vendor/bin/grumphp.phar "$@"
+  elif [ -x "./.dev-tools/bin/dev-tools" ]; then
+    ./.dev-tools/bin/dev-tools hook:grumphp "$@"
   else
-    cpx --skip-local phpro/grumphp-shim:2.26.0 grumphp "$@"
+    printf '%s\n' 'DevTools hooks require a project-local GrumPHP binary or the verified DevTools PHAR at .dev-tools/bin/dev-tools.' >&2
+    return 1
   fi
 }
 
-if command -v cpx >/dev/null 2>&1 || [ -x vendor/bin/grumphp ] || [ -x vendor/bin/grumphp.phar ]; then
-  if [ -n "${GRUMPHP_CONFIG_FILE}" ]; then
-    printf "%s\n" "${DIFF}" | run_grumphp '--config' "${GRUMPHP_CONFIG_FILE}" 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
-  else
-    printf "%s\n" "${DIFF}" | run_grumphp 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
-  fi
+if [ -n "${GRUMPHP_CONFIG_FILE}" ]; then
+  printf "%s\n" "${DIFF}" | run_grumphp '--config' "${GRUMPHP_CONFIG_FILE}" 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
 else
-  printf '%s\n' 'DevTools hooks require CPX or a project-local GrumPHP binary.' >&2
-  exit 1
+  printf "%s\n" "${DIFF}" | run_grumphp 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
 fi

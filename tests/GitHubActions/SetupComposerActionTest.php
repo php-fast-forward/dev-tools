@@ -28,6 +28,7 @@ use Symfony\Component\Process\Process;
 use function Safe\chmod;
 use function Safe\file_get_contents;
 use function Safe\file_put_contents;
+use function Safe\hash_file;
 use function Safe\json_encode;
 use function Safe\mkdir;
 use function Safe\realpath;
@@ -65,7 +66,9 @@ final class SetupComposerActionTest extends TestCase
     public function detectRuntimeWillUseTheWorkspaceRootForDevToolsSelfTests(): void
     {
         $this->createRuntime($this->workspace);
-        $process = $this->runScript('detect-dev-tools-runtime.sh');
+        $process = $this->runScript('detect-dev-tools-runtime.sh', [
+            'GITHUB_REPOSITORY' => 'php-fast-forward/dev-tools',
+        ]);
         self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
         $outputs = $this->readValues('output');
         self::assertSame('local', $outputs['source']);
@@ -84,40 +87,31 @@ final class SetupComposerActionTest extends TestCase
         $this->createRuntime($this->workspace . '/.dev-tools-actions');
         $process = $this->runScript('detect-dev-tools-runtime.sh');
         self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
-        self::assertSame('cpx', $this->readValues('output')['source']);
+        self::assertSame('phar', $this->readValues('output')['source']);
     }
 
     /**
      * @return void
      */
     #[Test]
-    public function consumerRuntimeWillUsePinnedCpxMetadataAndPreserveArguments(): void
+    public function consumerRuntimeWillUseVerifiedPharAndPreserveArguments(): void
     {
-        $runtime = $this->workspace . '/isolated runtime';
-        $this->createRuntime($runtime);
-        $this->createCpx(json_encode([
-            'binary' => $runtime . '/bin/dev-tools',
-            'autoload' => $runtime . '/vendor/autoload.php',
-        ]));
-
+        $digest = $this->createPharFixture();
         $process = $this->runScript('expose-dev-tools-runtime.sh', [
             'INPUT_DEV_TOOLS_VERSION' => '2.0.1',
+            'INPUT_DEV_TOOLS_SHA256' => strtoupper($digest),
         ]);
         self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
         $outputs = $this->readValues('output');
         $environment = $this->readValues('env');
 
-        self::assertSame('cpx', $outputs['source']);
-        self::assertSame($runtime . '/bin/dev-tools', $outputs['binary']);
-        self::assertSame($runtime . '/vendor/autoload.php', $outputs['autoload']);
+        self::assertSame('phar', $outputs['source']);
+        self::assertSame($digest, hash_file('sha256', $outputs['binary']));
+        self::assertFileExists($outputs['autoload']);
         self::assertSame($outputs['autoload'], $environment['DEV_TOOLS_AUTOLOAD']);
         self::assertSame($outputs['autoload'], $environment['DEV_TOOLS_AUTO_RESOLVE_AUTOLOAD']);
         self::assertSame($outputs['binary'], $environment['DEV_TOOLS_BINARY']);
-        self::assertSame('cpx', $environment['DEV_TOOLS_RUNTIME_SOURCE']);
-        self::assertStringContainsString(
-            "--skip-local\nfast-forward/dev-tools:2.0.1\nruntime\n--json",
-            file_get_contents($this->workspace . '/cpx-arguments')
-        );
+        self::assertSame('phar', $environment['DEV_TOOLS_RUNTIME_SOURCE']);
         self::assertStringContainsString(
             $this->workspace . '/dev-tools-runtime/bin',
             file_get_contents($this->workspace . '/path')
@@ -128,60 +122,57 @@ final class SetupComposerActionTest extends TestCase
         self::assertSame("wiki\n--target=directory with spaces\n", $command->getOutput());
     }
 
-    /**
-     * @return void
-     */
     #[Test]
-    public function consumerRuntimeWillRejectRelativeMetadataPaths(): void
+    public function consumerRuntimeWillRejectMismatchedDigestBeforeExecutingPhar(): void
     {
-        $this->createCpx('{"binary":"vendor/bin/dev-tools","autoload":"vendor/autoload.php"}');
-        $process = $this->runScript('expose-dev-tools-runtime.sh');
+        $digest = $this->createPharFixture();
+        file_put_contents($this->workspace . '/.dev-tools-actions/dist/dev-tools', "<?php file_put_contents('executed', 'yes');");
+
+        $process = $this->runScript('expose-dev-tools-runtime.sh', [
+            'INPUT_DEV_TOOLS_VERSION' => '2.0.1',
+            'INPUT_DEV_TOOLS_SHA256' => $digest,
+        ]);
         self::assertFalse($process->isSuccessful());
-        self::assertStringContainsString('Invalid DevTools runtime path', $process->getErrorOutput());
+        self::assertStringContainsString('SHA-256 does not match the trusted digest', $process->getErrorOutput());
+        self::assertFileDoesNotExist($this->workspace . '/executed');
         self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
-    /**
-     * @return void
-     */
     #[Test]
     public function consumerRuntimeWillRejectMissingAutoload(): void
     {
-        $this->createRuntime($this->workspace . '/isolated');
-        $this->createCpx(json_encode([
-            'binary' => $this->workspace . '/isolated/bin/dev-tools',
-            'autoload' => $this->workspace . '/missing.php',
-        ]));
-        $process = $this->runScript('expose-dev-tools-runtime.sh');
+        $process = $this->runScript('expose-dev-tools-runtime.sh', [
+            'INPUT_DEV_TOOLS_VERSION' => '2.0.1',
+            'INPUT_DEV_TOOLS_SHA256' => $this->createPharFixture('<?php exit(0);'),
+        ]);
         self::assertFalse($process->isSuccessful());
         self::assertStringContainsString('autoload file was not found', $process->getErrorOutput());
+        self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
-    /**
-     * @return void
-     */
     #[Test]
-    public function consumerRuntimeWillRejectFloatingVersionsBeforeExecutingCpx(): void
+    public function consumerRuntimeWillRejectFloatingVersions(): void
     {
-        $this->createCpx('{}');
         $process = $this->runScript('expose-dev-tools-runtime.sh', [
             'INPUT_DEV_TOOLS_VERSION' => 'dev-main',
+            'INPUT_DEV_TOOLS_SHA256' => $this->createPharFixture(),
         ]);
         self::assertFalse($process->isSuccessful());
         self::assertStringContainsString('must be an exact published version', $process->getErrorOutput());
-        self::assertFileDoesNotExist($this->workspace . '/cpx-arguments');
+        self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
-    /**
-     * @return void
-     */
     #[Test]
-    public function actionWillInstallCpxWithoutInstallingWorkflowSourceDependencies(): void
+    public function consumerRuntimeWillRequireAnExplicitTrustedDigest(): void
     {
-        $contents = file_get_contents(self::ACTION_PATH . '/action.yml');
-        self::assertStringContainsString('tools: cpx', $contents);
-        self::assertStringContainsString("default: '2.0.0'", $contents);
-        self::assertStringNotContainsString('Install fallback DevTools runtime', $contents);
+        $this->createPharFixture();
+
+        $process = $this->runScript('expose-dev-tools-runtime.sh', [
+            'INPUT_DEV_TOOLS_VERSION' => '2.0.1',
+        ]);
+        self::assertFalse($process->isSuccessful());
+        self::assertStringContainsString('must be the trusted SHA-256', $process->getErrorOutput());
+        self::assertFileDoesNotExist($this->workspace . '/env');
     }
 
     /**
@@ -202,20 +193,26 @@ final class SetupComposerActionTest extends TestCase
         chmod($root . '/bin/dev-tools', 0o755);
     }
 
-    /**
-     * @param string $metadata
-     *
-     * @return void
-     */
-    private function createCpx(string $metadata): void
+    private function createPharFixture(?string $contents = null): string
     {
-        mkdir($this->workspace . '/mock-bin', 0o777, true);
-        file_put_contents($this->workspace . '/metadata.json', $metadata);
-        file_put_contents(
-            $this->workspace . '/mock-bin/cpx',
-            "#!/usr/bin/env bash\nprintf '%s\\n' \"\$@\" > cpx-arguments\ncat metadata.json\n"
+        $root = $this->workspace . '/.dev-tools-actions/dist';
+        mkdir($root, 0o755, true);
+        $path = $root . '/dev-tools';
+        file_put_contents($path, $contents ?? <<<'PHP'
+            #!/usr/bin/env php
+            <?php
+
+            if ('--extract-runtime' === $argv[1]) {
+                mkdir($argv[2] . '/vendor', 0700, true);
+                file_put_contents($argv[2] . '/vendor/autoload.php', '<?php');
+                exit(0);
+            }
+
+            echo implode(PHP_EOL, array_slice($argv, 1)), PHP_EOL;
+            PHP
         );
-        chmod($this->workspace . '/mock-bin/cpx', 0o755);
+
+        return hash_file('sha256', $path);
     }
 
     /**
@@ -229,7 +226,8 @@ final class SetupComposerActionTest extends TestCase
             'GITHUB_ENV' => $this->workspace . '/env',
             'GITHUB_PATH' => $this->workspace . '/path',
             'RUNNER_TEMP' => $this->workspace,
-            'PATH' => $this->workspace . '/mock-bin:' . getenv('PATH'),
+            'GITHUB_REPOSITORY' => 'example/consumer',
+            'INPUT_DEV_TOOLS_SHA256' => '',
         ]);
         $process->run();
 

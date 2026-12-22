@@ -2,7 +2,7 @@
 name: fast-forward-github-issues
 description: Draft, create, update, comment on, and close GitHub issues for Fast Forward repositories. Use when an agent needs to turn a brief feature, bug, or task prompt into a production-ready issue, refine existing issue content, publish or update it on GitHub, manage existing metadata such as labels, types, milestones, projects, and project fields, add issue comments, or close tracked work without leaving the local workflow.
 license: MIT
-compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the isolated CLI with CPX or a repository-defined script. Inspect the repository PHP and tool versions before use.
+compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the installed PHAR or a repository-defined script. Inspect the repository PHP and tool versions before use.
 metadata:
   api-baseline: "2.0.0"
 ---

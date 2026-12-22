@@ -2,7 +2,7 @@
 name: fast-forward-github-pull-request
 description: Implement a ready Fast Forward GitHub issue on an isolated branch, verify code, tests, and documentation impacts, and open or update the corresponding pull request. Use when an agent needs to move an issue through the GitHub implementation-to-PR workflow, or when the user asks to work through ready issues sequentially. Resolve repository or pull-request context through local git and GitHub data when needed.
 license: MIT
-compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the isolated CLI with CPX or a repository-defined script. Inspect the repository PHP and tool versions before use.
+compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the installed PHAR or a repository-defined script. Inspect the repository PHP and tool versions before use.
 metadata:
   api-baseline: "2.0.0"
 ---

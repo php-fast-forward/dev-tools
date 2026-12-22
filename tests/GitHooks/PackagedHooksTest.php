@@ -29,6 +29,7 @@ use Symfony\Component\Process\Process;
 
 use function Safe\chmod;
 use function Safe\file_get_contents;
+use function Safe\fileperms;
 use function Safe\file_put_contents;
 use function Safe\realpath;
 
@@ -116,12 +117,12 @@ final class PackagedHooksTest extends TestCase
      */
     #[Test]
     #[DataProvider('hookExecutions')]
-    public function packagedHookWillInvokeCpxOnceWithArgumentsDiffAndOriginalExitStatus(
+    public function packagedHookWillInvokeSelectedPharOnceWithArgumentsDiffAndOriginalExitStatus(
         string $hook,
         bool $config,
         int $status
     ): void {
-        $this->writeRunner('bin/cpx');
+        $this->writeRunner('.dev-tools/bin/dev-tools');
         if ($config) {
             file_put_contents($this->project . '/grumphp.yml', "grumphp: {}\n");
         }
@@ -158,11 +159,10 @@ final class PackagedHooksTest extends TestCase
      */
     #[Test]
     #[DataProvider('localRunners')]
-    public function packagedHookWillPreferExecutableLocalRunnerToCpx(string $hook, string $runner): void
+    public function packagedHookWillPreferExecutableLocalRunnerToSelectedPhar(string $hook, string $runner): void
     {
         $this->writeRunner('vendor/bin/' . $runner);
-        file_put_contents($this->project . '/bin/cpx', "#!/bin/sh\nexit 99\n");
-        chmod($this->project . '/bin/cpx', 0o755);
+        $this->writeRunner('.dev-tools/bin/dev-tools');
         file_put_contents($this->project . '/grumphp.yml', "grumphp: {}\n");
 
         $process = $this->executeHook($hook, 17);
@@ -186,7 +186,7 @@ final class PackagedHooksTest extends TestCase
 
         self::assertSame(1, $process->getExitCode());
         self::assertStringContainsString(
-            'DevTools hooks require CPX or a project-local GrumPHP binary.',
+            'DevTools hooks require a project-local GrumPHP binary or the verified DevTools PHAR',
             $process->getErrorOutput()
         );
         self::assertFileDoesNotExist($this->project . '/calls');
@@ -209,7 +209,7 @@ final class PackagedHooksTest extends TestCase
             'GIT_OBJECT_DIRECTORY' => $this->project . '/foreign-objects',
             'GIT_ALTERNATE_OBJECT_DIRECTORIES' => $this->project . '/foreign-alternate-objects',
         ];
-        $this->writeRunner('bin/cpx');
+        $this->writeRunner('.dev-tools/bin/dev-tools');
 
         self::assertSame($this->project, trim($this->git(['rev-parse', '--show-toplevel'], $environment)));
         $process = $this->executeHook('pre-commit', 0, $environment);
@@ -218,6 +218,107 @@ final class PackagedHooksTest extends TestCase
         self::assertSame($this->gitDiff(), file_get_contents($this->project . '/stdin'));
         self::assertSame($foreignContents, file_get_contents($foreignIndex));
         self::assertSame("called\n", file_get_contents($this->project . '/calls'));
+    }
+
+    #[Test]
+    public function gitWillRejectCommitsAtEitherInstalledHookWithoutChangingHead(): void
+    {
+        $this->git(['commit', '--quiet', '-m', 'initial']);
+        $head = $this->git(['rev-parse', 'HEAD']);
+        file_put_contents($this->project . '/staged file.txt', "Second change\n");
+        $this->git(['add', 'staged file.txt']);
+
+        foreach (['pre-commit', 'commit-msg'] as $hook) {
+            $path = $this->project . '/.git/hooks/' . $hook;
+            $contents = file_get_contents(\dirname(__DIR__, 2) . '/resources/git-hooks/' . $hook);
+            file_put_contents($path, str_replace(HookContentRenderer::MANAGED_GRUMPHP_CONFIG_PLACEHOLDER, "'./grumphp.yml'", $contents));
+            chmod($path, 0o755);
+        }
+
+        $runner = $this->project . '/.dev-tools/bin/dev-tools';
+        $this->filesystem->mkdir(\dirname($runner));
+        file_put_contents($runner, <<<'SH'
+            #!/bin/sh
+            test "$1" = hook:grumphp || exit 77
+            printf '%s\n' "$2" >> hook-calls
+            test "$2" != "$REJECT_HOOK"
+            SH);
+        chmod($runner, 0o755);
+
+        foreach (['git:pre-commit' => "git:pre-commit\n", 'git:commit-msg' => "git:pre-commit\ngit:commit-msg\n"] as $reject => $calls) {
+            $this->filesystem->remove($this->project . '/hook-calls');
+            $process = new Process(['git', 'commit', '--quiet', '-m', 'rejected'], $this->project, [
+                'REJECT_HOOK' => $reject,
+                'GIT_CONFIG_GLOBAL' => '/dev/null',
+                'GIT_CONFIG_NOSYSTEM' => '1',
+                ...self::ISOLATED_GIT_ENVIRONMENT,
+            ]);
+            self::assertNotSame(0, $process->run(), $process->getErrorOutput());
+            self::assertSame($calls, file_get_contents($this->project . '/hook-calls'));
+            self::assertSame($head, $this->git(['rev-parse', 'HEAD']));
+        }
+    }
+
+    #[Test]
+    public function synchronizationWillPreserveAnEffectiveCustomHooksPath(): void
+    {
+        $this->filesystem->mkdir($this->project . '/custom-hooks');
+        $defaultHook = $this->project . '/.git/hooks/pre-commit';
+        $customHook = $this->project . '/custom-hooks/pre-commit';
+        $defaultContents = "#!/bin/sh\nprintf 'default\\n' >&2\nexit 1\n";
+        $customContents = "#!/bin/sh\nprintf 'custom\\n' >&2\nexit 1\n";
+        file_put_contents($defaultHook, $defaultContents);
+        file_put_contents($customHook, $customContents);
+        chmod($defaultHook, 0o755);
+        chmod($customHook, 0o755);
+        $this->git(['config', 'core.hooksPath', 'custom-hooks']);
+
+        foreach ([['--dry-run'], []] as $options) {
+            $commit = new Process(['git', 'commit', '--quiet', '-m', 'rejected'], $this->project, [
+                ...self::ISOLATED_GIT_ENVIRONMENT,
+            ]);
+            self::assertNotSame(0, $commit->run());
+            self::assertSame("custom\n", $commit->getErrorOutput());
+
+            $sync = new Process(
+                [\PHP_BINARY, \dirname(__DIR__, 2) . '/bin/dev-tools', 'git-hooks', '-v', ...$options],
+                $this->project,
+                self::ISOLATED_GIT_ENVIRONMENT,
+            );
+            $sync->mustRun();
+            self::assertStringContainsString('custom core.hooksPath', $sync->getOutput() . $sync->getErrorOutput());
+            self::assertSame($defaultContents, file_get_contents($defaultHook));
+            self::assertSame($customContents, file_get_contents($customHook));
+            self::assertSame("custom-hooks\n", $this->git(['config', 'core.hooksPath']));
+        }
+
+        $commit->run();
+        self::assertSame("custom\n", $commit->getErrorOutput());
+    }
+
+    #[Test]
+    public function synchronizationWillPreserveAnUnknownHookAndInstallTheMissingHook(): void
+    {
+        $unknownHook = $this->project . '/.git/hooks/pre-commit';
+        $unknownContents = "#!/bin/sh\nexit 73\n";
+        file_put_contents($unknownHook, $unknownContents);
+        chmod($unknownHook, 0o700);
+        $managedHook = $this->project . '/.git/hooks/commit-msg';
+
+        $sync = new Process(
+            [\PHP_BINARY, \dirname(__DIR__, 2) . '/bin/dev-tools', 'git-hooks'],
+            $this->project,
+            self::ISOLATED_GIT_ENVIRONMENT,
+        );
+        $sync->mustRun();
+        self::assertSame($unknownContents, file_get_contents($unknownHook));
+        self::assertSame(0o700, fileperms($unknownHook) & 0o777);
+        self::assertTrue(is_executable($managedHook));
+        self::assertStringContainsString('hook:grumphp', file_get_contents($managedHook));
+
+        chmod($managedHook, 0o644);
+        $sync->mustRun();
+        self::assertTrue(is_executable($managedHook));
     }
 
     /**
@@ -275,13 +376,13 @@ final class PackagedHooksTest extends TestCase
     /**
      * @param string $hook
      * @param bool $config
-     * @param bool $cpx
+     * @param bool $phar
      *
      * @return string
      */
-    private function expectedArguments(string $hook, bool $config, bool $cpx): string
+    private function expectedArguments(string $hook, bool $config, bool $phar): string
     {
-        $arguments = $cpx ? ['--skip-local', 'phpro/grumphp-shim:2.26.0', 'grumphp'] : [];
+        $arguments = $phar ? ['hook:grumphp'] : [];
         if ($config) {
             $arguments[] = '--config';
             $arguments[] = './grumphp.yml';

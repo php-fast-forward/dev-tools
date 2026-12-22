@@ -12,7 +12,7 @@
 - Prefer concise summaries plus one or two evidence-based sentences over long filler paragraphs.
 - Add `@param`, `@return`, and `@throws` tags only when the code or nearby context supports them.
 - Prefer PHPDoc annotations over speculative signature changes when a type is uncertain.
-- Run `cpx --skip-local fast-forward/dev-tools:2.0.0 phpdoc` after repository edits when feasible.
+- Run `vendor/bin/dev-tools phpdoc` after repository edits when feasible.
 
 ## Evidence Hierarchy
 
