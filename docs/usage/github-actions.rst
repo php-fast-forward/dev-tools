@@ -161,20 +161,19 @@ above when its protection policy needs aliases.
 If pending publication fails, the matrix is blocked and the final publisher
 does not run. The final publisher requires successful pending publication and
 an actual success or failure matrix outcome; skipped or cancelled matrices
-cannot cause it to republish older successful jobs. Final results come from
-GitHub job metadata for that exact run, selecting the newest attempt for each
-version and requiring it to be completed. A failed-only retry can retain results from
-unaffected versions, while incomplete or ambiguous newest results stop
-publication.
+cannot cause it to republish older successful jobs. Final results require a
+completed job for every PHP version from the exact run and current attempt.
+Missing, incomplete or ambiguous results stop publication; a result from an
+earlier attempt cannot stand in for a missing job.
 
-Full reruns reexecute the ordered pending publisher. Rerunning only an
-individual successful job may retain its successful ancestors and therefore
-does not guarantee another pending publication. There is also a scheduling and
-PHP-resolution gap before the pending job runs. A failed API read before its
-first POST leaves existing statuses unchanged, and later API failures may leave
-only some contexts updated. Commit-status mirroring does not provide an atomic
-replacement of earlier results. Prefer native qualified checks when migrating
-a repository's protection policy. See
+To refresh required contexts, use **Re-run all jobs** or dispatch a fresh run.
+A partial rerun can retain its successful pending-publisher ancestor, so
+previously published statuses may remain visible without verifying that attempt.
+There is also a scheduling and PHP-resolution gap before the pending job runs.
+A failed API read before its first POST leaves existing statuses unchanged,
+and later API failures may leave only some contexts updated. Commit-status
+mirroring does not provide an atomic replacement of earlier results. Prefer
+native qualified checks when migrating a repository's protection policy. See
 :doc:`../advanced/branch-protection-and-bot-commits` for the permission ceiling
 and bot-authored commit flow.
 
@@ -196,12 +195,13 @@ The ``reports.yml`` workflow is responsible for generating technical documentati
     *   Appends a run summary with the published docs, coverage, and metrics URLs plus deployment verification status.
 *   **Pull Requests**:
     *   Generates a **Preview** of the documentation, coverage, and metrics.
-    *   Deploys the preview to ``gh-pages`` under ``previews/pr-{number}/``.
-    *   Verifies the preview index and coverage URLs after deployment before posting preview links.
-    *   Posts a **Sticky Comment** on the PR with links to the live preview, coverage report, and metrics site.
-    *   Appends a run summary with preview URLs and verification status.
+    *   For PRs from branches in the same repository, deploys the preview to
+        ``gh-pages`` under ``previews/pr-{number}/``, verifies the published URLs,
+        and adds the links to the run summary and a sticky PR comment. When the
+        PR closes, the workflow removes its preview from ``gh-pages``.
+    *   For PRs from forks, attaches the generated reports to the Actions run
+        as a ``reports-pr-<number>`` artifact. Download it from the run summary.
     *   Groups nested command output into collapsible GitHub Actions log sections so docs, tests, and metrics are easier to inspect independently.
-    *   **Cleanup**: When a PR is closed, the workflow automatically removes the preview directory from the ``gh-pages`` branch to keep the repository clean.
     *   **Concurrency**: New pushes to the same PR cancel older in-progress preview runs without affecting other PRs.
 *   **Scheduled Cleanup**: A scheduled/manual cleanup removes stale ``previews/pr-{number}/`` directories for already closed pull requests.
 *   **Run Summary**: Closed-preview cleanup and orphan cleanup runs append a deterministic summary of the path or counts that were removed.
@@ -395,8 +395,9 @@ the workflow itself.
 *   Inspects failed job logs for transient GitHub-side signatures such as
     checkout or fetch HTTP 500 failures, Git transport RPC errors, and related
     internal-server-error patterns.
-*   Requests a rerun of failed jobs only when every failed job matches those
-    transient signatures.
+*   Requests a rerun only when every failed job matches those transient
+    signatures. It reruns all jobs for ``Run PHPUnit Tests`` so every PHP
+    version has a current-attempt result; other workflows rerun failed jobs.
 *   Stops after one rerun attempt, so repeated failures still surface clearly
     to maintainers.
 *   Appends a deterministic summary describing whether a rerun was requested or

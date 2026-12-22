@@ -26,17 +26,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Group Dependabot dependency updates by ecosystem and dependency type. ([#399](https://github.com/php-fast-forward/dev-tools/pull/399))
 - Align the packaged documentation skill with the current code rather than release timing, while preserving migration history and verified installation claims. ([#371](https://github.com/php-fast-forward/dev-tools/pull/371))
 - Shows the current and next versions in automatically prepared release pull request titles. ([#374](https://github.com/php-fast-forward/dev-tools/pull/374))
+- Require `ergebnis/agent-detector:^3.0` and bind its `Detector` interface to `EnvironmentDetector` for `RuntimeEnvironment`. ([#404](https://github.com/php-fast-forward/dev-tools/pull/404))
 
 ### Fixed
 
 - Detect PHP sources declared in Composer `autoload.files` so function-only packages run tests and coverage reporting instead of silently skipping them, without changing API documentation discovery. ([#391](https://github.com/php-fast-forward/dev-tools/pull/391))
 - Keep the default Rector and ECS rules working with current toolchain releases, and use the agent-detector 2.x process-environment API. Existing supported tool versions retain their legacy lint rules. ([#402](https://github.com/php-fast-forward/dev-tools/pull/402))
 - Honor explicit Rector configuration and forward PHPDoc file/directory selections to both underlying tools. Preserve configured scope when no paths are given and reject missing explicit PHPDoc paths before writing or running fixers. ([#393](https://github.com/php-fast-forward/dev-tools/pull/393))
+- Attach documentation, coverage, and metrics reports to GitHub Actions runs for pull requests from forks. ([#404](https://github.com/php-fast-forward/dev-tools/pull/404))
 - Preserve consumer rule ordering and overrides when synchronizing `.gitignore` and `.gitattributes`, including repeated patterns, export exceptions, and significant ignore-pattern whitespace. Add generated defaults before existing rules without reordering consumer exceptions. ([#392](https://github.com/php-fast-forward/dev-tools/pull/392))
 - Allow Pages health checks to tolerate delayed propagation while bounding all URL checks to 180 seconds, limiting transfers and preserving failures for missing or broken deployments. ([#397](https://github.com/php-fast-forward/dev-tools/pull/397))
 - Distinguish pending test-status publisher identity, attempt and lifecycle validation failures without exposing response values or weakening fail-closed checks. ([#395](https://github.com/php-fast-forward/dev-tools/pull/395))
 - Keep resource and Git hook synchronization dry-run/check modes read-only when destinations are missing, reporting planned creations and failing checks without creating directories, copying files, rendering installed hooks or changing permissions. ([#389](https://github.com/php-fast-forward/dev-tools/pull/389))
 - Fail standards checks for every nonzero subprocess queue status, retaining the original exit code in failure diagnostics instead of reporting invalid invocations or missing executables as successful. ([#390](https://github.com/php-fast-forward/dev-tools/pull/390))
+- Allow bounded retries for GitHub Actions metadata lag before mirroring required PHP matrix statuses, using only verified results from the current attempt. Use a full rerun or a fresh dispatch to refresh required statuses. ([#401](https://github.com/php-fast-forward/dev-tools/pull/401))
 
 ## [1.26.0] - 2026-10-16
 
