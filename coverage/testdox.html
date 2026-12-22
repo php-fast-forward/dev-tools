@@ -752,13 +752,15 @@
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;string attempt&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;missing attempt&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;different attempt&quot;</li>
-            <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status queued&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status completed&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status cancelled&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status missing&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status untrusted
 TOKEN_MARKER&quot;</li>
             <li class="success">Pending publisher will keep the valid run publishing path</li>
+            <li class="success">Pending publisher waits for the same run and attempt to start</li>
+            <li class="success">Pending publisher stops after eight snapshots without writes</li>
+            <li class="success">Pending publisher rejects a superseding attempt during polling</li>
         </ul>
         <h2>Php Doc Command (FastForward\DevTools\Tests\Console\Command\PhpDocCommand)</h2>
         <ul>
@@ -887,6 +889,21 @@ TOKEN_MARKER&quot;</li>
             <li class="success">Reports workflow will only comment and summarize generated artifacts</li>
             <li class="success">Reports workflow will upload fork reports and publish same repository previews</li>
         </ul>
+        <h2>Required Test Status Workflow (FastForward\DevTools\Tests\GitHubActions\RequiredTestStatusWorkflow)</h2>
+        <ul>
+            <li class="success">Publisher waits for complete current attempt across all pages</li>
+            <li class="success">Publisher stops after eight snapshots without publishing an older success</li>
+            <li class="success">Publisher will not mirror an entirely green current attempt when the dependency failed</li>
+            <li class="success">Publisher waits when a current attempt failure contradicts a successful dependency</li>
+            <li class="success">Publisher only rerun cannot mirror previously completed matrix jobs</li>
+            <li class="success">Publisher will not substitute an older success even when another failure matches the aggregate with data set &quot;missing from every snapshot&quot;</li>
+            <li class="success">Publisher will not substitute an older success even when another failure matches the aggregate with data set &quot;visible incomplete and later disappears&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;ambiguous&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;wrong run&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;superseding attempt&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;malformed response&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;invalid result&quot;</li>
+        </ul>
         <h2>Resolver (FastForward\DevTools\Tests\License\Resolver)</h2>
         <ul>
             <li class="success">Resolve with m i t will return template filename</li>
@@ -899,6 +916,8 @@ TOKEN_MARKER&quot;</li>
         <ul>
             <li class="success">Action will skip gracefully when a failed job log cannot be downloaded</li>
             <li class="success">Action will request a rerun when every failed job matches a transient signature</li>
+            <li class="success">Action can request a full rerun for the test workflow</li>
+            <li class="success">Retry workflow selects a full rerun for the test workflow</li>
         </ul>
         <h2>Runtime Environment (FastForward\DevTools\Tests\Environment\RuntimeEnvironment)</h2>
         <ul>
