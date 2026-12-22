@@ -29,6 +29,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
+
 use function Safe\putenv;
 
 #[CoversClass(RuntimeEnvironment::class)]
@@ -167,9 +168,10 @@ final class RuntimeEnvironmentTest extends TestCase
     }
 
     #[Test]
-    #[TestWith(['', true], 'detection enabled')]
-    #[TestWith(['1', false], 'detection disabled')]
-    public function isAgentPresentWillRespectTheAgentDetectionSetting(string $disableValue, bool $expected): void
+    #[TestWith(['AGENT_DETECTOR_DISABLE', true], 'disable flag unset')]
+    #[TestWith(['AGENT_DETECTOR_DISABLE=', true], 'disable flag empty')]
+    #[TestWith(['AGENT_DETECTOR_DISABLE=1', false], 'detection disabled')]
+    public function isAgentPresentWillRespectTheAgentDetectionSetting(string $disableAssignment, bool $expected): void
     {
         $originalEnvironment = [
             'CODEX_SANDBOX' => getenv('CODEX_SANDBOX'),
@@ -178,7 +180,7 @@ final class RuntimeEnvironmentTest extends TestCase
 
         try {
             putenv('CODEX_SANDBOX=1');
-            putenv('AGENT_DETECTOR_DISABLE=' . $disableValue);
+            putenv($disableAssignment);
 
             self::assertSame($expected, $this->runtimeEnvironment->isAgentPresent());
         } finally {
