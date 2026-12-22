@@ -196,12 +196,13 @@ The ``reports.yml`` workflow is responsible for generating technical documentati
     *   Appends a run summary with the published docs, coverage, and metrics URLs plus deployment verification status.
 *   **Pull Requests**:
     *   Generates a **Preview** of the documentation, coverage, and metrics.
-    *   Deploys the preview to ``gh-pages`` under ``previews/pr-{number}/``.
-    *   Verifies the preview index and coverage URLs after deployment before posting preview links.
-    *   Posts a **Sticky Comment** on the PR with links to the live preview, coverage report, and metrics site.
-    *   Appends a run summary with preview URLs and verification status.
+    *   For PRs from branches in the same repository, deploys the preview to
+        ``gh-pages`` under ``previews/pr-{number}/``, verifies the published URLs,
+        and adds the links to the run summary and a sticky PR comment. When the
+        PR closes, the workflow removes its preview from ``gh-pages``.
+    *   For PRs from forks, attaches the generated reports to the Actions run
+        as a ``reports-pr-<number>`` artifact. Download it from the run summary.
     *   Groups nested command output into collapsible GitHub Actions log sections so docs, tests, and metrics are easier to inspect independently.
-    *   **Cleanup**: When a PR is closed, the workflow automatically removes the preview directory from the ``gh-pages`` branch to keep the repository clean.
     *   **Concurrency**: New pushes to the same PR cancel older in-progress preview runs without affecting other PRs.
 *   **Scheduled Cleanup**: A scheduled/manual cleanup removes stale ``previews/pr-{number}/`` directories for already closed pull requests.
 *   **Run Summary**: Closed-preview cleanup and orphan cleanup runs append a deterministic summary of the path or counts that were removed.

@@ -65,6 +65,7 @@ jobs:
             coverage_generated: ${{ steps.detect_reports.outputs.coverage_generated }}
             docs_generated: ${{ steps.detect_reports.outputs.docs_generated }}
             metrics_generated: ${{ steps.detect_reports.outputs.metrics_generated }}
+            preview_artifact_url: ${{ steps.upload_fork_reports.outputs.artifact-url }}
         permissions:
             contents: write
 
@@ -167,7 +168,7 @@ jobs:
                 force_orphan: false
 
             - name: Deploy PR preview
-              if: github.event_name == 'pull_request'
+              if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
               uses: peaceiris/actions-gh-pages@v4
               with:
                 github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -176,6 +177,16 @@ jobs:
                 destination_dir: previews/pr-${{ github.event.pull_request.number }}
                 keep_files: false
                 force_orphan: false
+
+            - name: Upload fork PR reports
+              id: upload_fork_reports
+              if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                name: reports-pr-${{ github.event.pull_request.number }}
+                path: ${{ env.REPORTS_TARGET }}/
+                include-hidden-files: true # The reports directory is .dev-tools.
+                if-no-files-found: error
 
     verify_main_reports:
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !(github.event_name == 'workflow_dispatch' && inputs.cleanup-previews)
@@ -233,7 +244,7 @@ jobs:
                 checks: ${{ steps.build_checks.outputs.checks }}
 
     verify_preview_reports:
-        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
         name: Verify Pull Request Reports Preview
         needs: reports
         runs-on: ubuntu-latest
@@ -288,7 +299,7 @@ jobs:
                 checks: ${{ steps.build_checks.outputs.checks }}
 
     comment_preview:
-        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
         name: Comment Pull Request Preview URLs
         needs:
             - reports
@@ -339,7 +350,7 @@ jobs:
                 message: ${{ steps.build_comment.outputs.message }}
 
     cleanup_preview:
-        if: github.event_name == 'pull_request' && github.event.action == 'closed'
+        if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
         name: Cleanup Pull Request Preview
         runs-on: ubuntu-latest
         permissions:
@@ -440,6 +451,8 @@ jobs:
                 COVERAGE_GENERATED: ${{ needs.reports.outputs.coverage_generated }}
                 DOCS_GENERATED: ${{ needs.reports.outputs.docs_generated }}
                 METRICS_GENERATED: ${{ needs.reports.outputs.metrics_generated }}
+                SAME_REPOSITORY_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+                PREVIEW_ARTIFACT_URL: ${{ needs.reports.outputs.preview_artifact_url }}
                 TRIGGER_LABEL: ${{ github.event_name }}${{ github.event.action && format(':{0}', github.event.action) || '' }}
               run: |
                 {
@@ -468,7 +481,7 @@ jobs:
                     echo "- Deployment verification: \`${{ needs.verify_main_reports.result }}\`"
                   fi
 
-                  if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ github.event.action }}" != "closed" ]; then
+                  if [ "${SAME_REPOSITORY_PR}" = "true" ] && [ "${{ github.event.action }}" != "closed" ]; then
                     if [ "${DOCS_GENERATED}" = 'true' ]; then
                       echo "- Preview docs: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/previews/pr-${{ github.event.pull_request.number }}/"
                     fi
@@ -481,7 +494,11 @@ jobs:
                     echo "- Preview verification: \`${{ needs.verify_preview_reports.result }}\`"
                   fi
 
-                  if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ github.event.action }}" = "closed" ]; then
+                  if [ -n "${PREVIEW_ARTIFACT_URL}" ]; then
+                    echo "- [Download PR reports](${PREVIEW_ARTIFACT_URL})"
+                  fi
+
+                  if [ "${SAME_REPOSITORY_PR}" = "true" ] && [ "${{ github.event.action }}" = "closed" ]; then
                     echo "- Deleted preview path: \`previews/pr-${{ github.event.pull_request.number }}\`"
                     echo "- Cleanup result: \`${{ needs.cleanup_preview.result }}\`"
                   fi
