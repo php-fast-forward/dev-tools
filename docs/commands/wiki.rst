@@ -14,8 +14,8 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki [options]
+   vendor/bin/dev-tools wiki
+   vendor/bin/dev-tools wiki [options]
    vendor/bin/dev-tools wiki [options]
 
 Options
@@ -54,25 +54,25 @@ Generate wiki docs:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki
+   vendor/bin/dev-tools wiki
 
 Generate to custom directory:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki --target=.dev-tools/wiki-generated
+   vendor/bin/dev-tools wiki --target=.dev-tools/wiki-generated
 
 Initialize a legacy wiki submodule explicitly:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki --init
+   vendor/bin/dev-tools wiki --init
 
 Generate without cache:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki --no-cache
+   vendor/bin/dev-tools wiki --no-cache
 
 Exit Codes
 ---------

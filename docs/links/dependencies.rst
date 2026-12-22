@@ -14,9 +14,9 @@ Runtime and Composer Integration
      - Why it matters
    * - ``symfony/console``
      - Provides the standalone command runtime; no Composer plugin is registered.
-   * - External ``phpro/grumphp-shim:2.26.0``
-     - Hooks use CPX when local GrumPHP is absent. It is not a DevTools runtime
-       dependency; explicit sync supplies durable local configuration.
+   * - ``phpro/grumphp-shim``
+     - The PHAR bundles a GrumPHP runner. Project-local GrumPHP takes precedence.
+       Explicit sync supplies durable local configuration.
 
 QA and Refactoring
 ------------------

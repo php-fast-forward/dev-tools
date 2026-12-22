@@ -35,6 +35,13 @@ final class ReportsWorkflowTest extends TestCase
     {
         $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports-native.yml');
         $steps = $workflow['jobs']['reports']['steps'];
+        $wrapper = Yaml::parseFile(__DIR__ . '/../../resources/github-actions-optional/reports-native.yml');
+        $job = $wrapper['jobs']['reports'];
+        $setup = $this->findStep($steps, 'Setup PHP and plugin-free dependencies');
+
+        self::assertStringEndsWith('@v' . $job['with']['dev-tools-version'], $job['uses']);
+        self::assertSame('${{ vars.DEV_TOOLS_SHA256 }}', $job['with']['dev-tools-sha256']);
+        self::assertSame('${{ inputs.dev-tools-sha256 }}', $setup['with']['dev-tools-sha256']);
 
         self::assertStringContainsString(
             'resolve-report-template.php',
@@ -66,6 +73,7 @@ final class ReportsWorkflowTest extends TestCase
                 self::assertStringEndsWith('@v2.0.0', $job['uses']);
                 if (\in_array($name, ['tests', 'reports', 'wiki'], true)) {
                     self::assertSame('2.0.0', $job['with']['dev-tools-version']);
+                    self::assertSame('${{ vars.DEV_TOOLS_SHA256 }}', $job['with']['dev-tools-sha256']);
                 }
             }
         }

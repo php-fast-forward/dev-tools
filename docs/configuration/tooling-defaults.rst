@@ -30,7 +30,7 @@ create them on day one.
      - Copied into the consumer root when missing.
    * - ``grumphp.yml``
      - Git hooks and explicit sync
-     - Copied locally when missing; local GrumPHP takes precedence over CPX.
+     - Copied locally when missing; local GrumPHP takes precedence over the selected PHAR.
    * - ``resources/skills/fast-forward-*``
      - LLM Skills
      - Independently installs owned procedural packages.

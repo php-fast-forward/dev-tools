@@ -7,7 +7,7 @@ FastForward\DevTools is a standalone PHP CLI that aggregates multiple PHP develo
 **Key Technologies:**
 
 - PHP 8.3+
-- Symfony Console CLI with isolated CPX execution
+- Symfony Console CLI bundled as a Box PHAR
 - PHPUnit 12.5 (testing)
 - Rector 2.x (automated refactoring)
 - Easy Coding Standard (code style)
@@ -22,8 +22,9 @@ FastForward\DevTools is a standalone PHP CLI that aggregates multiple PHP develo
 composer install
 php bin/dev-tools list
 
-# Consume a verified published version without require-dev
-cpx --skip-local fast-forward/dev-tools:2.0.0 tests
+# Set DEV_TOOLS_VERSION to a verified exact published version in a consumer
+composer require --dev "fast-forward/dev-tools:$DEV_TOOLS_VERSION"
+vendor/bin/dev-tools tests
 ```
 
 ## Development Workflow
@@ -56,7 +57,7 @@ php bin/dev-tools dev-tools:sync          # Explicitly sync managed metadata, wo
 - `php bin/dev-tools dependencies`: Run dependency analysis workflows
 - `php bin/dev-tools metrics`: Generate PhpMetrics reports and related artifacts
 - `php bin/dev-tools update-composer-json`: Normalize managed `composer.json` settings
-- `cpx --skip-local fast-forward/changelog <arguments...>`: Run the independent changelog CLI with PHP 8.5, outside the consumer Composer dependency graph
+- `changelog <arguments...>`: Run the exact verified Fast Forward Changelog CLI independently
 - `php bin/dev-tools dev-tools:sync --dry-run|--check|--interactive`: Preview managed-file drift while intentionally skipping wiki
 
 ## Testing Instructions
@@ -149,9 +150,9 @@ php bin/dev-tools tests --coverage=.dev-tools/coverage
 
 ## Build and Deployment
 
-This repository ships a standalone `bin/dev-tools` binary,
-so there is no separate frontend or asset build step. The package is published
-to Packagist. Consumers adopt metadata and workflow defaults through explicit
+This repository ships a Box PHAR at `dist/dev-tools`. Composer exports it
+as `vendor/bin/dev-tools`. Develop from source with `php bin/dev-tools` and
+Composer development dependencies. Consumers adopt metadata and workflow defaults through explicit
 `dev-tools:sync`; LLM Skills installs procedural packages independently.
 
 Release and publishing behavior is driven primarily through
@@ -192,7 +193,7 @@ history-writing or fragment-consuming operations only in disposable checkouts.
 **Package Details:**
 
 - Type: `library`
-- Consumer execution: `cpx --skip-local fast-forward/dev-tools:<verified-version>`
+- Consumer execution: `vendor/bin/dev-tools` or a verified standalone PHAR
 - Runtime discovery: `runtime --json --no-ansi --no-interaction`
 - Minimum stability: `stable`
 
@@ -233,7 +234,7 @@ composer dev-tools
 
 ## Additional Notes
 
-- **GrumPHP**: Hooks prefer local GrumPHP, otherwise CPX `phpro/grumphp-shim:2.26.0`.
+- **GrumPHP**: Hooks prefer project-local GrumPHP, then the explicitly selected standalone PHAR.
   Explicit sync copies a durable local `grumphp.yml`; do not persist runtime/cache paths.
 - **Rector**: Custom rules in `src/Rector/` for automated refactoring
 - **Documentation**: Sphinx-based docs in `docs/` directory
@@ -246,8 +247,8 @@ composer dev-tools
 ## Version 2 Consumer Contract
 
 - Read `docs/usage/dev-tools-2-migration.rst` before changing consumption or extraction.
-- Keep the DevTools runtime separate from the consumer Composer graph. Use a verified
-  exact CPX version; the 2.0.0 example requires publication verification before adoption.
+- Keep the DevTools runtime inside the PHAR. Use an exact published Composer
+  version or select standalone bytes using a trusted SHA-256 digest.
 - Use Composer Trusted skills only from installed libraries' resolved payloads.
   External tools use a pinned GitHub source. Keep one owner per skill and fail on
   missing donor payloads rather than silently fetching a newer fallback.

@@ -66,7 +66,9 @@ final class RuntimeCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->writeln(json_encode([
-            'binary' => DevToolsPathResolver::getBinaryPath(),
+            'binary' => \defined('FAST_FORWARD_DEV_TOOLS_PHAR')
+                ? \constant('FAST_FORWARD_DEV_TOOLS_PHAR')
+                : DevToolsPathResolver::getBinaryPath(),
             'autoload' => DevToolsPathResolver::getRuntimeAutoloadPath(),
             'package_root' => DevToolsPathResolver::getPackagePath(),
             'project_root' => WorkingProjectPathResolver::getProjectPath(),

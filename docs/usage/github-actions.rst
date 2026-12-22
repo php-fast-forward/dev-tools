@@ -25,7 +25,7 @@ The automation model separates shared implementations from consumer triggers:
 *   **Workflow action source checkout** inside the reusable workflows when they
     need local action implementations from ``.github/actions/``. The reusable
     workflow checks out the upstream ``php-fast-forward/dev-tools`` source into
-    a dedicated ``.dev-tools-actions`` workspace path. Jobs using shared PHP bootstrap resolve a pinned CPX runtime for consumers.
+    a dedicated ``.dev-tools-actions`` workspace path. Jobs using shared PHP bootstrap select a verified DevTools PHAR for consumers.
     DevTools itself executes its checked-out source binary. The action-source
     checkout is not a consumer runtime dependency installation.
 
@@ -71,10 +71,16 @@ For the protected-branch-safe preview and publish model, see
 
 The standard reusable workflows support workflow-only consumers without a
 local ``fast-forward/dev-tools`` Composer dependency. The shared
-``setup-composer`` action uses ``cpx --skip-local`` with the selected exact
-DevTools version, then reads ``runtime --json --no-ansi --no-interaction``
-to expose the real binary and autoloader. Consumer dependencies remain in their
-own Composer installation. The DevTools producer uses checked-out source.
+``setup-composer`` action selects the versioned PHAR and verifies its SHA-256
+digest. Consumer dependencies remain in their own Composer installation.
+The DevTools producer uses checked-out source.
+
+The packaged callers use an exact release in ``dev-tools-version`` and read
+``dev-tools-sha256`` from the consumer repository variable
+``DEV_TOOLS_SHA256``. Set that variable to the trusted digest of
+``dist/dev-tools`` from the selected qualified release before enabling a
+caller. Keep the workflow ref, executable version and digest in agreement.
+Custom callers using these reusables must supply both inputs.
 
 For Pages configured to use GitHub Actions, the optional
 ``reports-native.yml`` workflow has its own adoption contract, including a
@@ -234,7 +240,7 @@ Migration from the pointer-based workflows requires updating the consumer's
 ``wiki.yml`` and removing its automatic maintenance triggers. The packaged
 ``wiki-maintenance.yml`` is now a manual-only compatibility stub. Normal sync
 preserves existing files: replace the wrappers explicitly or review
-``cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --overwrite``. Sync does not delete files missing
+``vendor/bin/dev-tools dev-tools:sync --overwrite``. Sync does not delete files missing
 from its packaged source directory.
 
 Remove only the ``.github/wiki`` gitlink and its matching ``.gitmodules``
@@ -272,17 +278,14 @@ The repository and packaged consumer callers delegate to
 The repository's ``changelog.yml`` is an event-driven caller, with no
 ``workflow_call`` interface.
 This explicitly selected channel tracks published 0.x releases, including
-potentially breaking minor updates. Local CPX examples select the latest
-published CLI without a version constraint. Inspect its help, resolve the
-workflow channel and review compatibility when performing release operations.
+potentially breaking minor updates. Resolve the channel and verify the exact
+local Changelog release when performing release operations.
 The external workflow owns fragment checks, feedback, Dependabot notes,
 managed version PRs and optional publication.
 
 The caller handles ``pull_request`` and ``pull_request_target`` lifecycle
 events, pushes to ``main`` and manual dispatch. Untrusted PR checks run without
-write credentials; privileged jobs read their trusted base. The selected Linux
-runner needs Docker, Bash and Git. It does not install the consumer Composer
-dependencies or require the consumer to run PHP 8.5.
+write credentials; privileged jobs read their trusted base. The external workflow runs with its own tooling on the selected Linux runner.
 
 Both callers use the official README YAML with the owner-approved
 ``name: Fast Forward Changelog``, ``publish: true`` and ``version-pr-title`` overrides and one ``changelog``

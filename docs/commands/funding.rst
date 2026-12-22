@@ -23,9 +23,9 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding [options]
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding [options]
+   vendor/bin/dev-tools funding
+   vendor/bin/dev-tools funding [options]
+   vendor/bin/dev-tools funding [options]
    vendor/bin/dev-tools funding [options]
 
 Options
@@ -63,25 +63,25 @@ Synchronize the default files:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding
+   vendor/bin/dev-tools funding
 
 Preview funding drift:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding --dry-run
+   vendor/bin/dev-tools funding --dry-run
 
 Validate funding metadata in CI:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding --check
+   vendor/bin/dev-tools funding --check
 
 Use custom paths:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding --composer-file=packages/example/composer.json --funding-file=packages/example/.github/FUNDING.yml
+   vendor/bin/dev-tools funding --composer-file=packages/example/composer.json --funding-file=packages/example/.github/FUNDING.yml
 
 Exit Codes
 ----------

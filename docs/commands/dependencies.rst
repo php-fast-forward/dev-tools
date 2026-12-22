@@ -20,8 +20,8 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies [options]
+   vendor/bin/dev-tools dependencies
+   vendor/bin/dev-tools dependencies [options]
 
    composer deps
    vendor/bin/dev-tools dependencies [options]
@@ -81,43 +81,43 @@ Run dependency analysis:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies
+   vendor/bin/dev-tools dependencies
 
 Allow up to 10 outdated packages:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --max-outdated=10
+   vendor/bin/dev-tools dependencies --max-outdated=10
 
 Report outdated packages without failing on their count:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --max-outdated=-1
+   vendor/bin/dev-tools dependencies --max-outdated=-1
 
 Preview the upgrade workflow:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --dev
+   vendor/bin/dev-tools dependencies --dev
 
 Dump all matched usages for one package:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --dump-usage=symfony/console
+   vendor/bin/dev-tools dependencies --dump-usage=symfony/console
 
 Audit shadow dependencies:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --show-shadow-dependencies
+   vendor/bin/dev-tools dependencies --show-shadow-dependencies
 
 Apply the upgrade workflow and then analyze dependencies:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --upgrade --dev
+   vendor/bin/dev-tools dependencies --upgrade --dev
 
 Using the alias:
 

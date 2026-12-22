@@ -8,22 +8,21 @@ package for fragments, version planning, history and publication policy.
 Runtime
 -------
 
-Run ``cpx --skip-local fast-forward/changelog`` from the consumer project.
-Omitting a version constraint selects the latest published release. Inspect its
-help before choosing command options.
-Make CPX available on ``PATH`` with PHP 8.5. This isolated tool installation
-does not raise the consumer package's PHP 8.3 requirement or add Changelog to
-its Composer dependency graph. Consult the
-`official CPX setup <https://github.com/laravel/cpx>`_ before installation.
+Choose an exact published Changelog release with a compiled ``dist/changelog``.
+Review its runtime requirements and verify the executable against the trusted
+release source. Put that executable on ``PATH`` or invoke it by its full path.
+Run it from the consumer project. See the upstream
+`PHAR distribution guide <https://github.com/php-fast-forward/changelog/blob/v0.7.1/docs/phar.md>`_
+for the v0.7.1 distribution contract.
 
 Inspect the selected runtime before running its commands:
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog list --raw
-   cpx --skip-local fast-forward/changelog help add
-   cpx --skip-local fast-forward/changelog help check
-   cpx --skip-local fast-forward/changelog help version
+   changelog list --raw
+   changelog help add
+   changelog help check
+   changelog help version
 
 Use ``add`` for authoring, ``check`` for contribution validation, ``status`` for
 pending/version planning, ``version`` for consolidation, and ``notes`` for
@@ -47,8 +46,8 @@ Or create it once through the CLI:
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog add "Preserves Markdown links when exporting release notes." --category=fixed --no-interaction
-   cpx --skip-local fast-forward/changelog check --no-interaction
+   changelog add "Preserves Markdown links when exporting release notes." --category=fixed --no-interaction
+   changelog check --no-interaction
 
 ``add`` creates the fragment directory when necessary and leaves central history
 unchanged. Categories describe the nature of the change; ``type`` separately
@@ -57,7 +56,7 @@ After committing the contribution, validate it against the intended Git base:
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog check --since=origin/main --no-interaction
+   changelog check --since=origin/main --no-interaction
 
 No new ``Unreleased`` section is used. PR metadata may remain absent before a
 PR exists. Automation enables ``resolve-pull-requests: true`` consistently for
@@ -72,10 +71,10 @@ History and release preparation
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog status --source=tags --no-interaction
-   cpx --skip-local fast-forward/changelog format --dry-run --no-interaction
-   cpx --skip-local fast-forward/changelog backfill --dry-run --source=tags --no-interaction
-   cpx --skip-local fast-forward/changelog notes <version> --no-interaction
+   changelog status --source=tags --no-interaction
+   changelog format --dry-run --no-interaction
+   changelog backfill --dry-run --source=tags --no-interaction
+   changelog notes <version> --no-interaction
 
 Read ``help <command>`` before selecting write options. Test ``version`` and
 other history-writing operations only in a disposable checkout: consolidation
@@ -85,9 +84,9 @@ introductions, published dates, descriptions, existing link bytes, footer order
 and the single new version link after every rehearsal.
 
 The repository caller selects the external workflow's ``@v0`` channel, which
-tracks published 0.x releases. Local CPX examples select the latest published
-CLI without a version constraint. Resolve the workflow channel and record the
-CLI version used when validating release operations; review their compatibility.
+tracks published 0.x releases. Resolve the workflow channel and record the
+exact local CLI release used when validating release operations. Review their
+compatibility.
 The repository caller uses ``changelog/version`` and configures
 ``version-pr-title: 'chore(release): fast-forward/dev-tools v{current_version} → v{next_version}'``.
 The placeholders resolve to the current and next versions from the validated

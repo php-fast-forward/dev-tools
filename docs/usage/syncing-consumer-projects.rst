@@ -8,9 +8,9 @@ Wiki Markdown in ``.dev-tools/wiki-generated`` without creating a submodule.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --dry-run
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --check
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync
+   vendor/bin/dev-tools dev-tools:sync --dry-run
+   vendor/bin/dev-tools dev-tools:sync --check
+   vendor/bin/dev-tools dev-tools:sync
 
 Inspect generated changes. Copied workflows and existing Dependabot policy
 remain preserved by default; replacement requires deliberate adoption.

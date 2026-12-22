@@ -80,13 +80,13 @@ final class ComposerSelfUpdateRunnerTest extends TestCase
     #[Test]
     public function updateWillRunCpxUpdate(): void
     {
-        $this->processBuilder->build('cpx update')
+        $this->processBuilder->build('composer update')
             ->willReturn($this->process->reveal());
         $this->processQueue->add(
             $this->process->reveal(),
             false,
             false,
-            'Updating CPX DevTools cache',
+            'Updating project DevTools installation',
         )->shouldBeCalledOnce();
         $this->processQueue->run($this->output->reveal())
             ->willReturn(ProcessQueueInterface::SUCCESS);

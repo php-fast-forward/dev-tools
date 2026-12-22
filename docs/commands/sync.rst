@@ -25,8 +25,8 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync [options]
+   vendor/bin/dev-tools dev-tools:sync
+   vendor/bin/dev-tools dev-tools:sync [options]
 
 Options
 -------
@@ -60,25 +60,25 @@ Run sync:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync
+   vendor/bin/dev-tools dev-tools:sync
 
 Sync with overwrite:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --overwrite
+   vendor/bin/dev-tools dev-tools:sync --overwrite
 
 Preview managed-file drift:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --dry-run
+   vendor/bin/dev-tools dev-tools:sync --dry-run
 
 Fail in CI when managed files drift:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --check
+   vendor/bin/dev-tools dev-tools:sync --check
 
 Exit Codes
 ---------

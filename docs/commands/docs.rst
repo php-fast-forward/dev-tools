@@ -17,10 +17,10 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs [options]
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs [options]
+   vendor/bin/dev-tools docs
+   vendor/bin/dev-tools docs
+   vendor/bin/dev-tools docs [options]
+   vendor/bin/dev-tools docs [options]
    vendor/bin/dev-tools docs [options]
 
 Options
@@ -67,25 +67,25 @@ Generate docs with defaults:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs
+   vendor/bin/dev-tools docs
 
 Generate to custom directory:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs --target=dist/docs
+   vendor/bin/dev-tools docs --target=dist/docs
 
 Use custom source:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs --source=docs/user-guide
+   vendor/bin/dev-tools docs --source=docs/user-guide
 
 Generate without cache:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs --no-cache
+   vendor/bin/dev-tools docs --no-cache
 
 Exit Codes
 ---------

@@ -29,7 +29,7 @@ implementation in this repository is increasingly composed from local actions in
        ``workflow_call``.
    * - ``.github/actions/php/*``
      - Shared PHP helpers such as workflow PHP-version resolution, Composer
-       setup, and isolated CPX or self-source DevTools runtime bootstrap.
+       setup, and verified PHAR or source-checkout DevTools runtime bootstrap.
    * - ``php-fast-forward/changelog``
      - External fragment, history, version-PR and publication lifecycle called
        through its reusable workflow at ``@v0``.

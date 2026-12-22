@@ -103,6 +103,6 @@ final class PhpCsFixerConfigTest extends TestCase
     public static function runtimeLayouts(): iterable
     {
         yield 'source checkout' => ['runtime'];
-        yield 'CPX vendor installation' => ['cpx/vendor/fast-forward/dev-tools'];
+        yield 'Isolated vendor installation' => ['isolated/vendor/fast-forward/dev-tools'];
     }
 }

@@ -31,8 +31,8 @@ Choose the smallest command that proves the change first, then run the project g
 For Fast Forward repositories, prefer:
 
 ```bash
-cpx --skip-local fast-forward/dev-tools:2.0.0 tests --filter=RelevantTestName
-cpx --skip-local fast-forward/dev-tools:2.0.0
+vendor/bin/dev-tools tests --filter=RelevantTestName
+vendor/bin/dev-tools
 ```
 
 Also verify any touched generated or synchronized outputs when relevant:

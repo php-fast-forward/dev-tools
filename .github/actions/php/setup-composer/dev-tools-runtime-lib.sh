@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 workspace_is_dev_tools_repository() {
-    [ -f composer.json ] || return 1
+    [ "${GITHUB_REPOSITORY:-}" = "php-fast-forward/dev-tools" ] && [ -f composer.json ] || return 1
     php -r '$manifest = json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); exit(($manifest["name"] ?? null) === "fast-forward/dev-tools" ? 0 : 1);'
 }
 
 resolve_dev_tools_runtime() {
-    DEV_TOOLS_RUNTIME_SOURCE='cpx'
+    DEV_TOOLS_RUNTIME_SOURCE='phar'
     DEV_TOOLS_RUNTIME_BINARY=''
     DEV_TOOLS_RUNTIME_AUTOLOAD=''
 
@@ -17,26 +17,35 @@ resolve_dev_tools_runtime() {
     fi
 }
 
-resolve_cpx_runtime() {
-    local metadata paths version
-    version="${INPUT_DEV_TOOLS_VERSION:-2.0.0}"
-    if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][A-Za-z0-9.+-]+)?$ ]]; then
+resolve_phar_runtime() {
+    local version digest source directory
+    version="${INPUT_DEV_TOOLS_VERSION:-}"
+    digest="${INPUT_DEV_TOOLS_SHA256:-}"
+    if [[ ! "${version}" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
         echo 'dev-tools-version must be an exact published version, such as 2.0.0.' >&2
         return 1
     fi
-    metadata="$(cpx --skip-local "fast-forward/dev-tools:${version}" runtime --json --no-interaction --no-ansi)"
-    paths="$(printf '%s' "${metadata}" | php -r '
-        $runtime = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
-        foreach (["binary", "autoload"] as $key) {
-            $path = $runtime[$key] ?? null;
-            if (!is_string($path) || !str_starts_with($path, "/") || preg_match("/[\\x00-\\x1f\\x7f]/", $path)) {
-                throw new RuntimeException("Invalid DevTools runtime path: " . $key);
-            }
-            echo $path, PHP_EOL;
-        }
-    ')"
-    DEV_TOOLS_RUNTIME_BINARY="${paths%%$'\n'*}"
-    DEV_TOOLS_RUNTIME_AUTOLOAD="${paths#*$'\n'}"
+    if [[ ! "${digest}" =~ ^[a-fA-F0-9]{64}$ ]]; then
+        echo 'dev-tools-sha256 must be the trusted SHA-256 of the selected release PHAR.' >&2
+        return 1
+    fi
+
+    source="${INPUT_DEV_TOOLS_SOURCE_DIRECTORY:-.dev-tools-actions}/dist/dev-tools"
+    if [ ! -f "${source}" ]; then
+        echo "DevTools ${version} PHAR was not found in the checked-out release: ${source}" >&2
+        return 1
+    fi
+
+    directory="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/dev-tools-phar.XXXXXXXX")"
+    DEV_TOOLS_RUNTIME_BINARY="${directory}/dev-tools"
+    DEV_TOOLS_RUNTIME_AUTOLOAD="${directory}/runtime/vendor/autoload.php"
+    install -m 755 "${source}" "${DEV_TOOLS_RUNTIME_BINARY}"
+    if ! php -r 'exit(hash_equals(strtolower($argv[2]), hash_file("sha256", $argv[1])) ? 0 : 1);' "${DEV_TOOLS_RUNTIME_BINARY}" "${digest}"; then
+        echo "DevTools ${version} PHAR SHA-256 does not match the trusted digest." >&2
+        return 1
+    fi
+
+    php "${DEV_TOOLS_RUNTIME_BINARY}" --extract-runtime "${directory}/runtime"
 }
 
 ensure_resolved_runtime_is_available() {

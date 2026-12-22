@@ -43,13 +43,13 @@ Preserve this shape when it already exists. When adding a missing header, match 
 For PHPDoc-focused changes, prefer:
 
 ```bash
-cpx --skip-local fast-forward/dev-tools:2.0.0 phpdoc
+vendor/bin/dev-tools phpdoc
 ```
 
 If the change is part of a larger implementation, it can be reasonable to run:
 
 ```bash
-cpx --skip-local fast-forward/dev-tools:2.0.0
+vendor/bin/dev-tools
 ```
 
 ## Pairing

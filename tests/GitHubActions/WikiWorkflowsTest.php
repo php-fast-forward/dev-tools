@@ -39,6 +39,7 @@ final class WikiWorkflowsTest extends TestCase
         $generation = $this->findStep($steps, 'Generate API pages')['run'];
 
         self::assertSame('${{ inputs.dev-tools-version }}', $setup['with']['dev-tools-version']);
+        self::assertSame('${{ inputs.dev-tools-sha256 }}', $setup['with']['dev-tools-sha256']);
         self::assertStringContainsString('require getenv("DEV_TOOLS_AUTOLOAD")', $generation);
         self::assertStringContainsString('dev-tools wiki --target=', $generation);
         self::assertStringNotContainsString('.dev-tools-actions/vendor', $generation);

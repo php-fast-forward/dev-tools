@@ -8,8 +8,8 @@ Use this checklist before reporting completion.
 - The branch contains only issue-related work.
 - The branch was created from the correct base branch.
 - Relevant tests were run, or any failure was reported clearly.
-- `cpx --skip-local fast-forward/dev-tools:2.0.0` was run before the PR unless the user explicitly constrained the work.
-- If `cpx --skip-local fast-forward/dev-tools:2.0.0` reported auto-fixable issues, `cpx --skip-local fast-forward/dev-tools:2.0.0 --fix` was used or explicitly considered before finalizing the branch.
+- `vendor/bin/dev-tools` was run before the PR unless the user explicitly constrained the work.
+- If `vendor/bin/dev-tools` reported auto-fixable issues, `vendor/bin/dev-tools --fix` was used or explicitly considered before finalizing the branch.
 - README, docs, wiki, reports, or sync outputs were updated when the change touched them.
 - The PR title follows repository conventions.
 - The PR body includes a clear summary, concrete testing notes, and `Closes #123` style closing text.

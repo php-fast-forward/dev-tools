@@ -7,8 +7,8 @@ knowing the internal architecture.
 
 By the end of this section you will know how to:
 
-- select an isolated CPX runtime;
-- run commands through CPX or the checked-out binary;
+- select an exact version of the DevTools PHAR;
+- run commands through the installed PHAR or the checked-out source entrypoint;
 - prepare the minimum ``docs/`` structure required by the documentation
   pipeline;
 - understand explicit repository sync and independent LLM Skills installation.

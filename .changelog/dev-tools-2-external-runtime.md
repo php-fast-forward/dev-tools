@@ -3,8 +3,9 @@ category: changed
 type: major
 ---
 
-Runs DevTools as a standalone CLI through an isolated CPX installation, without
-requiring consumers to add DevTools to their Composer development dependencies.
+Ships DevTools and its bundled tools as a pre-built Box PHAR, leaving runtime
+libraries out of consumer Composer dependency resolution. Supports exact-version
+Composer installation or verified offline execution of a standalone copy.
 Removes Composer plugin command registration, automatic install/update sync and
 the skills/agents symlink commands. Exports namespaced fast-forward-* skills in
 resources/skills for independent LLM Skills installation; repository metadata,

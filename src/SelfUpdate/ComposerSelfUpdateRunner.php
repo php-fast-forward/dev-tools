@@ -49,8 +49,8 @@ final readonly class ComposerSelfUpdateRunner implements SelfUpdateRunnerInterfa
      */
     public function update(bool $global, OutputInterface $output): int
     {
-        $command = $global ? 'composer global update' : 'cpx update';
-        $label = $global ? 'Updating global DevTools installation' : 'Updating CPX DevTools cache';
+        $command = $global ? 'composer global update' : 'composer update';
+        $label = $global ? 'Updating global DevTools installation' : 'Updating project DevTools installation';
 
         $this->processQueue->add(
             process: $this->processBuilder

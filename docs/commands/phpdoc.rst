@@ -19,9 +19,9 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc [options]
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc [options]
+   vendor/bin/dev-tools phpdoc
+   vendor/bin/dev-tools phpdoc [options]
+   vendor/bin/dev-tools phpdoc [options]
    vendor/bin/dev-tools phpdoc [options]
 
 Arguments
@@ -67,25 +67,25 @@ Check PHPDocs (dry-run):
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc
+   vendor/bin/dev-tools phpdoc
 
 Fix PHPDocs automatically:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc --fix
+   vendor/bin/dev-tools phpdoc --fix
 
 Check specific directory:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc ./src
+   vendor/bin/dev-tools phpdoc ./src
 
 Check without cache:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc --no-cache
+   vendor/bin/dev-tools phpdoc --no-cache
 
 Exit Codes
 ---------

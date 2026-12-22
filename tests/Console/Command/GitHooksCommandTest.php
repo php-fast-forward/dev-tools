@@ -50,11 +50,14 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Filesystem\Exception\IOException;
+use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
 use Symfony\Component\Finder\Finder;
 
 use function is_file;
 use function Safe\glob;
 use function Safe\mkdir;
+use function Safe\file_get_contents;
+use function Safe\fileperms;
 use function Safe\file_put_contents;
 use function Safe\unlink;
 use function Safe\rmdir;
@@ -134,7 +137,7 @@ final class GitHooksCommandTest extends TestCase
         $this->input->isInteractive()
             ->willReturn(false);
         $this->filesystem->getAbsolutePath('.')
-            ->willReturn('/app');
+            ->willReturn($this->sourceDirectory);
         $this->filesystem->readFile(Argument::containingString('/post-merge'))
             ->willReturn('#!/bin/sh');
 
@@ -235,22 +238,29 @@ final class GitHooksCommandTest extends TestCase
         $this->finderFactory->create()
             ->willReturn(new Finder())
             ->shouldBeCalledOnce();
+        $target = $this->sourceDirectory . '-target';
+        mkdir($target);
         $this->filesystem->getAbsolutePath('.githooks')
-            ->willReturn('/app/.githooks');
-        $this->filesystem->exists('/app/.githooks/post-merge')
+            ->willReturn($target);
+        $this->filesystem->mkdir($target)->shouldBeCalledOnce();
+        $this->filesystem->remove(Argument::type('array'))->shouldBeCalledOnce();
+        $this->filesystem->exists($target . '/post-merge')
             ->willReturn(false);
-        $this->filesystem->exists('/app/.githooks/pre-commit')
+        $this->filesystem->exists($target . '/pre-commit')
             ->willReturn(false);
         $this->filesystem->readFile(Argument::containingString('/pre-commit'))
             ->willReturn("DEVTOOLS_GRUMPHP_CONFIG=__DEV_TOOLS_GRUMPHP_CONFIG__\n");
-        $this->filesystem->copy(Argument::containingString('/post-merge'), '/app/.githooks/post-merge', false)
+        $this->filesystem->copy(Argument::containingString('/post-merge'), $target . '/post-merge', false)
             ->shouldBeCalledOnce();
         $this->filesystem->dumpFile(
-            '/app/.githooks/pre-commit',
+            Argument::containingString('/.dev-tools-hook-'),
             Argument::that(
                 static fn(string $contents): bool => str_contains($contents, escapeshellarg('./grumphp.yml'))
             ),
-        )->shouldBeCalledOnce();
+        )->will(static function (array $arguments): void {
+            file_put_contents($arguments[0], $arguments[1]);
+        })->shouldBeCalledOnce();
+        $this->filesystem->getBasename($target . '/pre-commit')->willReturn('pre-commit');
         $this->filesystem->chmod(Argument::type('string'), 0o755)
             ->shouldBeCalledTimes(2);
         $this->logger->log('info', 'Installed {hook_name} hook.', Argument::type('array'))
@@ -258,7 +268,76 @@ final class GitHooksCommandTest extends TestCase
         $this->logger->log('info', 'Git hook synchronization completed successfully.', Argument::type('array'))
             ->shouldBeCalledOnce();
 
-        self::assertSame(GitHooksCommand::SUCCESS, $this->executeCommand());
+        try {
+            self::assertSame(GitHooksCommand::SUCCESS, $this->executeCommand());
+            self::assertFileExists($target . '/pre-commit');
+        } finally {
+            foreach (glob($target . '/*') as $file) {
+                unlink($file);
+            }
+            rmdir($target);
+        }
+    }
+
+    #[Test]
+    public function executeWillRestoreTheFirstHookWhenTheSecondCannotBeReplaced(): void
+    {
+        $filesystem = new SymfonyFilesystem();
+        $target = $this->sourceDirectory . '-target';
+        $filesystem->mkdir($target);
+        $filesystem->remove($this->sourceDirectory . '/post-merge');
+
+        $legacy = [];
+        foreach (['commit-msg', 'pre-commit'] as $name) {
+            $content = file_get_contents(\dirname(__DIR__, 2) . '/Fixtures/GitHooks/' . $name . '.legacy');
+            $legacy[$name] = $content;
+            file_put_contents($target . '/' . $name, $content);
+            $filesystem->chmod($target . '/' . $name, 0o710);
+            file_put_contents($this->sourceDirectory . '/' . $name, "#!/bin/sh\nexit 0\n");
+            $this->filesystem->readFile(Argument::containingString(basename($this->sourceDirectory) . '/' . $name))->willReturn("#!/bin/sh\nexit 0\n");
+            $this->filesystem->exists($target . '/' . $name)->willReturn(true);
+        }
+
+        $this->input->getOption('source')->willReturn('resources/git-hooks');
+        $this->input->getOption('target')->willReturn('.githooks');
+        $this->input->getOption('no-overwrite')->willReturn(false);
+        $this->fileLocator->locate('resources/git-hooks')->willReturn($this->sourceDirectory);
+        $this->finderFactory->create()->willReturn(new Finder());
+        $this->filesystem->getAbsolutePath('.githooks')->willReturn($target);
+        $this->filesystem->mkdir($target)->shouldBeCalledOnce();
+        $this->filesystem->readFile($target . '/commit-msg')->willReturn($legacy['commit-msg']);
+        $this->filesystem->readFile($target . '/pre-commit')->will(
+            static function () use ($legacy, $target): string {
+                return "#!/bin/sh\nexit 0\n" === file_get_contents($target . '/commit-msg')
+                    ? 'A competing update'
+                    : $legacy['pre-commit'];
+            }
+        );
+        $this->fileDiffer->diff(Argument::type('string'), Argument::type('string'))
+            ->willReturn(new FileDiff(FileDiff::STATUS_CHANGED, 'Changed summary'));
+        $this->filesystem->dumpFile(Argument::type('string'), Argument::type('string'))
+            ->will(static function (array $args) use ($filesystem): void {
+                $filesystem->dumpFile($args[0], $args[1]);
+            });
+        $this->filesystem->chmod(Argument::type('string'), Argument::type('int'))
+            ->will(static function (array $args) use ($filesystem): void {
+                $filesystem->chmod($args[0], $args[1]);
+            });
+        $this->filesystem->remove(Argument::type('array'))
+            ->will(static function (array $args) use ($filesystem): void {
+                $filesystem->remove($args[0]);
+            });
+
+        try {
+            self::assertSame(GitHooksCommand::FAILURE, $this->executeCommand());
+            foreach ($legacy as $name => $contents) {
+                self::assertSame($contents, file_get_contents($target . '/' . $name));
+                self::assertSame(0o710, fileperms($target . '/' . $name) & 0o777);
+            }
+            self::assertSame([], glob($target . '/.dev-tools-*'));
+        } finally {
+            $filesystem->remove($target);
+        }
     }
 
     /**

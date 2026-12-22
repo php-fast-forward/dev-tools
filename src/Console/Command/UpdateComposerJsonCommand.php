@@ -26,7 +26,6 @@ use FastForward\DevTools\Filesystem\FilesystemInterface;
 use FastForward\DevTools\GrumPhp\ManagedConfigPathSynchronizer;
 use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Resource\FileDiffer;
-use FastForward\DevTools\SelfUpdate\VersionCheckerInterface;
 use Psr\Log\LogLevel;
 use Symfony\Component\Config\FileLocatorInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -39,7 +38,6 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
-use function Safe\preg_match;
 
 /**
  * Updates composer.json with the Fast Forward dev-tools integration metadata.
@@ -63,7 +61,6 @@ final class UpdateComposerJsonCommand extends Command
      * @param ManagedConfigPathSynchronizer $managedConfigPathSynchronizer synchronizes managed GrumPHP metadata
      * @param FileDiffer $fileDiffer the file differ used to summarize synchronization changes
      * @param SymfonyStyle $io the input/output service used to interact with the user
-     * @param VersionCheckerInterface $versionChecker
      */
     public function __construct(
         private readonly ComposerJsonInterface $composer,
@@ -72,7 +69,6 @@ final class UpdateComposerJsonCommand extends Command
         private readonly ManagedConfigPathSynchronizer $managedConfigPathSynchronizer,
         private readonly FileDiffer $fileDiffer,
         private readonly SymfonyStyle $io,
-        private readonly VersionCheckerInterface $versionChecker,
     ) {
         parent::__construct();
     }
@@ -225,7 +221,7 @@ final class UpdateComposerJsonCommand extends Command
             $scripts = [];
         }
 
-        foreach ($this->getScripts($composerJsonData['name'] ?? '') as $name => $command) {
+        foreach ($this->getScripts($composerJsonData) as $name => $command) {
             $scripts[$name] = $command;
         }
 
@@ -257,23 +253,21 @@ final class UpdateComposerJsonCommand extends Command
 
     /**
      * Returns the Composer scripts managed by this command.
-     *
-     * @param string $packageName
-     *
-     * @return array<string, string> the script name to command map
+     * @param array<string, mixed> $manifest
+     * @return array<string, string>
      */
-    private function getScripts(string $packageName): array
+    private function getScripts(array $manifest): array
     {
-        $version = $this->versionChecker->getCurrentVersion();
-
-        if (1 !== preg_match('/^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/', $version)) {
-            $version = '2.0.0';
+        $package = 'fast-forward/dev-tools';
+        $binary = 'bin/dev-tools';
+        if ($package !== ($manifest['name'] ?? '')) {
+            $binary = isset($manifest['require-dev'][$package]) || isset($manifest['require'][$package])
+                ? 'vendor/bin/dev-tools'
+                : '.dev-tools/bin/dev-tools';
         }
 
         return [
-            'dev-tools' => 'fast-forward/dev-tools' === $packageName
-                ? '@php bin/dev-tools'
-                : 'cpx --skip-local fast-forward/dev-tools:' . ltrim($version, 'v'),
+            'dev-tools' => '@php ' . $binary,
             'dev-tools:fix' => '@dev-tools --fix',
         ];
     }

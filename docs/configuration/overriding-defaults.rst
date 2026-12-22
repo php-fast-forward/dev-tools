@@ -136,7 +136,7 @@ repositories add project-specific ignores or scan rules.
 The baseline ignores ``SHADOW_DEPENDENCY`` findings by default because Fast
 Forward packages may intentionally require dependency groups, ecosystem bundles,
 or meta packages that install related dependencies for consumers. Run
-``cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --show-shadow-dependencies`` when you want to audit
+``vendor/bin/dev-tools dependencies --show-shadow-dependencies`` when you want to audit
 those findings and decide whether a package should keep, document, or remove a
 direct dependency.
 

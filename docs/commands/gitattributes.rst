@@ -14,8 +14,8 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" gitattributes
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" gitattributes
+   vendor/bin/dev-tools gitattributes
+   vendor/bin/dev-tools gitattributes
    vendor/bin/dev-tools gitattributes
 
 Options
@@ -44,7 +44,7 @@ Manage export-ignore rules:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" gitattributes
+   vendor/bin/dev-tools gitattributes
 
 Exit Codes
 ---------

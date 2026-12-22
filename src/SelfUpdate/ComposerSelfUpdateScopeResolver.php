@@ -47,7 +47,11 @@ final readonly class ComposerSelfUpdateScopeResolver implements SelfUpdateScopeR
      */
     public function isGlobalInstallation(): bool
     {
-        $packagePath = $this->normalizePath($this->packagePath ?? DevToolsPathResolver::getPackagePath());
+        $packagePath = $this->packagePath
+            ?? (\defined('FAST_FORWARD_DEV_TOOLS_PHAR')
+                ? \dirname(\constant('FAST_FORWARD_DEV_TOOLS_PHAR'), 2)
+                : DevToolsPathResolver::getPackagePath());
+        $packagePath = $this->normalizePath($packagePath);
 
         foreach ($this->getComposerHomeCandidates() as $composerHome) {
             $globalPackagePath = $this->normalizePath(Path::join($composerHome, self::PACKAGE_PATH));

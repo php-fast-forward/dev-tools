@@ -1,7 +1,7 @@
 # FastForward\DevTools
 
 Fast Forward DevTools is a standalone PHP quality and repository automation CLI.
-Run it through CPX to share tooling without adding it to every library's
+Its self-contained Box PHAR keeps bundled tools outside the consumer's
 Composer dependency graph.
 
 [![PHP Version](https://img.shields.io/badge/php-^8.3-777BB4?logo=php&logoColor=white)](https://www.php.net/releases/)
@@ -27,44 +27,46 @@ Composer dependency graph.
   editor defaults, Git hooks, ignore rules, licensing and local Wiki Markdown.
 - Delegates changelog and release policy to the independent Fast Forward Changelog.
 
-## 🚀 Run with CPX
+## 🚀 Install DevTools
 
-Install [CPX](https://github.com/laravel/cpx) and choose an exact published
-DevTools 2.x version. Set `DEV_TOOLS_VERSION` to its numeric version. These
-examples describe the version 2 interface; verify release availability before
-migrating a consumer. Install the consumer's own Composer dependencies normally.
+Choose an exact published DevTools 2.x version. Set `DEV_TOOLS_VERSION` to its
+numeric version after confirming the release is available.
 
 ```bash
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" standards
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" standards --fix
+composer require --dev "fast-forward/dev-tools:$DEV_TOOLS_VERSION"
+vendor/bin/dev-tools tests
 ```
 
-`--skip-local` chooses CPX's separate installation. DevTools does not need to
-appear in the consumer's `require-dev`. Its tool runtime PHP requirements are
-separate from the consumer library's compatibility matrix.
+The package ships a ready-built Box PHAR at `dist/dev-tools`. Composer installs
+the executable and checks platform requirements. The bundled PHP tools stay
+outside the consumer's Composer dependency graph.
+
+For a project that keeps DevTools outside Composer, use the standalone PHAR
+from the exact verified release. Follow the [installation guide](docs/getting-started/installation.rst)
+to verify and select a project-local copy at `.dev-tools/bin/dev-tools`.
 
 ## 🛠️ Usage
 
 ```bash
 # Inspect the selected CLI and runtime metadata
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" list
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" runtime --json --no-ansi --no-interaction
+vendor/bin/dev-tools list
+vendor/bin/dev-tools runtime --json --no-ansi --no-interaction
 
 # Run against a different checkout and select an artifact workspace
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" --working-dir=/path/to/project tests
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" --workspace-dir=.artifacts reports
+vendor/bin/dev-tools --working-dir=/path/to/project tests
+vendor/bin/dev-tools --workspace-dir=.artifacts reports
 
 # Preview and explicitly apply repository synchronization
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync --dry-run
-cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync
+vendor/bin/dev-tools dev-tools:sync --dry-run
+vendor/bin/dev-tools dev-tools:sync
 ```
 
 Use `--json` or `--pretty-json` for structured results and `--progress` for
 human-readable progress. `--pretty-json` remains valid JSON without ANSI escapes.
 The runtime command reports `binary`, `autoload`, `package_root`, `project_root`
-and `version`, allowing workflows to discover actual runtime paths.
+and `version`. The PHAR removes its extracted runtime at exit. Use
+`--extract-runtime <new-absolute-directory>` on the verified executable when
+a separate helper needs persistent runtime files.
 
 ## 🧰 Command Summary
 
@@ -80,14 +82,14 @@ and `version`, allowing workflows to discover actual runtime paths.
 | `dev-tools:sync` | Explicit metadata and repository asset synchronization. |
 | `funding` / `codeowners` | Funding and ownership metadata. |
 | `gitignore` / `gitattributes` / `license` / `git-hooks` | Repository defaults. |
-| `runtime` | Machine-readable paths and version for automation. |
+| `runtime` | Machine-readable paths and version for the current invocation. |
 
-Run each command after the CPX package selector, or use `php bin/dev-tools`
-when developing this repository. `help <command>` exposes its current options.
+Use `.dev-tools/bin/dev-tools` in place of `vendor/bin/dev-tools` for a
+standalone installation. Use `php bin/dev-tools` when developing this repository.
+`help <command>` exposes its current options.
 
-`self-update` refreshes CPX caches for non-global execution. It does not change
-the consumer Composer graph or reviewed exact pins. Adopting a newer release
-requires updating the selected script, workflow and skill-source versions.
+Upgrade by changing the reviewed Composer pin or selecting another verified
+standalone PHAR. Review workflow and skill-source pins independently.
 
 ## 🔌 Skills and Integration
 
@@ -112,10 +114,9 @@ files and Dependabot policy require review during migration.
 The CLI loads its own installation's autoloader. The shared service provider
 wires lazy Symfony commands, process execution, project metadata, filesystem
 services and reports. Consumer source and configuration are selected through
-the working directory. CPX separates dependency resolution, so a config or
-container library can use DevTools while DevTools depends on its released runtime.
-Public test APIs still need compatible consumer dependencies; isolation does not
-make incompatible class definitions interchangeable within one process.
+the working directory. DevTools uses its bundled tools and loads project classes
+where needed, such as while running tests. Keep dependencies for public test
+APIs compatible with the selected tool runtime.
 
 ## 🛠️ Version 2 Migration
 

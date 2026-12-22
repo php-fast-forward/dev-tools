@@ -27,6 +27,7 @@ use FastForward\DevTools\GitHooks\HookContentRenderer;
 use FastForward\DevTools\Resource\FileDiff;
 use FastForward\DevTools\Resource\FileDiffer;
 use Psr\Log\LogLevel;
+use RuntimeException;
 use Symfony\Component\Config\FileLocatorInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -37,7 +38,12 @@ use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
 use Symfony\Component\Filesystem\Path;
+use Symfony\Component\Process\Process;
 use Throwable;
+
+use function Safe\fileperms;
+use function Safe\rename;
+use function Safe\tempnam;
 
 /**
  * Installs packaged Git hooks for the consumer repository.
@@ -128,26 +134,84 @@ final class GitHooksCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $sourcePath = $this->fileLocator->locate((string) $input->getOption('source'));
-        $this->filesystem->getAbsolutePath('.');
+        $projectPath = (string) $this->filesystem->getAbsolutePath('.');
         $targetPath = (string) $this->filesystem->getAbsolutePath((string) $input->getOption('target'));
         $overwrite = ! $input->getOption('no-overwrite');
         $dryRun = (bool) $input->getOption('dry-run');
         $check = (bool) $input->getOption('check');
         $interactive = (bool) $input->getOption('interactive');
 
+        $hooksPath = new Process(['git', 'config', '--path', '--get', 'core.hooksPath'], $projectPath);
+        $hooksPathStatus = $hooksPath->run();
+
+        if (0 === $hooksPathStatus) {
+            $customPath = rtrim($hooksPath->getOutput(), "\r\n");
+
+            $context = ['hooks_path' => $customPath, 'preserved_hooks' => ['pre-commit', 'commit-msg']];
+            $message = 'Preserved pre-commit and commit-msg: Git uses custom core.hooksPath {hooks_path}.';
+
+            return $check ? $this->failure($message, $input, $context) : $this->success($message, $input, $context);
+        }
+
+        if (1 !== $hooksPathStatus) {
+            return $this->failure('Could not determine whether Git uses a custom core.hooksPath.', $input);
+        }
+
         $files = $this->finderFactory
             ->create()
             ->files()
-            ->in($sourcePath);
+            ->in($sourcePath)
+            ->sortByName();
 
         $checkFailure = false;
         $installFailure = false;
+        $managedUpdates = [];
+        $preservedHooks = [];
 
         foreach ($files as $file) {
             $sourcePath = $file->getRealPath();
             $sourceContents = $this->filesystem->readFile($sourcePath);
             $renderedSourceContents = $this->hookContentRenderer->render($sourceContents);
             $hookPath = Path::join($targetPath, $file->getRelativePathname());
+
+            $hookName = $file->getRelativePathname();
+            $managed = $this->hookContentRenderer->isManagedHook($hookName);
+            $existingContents = null;
+            $modeDrift = false;
+
+            if ($managed && ($this->filesystem->exists($hookPath) || is_link($hookPath))) {
+                try {
+                    $existingContents = is_file($hookPath) && ! is_link($hookPath)
+                        ? $this->filesystem->readFile($hookPath)
+                        : null;
+                } catch (Throwable) {
+                    // An unreadable hook cannot be attributed to DevTools.
+                }
+                $current = $existingContents === $renderedSourceContents;
+                $modeDrift = $current && ! is_executable($hookPath);
+                if ($current && ! $modeDrift) {
+                    continue;
+                }
+
+                if (! $overwrite || null === $existingContents
+                    || (! $current && ! $this->hookContentRenderer->ownsLegacyHook($hookName, $existingContents))
+                ) {
+                    $reason = $overwrite ? 'ownership could not be verified' : '--no-overwrite was requested';
+                    $preservedHooks[$hookPath] = $reason;
+                    $this->log(
+                        'Preserved {hook_path}: {reason}.',
+                        $input,
+                        [
+                            'hook_path' => $hookPath,
+                            'reason' => $reason,
+                        ],
+                        LogLevel::NOTICE,
+                    );
+                    $checkFailure = $checkFailure || $check;
+
+                    continue;
+                }
+            }
 
             if (($dryRun || $check) && ! $this->filesystem->exists($hookPath)) {
                 $this->log(
@@ -184,7 +248,7 @@ final class GitHooksCommand extends Command
                     : $this->compareRenderedHookContents($sourcePath, $hookPath, $renderedSourceContents);
 
                 $this->log(
-                    $comparison->getSummary(),
+                    $modeDrift ? 'Git hook {hook_path} requires executable permissions.' : $comparison->getSummary(),
                     $input,
                     [
                         'hook_name' => $file->getFilename(),
@@ -210,7 +274,7 @@ final class GitHooksCommand extends Command
                     }
                 }
 
-                if ($comparison->isUnchanged()) {
+                if ($comparison->isUnchanged() && ! $modeDrift) {
                     continue;
                 }
 
@@ -239,6 +303,11 @@ final class GitHooksCommand extends Command
                 }
             }
 
+            if ($managed) {
+                $managedUpdates[$hookPath] = [$renderedSourceContents, $existingContents];
+                continue;
+            }
+
             if (! $this->installHook(
                 $sourcePath,
                 $hookPath,
@@ -261,13 +330,20 @@ final class GitHooksCommand extends Command
             );
         }
 
+        if ([] !== $managedUpdates && ! $installFailure) {
+            $installFailure = ! $this->installManagedHooks($targetPath, $managedUpdates, $input);
+        }
+
+        $context = ['target' => $targetPath];
+        if ([] !== $preservedHooks) {
+            $context['preserved_hooks'] = $preservedHooks;
+        }
+
         if ($checkFailure) {
             return $this->failure(
                 'One or more Git hooks require synchronization updates.',
                 $input,
-                [
-                    'target' => $targetPath,
-                ],
+                $context,
                 $targetPath,
             );
         }
@@ -276,9 +352,7 @@ final class GitHooksCommand extends Command
             return $this->failure(
                 'One or more Git hooks could not be installed automatically.',
                 $input,
-                [
-                    'target' => $targetPath,
-                ],
+                $context,
                 $targetPath,
             );
         }
@@ -286,10 +360,93 @@ final class GitHooksCommand extends Command
         return $this->success(
             'Git hook synchronization completed successfully.',
             $input,
-            [
-                'target' => $targetPath,
-            ],
+            $context,
         );
+    }
+
+    /**
+     * Stages both hooks before replacing either and restores previous files if replacement fails.
+     * @param array<string, array{string, ?string}> $updates
+     */
+    private function installManagedHooks(string $targetPath, array $updates, InputInterface $input): bool
+    {
+        $staged = [];
+        $backups = [];
+        $installed = [];
+
+        try {
+            if (is_link($targetPath)) {
+                throw new RuntimeException('The hook directory is a symbolic link.');
+            }
+
+            $this->filesystem->mkdir($targetPath);
+
+            foreach ($updates as $path => [$replacement, $previous]) {
+                if (is_link($path) || (null === $previous
+                    ? $this->filesystem->exists($path)
+                    : $this->filesystem->readFile($path) !== $previous)
+                ) {
+                    throw new RuntimeException('The hook changed while preparing installation: ' . $path);
+                }
+
+                $staged[$path] = tempnam($targetPath, '.dev-tools-hook-');
+                $this->filesystem->dumpFile($staged[$path], $replacement);
+                $this->filesystem->chmod($staged[$path], 0o755);
+
+                if (null !== $previous) {
+                    $backups[$path] = tempnam($targetPath, '.dev-tools-backup-');
+                    $this->filesystem->dumpFile($backups[$path], $previous);
+                    $this->filesystem->chmod($backups[$path], fileperms($path) & 0o777);
+                }
+            }
+
+            foreach ($staged as $path => $temporaryFile) {
+                clearstatcache(true, $path);
+                $previous = $updates[$path][1];
+                if (is_link($path) || (null === $previous
+                    ? $this->filesystem->exists($path)
+                    : $this->filesystem->readFile($path) !== $previous)
+                ) {
+                    throw new RuntimeException('The hook changed before replacement: ' . $path);
+                }
+                rename($temporaryFile, $path);
+                $installed[] = $path;
+            }
+        } catch (Throwable $exception) {
+            foreach (array_reverse($installed) as $path) {
+                try {
+                    if (isset($backups[$path])) {
+                        rename($backups[$path], $path);
+                    } else {
+                        $this->filesystem->remove($path);
+                    }
+                } catch (Throwable $rollbackException) {
+                    $backup = $backups[$path] ?? null;
+                    unset($backups[$path]);
+                    $this->failure(
+                        'Could not restore {path}: {error}',
+                        $input,
+                        ['path' => $path, 'error' => $rollbackException->getMessage(), 'backup' => $backup],
+                    );
+                }
+            }
+
+            $this->failure('Could not install managed Git hooks: {error}', $input, ['error' => $exception->getMessage()]);
+
+            return false;
+        } finally {
+            $this->filesystem->remove([...array_values($staged), ...array_values($backups)]);
+        }
+
+        foreach ($installed as $path) {
+            $this->success(
+                'Installed {hook_name} hook.',
+                $input,
+                ['hook_name' => $this->filesystem->getBasename($path), 'hook_path' => $path],
+            );
+        }
+
+        return true;
     }
 
     /**

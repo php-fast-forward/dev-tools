@@ -19,9 +19,9 @@ Usage
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" git-hooks
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" git-hooks [options]
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" git-hooks [options]
+   vendor/bin/dev-tools git-hooks
+   vendor/bin/dev-tools git-hooks [options]
+   vendor/bin/dev-tools git-hooks [options]
    vendor/bin/dev-tools git-hooks [options]
 
 Options
@@ -65,13 +65,13 @@ Install hooks with defaults:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" git-hooks
+   vendor/bin/dev-tools git-hooks
 
 Install hooks without overwriting existing ones:
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" git-hooks --no-overwrite
+   vendor/bin/dev-tools git-hooks --no-overwrite
 
 Exit Codes
 ---------
@@ -100,10 +100,9 @@ Runtime and durable configuration
 ---------------------------------
 
 Hooks prefer ``vendor/bin/grumphp`` or ``vendor/bin/grumphp.phar``; otherwise
-they run ``cpx --skip-local phpro/grumphp-shim:2.26.0 grumphp``. The explicit
-binary name avoids an interactive choice between ``grumphp`` and ``grumphp.phar``.
-CPX must be available
-when no local executable exists. GrumPHP is not a DevTools runtime dependency.
+they use bundled GrumPHP from the verified standalone executable at
+``.dev-tools/bin/dev-tools``. Install one of those executors before activating
+the hooks. A missing executor fails with a diagnostic. Hooks run offline.
 Explicit ``dev-tools:sync`` copies a missing ``grumphp.yml`` into the consumer
 root. Local overrides remain authoritative; hooks do not persist temporary
 runtime/cache paths.

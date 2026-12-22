@@ -2,7 +2,7 @@
 name: fast-forward-phpunit-tests
 description: Generate, extend, and repair PHP unit tests with PHPUnit and Prophecy while respecting PSR-12, Composer PHP constraints, project namespaces, and local testing abstractions. Use when an agent needs to create or update PHPUnit test classes, add coverage attributes, isolate dependencies with Prophecy, infer namespaces from composer.json, reuse abstract test cases or data providers, or run focused commands to validate new PHP tests in an existing codebase.
 license: MIT
-compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the isolated CLI with CPX or a repository-defined script. Inspect the repository PHP and tool versions before use.
+compatibility: DevTools commands support fast-forward/dev-tools 2.0; run the installed PHAR or a repository-defined script. Inspect the repository PHP and tool versions before use.
 metadata:
   api-baseline: "2.0.0"
 ---
@@ -81,7 +81,7 @@ Prefer PHPUnit attributes over docblock annotations when the installed PHPUnit v
 Choose the smallest command that proves the change.
 
 - Prefer a project-defined Composer script for tests after inspecting its runner.
-- For a project using DevTools 2.0 externally, run `cpx --skip-local fast-forward/dev-tools:2.0.0 tests --coverage=public/coverage --filter=TestClassName` from the consumer repository.
+- For a project using DevTools 2.0 externally, run `vendor/bin/dev-tools tests --coverage=public/coverage --filter=TestClassName` from the consumer repository.
 - If there is no suitable script, run the repository's direct PHPUnit command with a class or file filter.
 - Always run the newly created or modified tests.
 - Re-run after fixes until the targeted tests pass.
@@ -90,13 +90,13 @@ Choose the smallest command that proves the change.
 ### Isolated CLI validation
 
 DevTools 2.0 runs outside the consumer Composer dependency graph. Keep application
-dependencies installed in the consumer repository and execute CPX from that
+dependencies installed in the consumer repository and execute DevTools from that
 working directory. Do not add DevTools to the consumer's `require-dev` solely to
 run checks, and do not approve a DevTools Composer plugin.
 
 ```bash
 composer install
-cpx --skip-local fast-forward/dev-tools:2.0.0 tests --filter=TestClassName
+vendor/bin/dev-tools tests --filter=TestClassName
 ```
 
 For DevTools source changes, use the checkout's own `php bin/dev-tools` so the

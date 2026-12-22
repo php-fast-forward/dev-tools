@@ -25,17 +25,18 @@ A standalone CLI that aggregates multiple PHP development tools into a single un
 
 ## 📦 Installation
 ```bash
-cpx --skip-local fast-forward/dev-tools:2.0.0 --help
+composer require --dev "fast-forward/dev-tools:$DEV_TOOLS_VERSION"
+vendor/bin/dev-tools --help
 ```
 
-Requirements: PHP 8.3+, Composer and CPX
+Requirements: PHP 8.3+ and the platform extensions of the selected DevTools release
 
 ## 🛠️ Usage
 ```bash
-cpx --skip-local fast-forward/dev-tools:2.0.0 tests
-cpx --skip-local fast-forward/dev-tools:2.0.0 --fix
+vendor/bin/dev-tools tests
+vendor/bin/dev-tools --fix
 ```
-Run `cpx --skip-local fast-forward/dev-tools:2.0.0` for full suite.
+Run `vendor/bin/dev-tools` for full suite.
 
 ## 🧰 API Summary
 | Command | Description |

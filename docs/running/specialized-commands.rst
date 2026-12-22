@@ -7,15 +7,14 @@ Use the standalone commands when you want one tool instead of the full
 External Changelog CLI
 ----------------------
 
-Run the latest published independent Fast Forward Changelog CLI through
-``cpx --skip-local``. CPX and PHP 8.5 must be available on its execution path;
-the consumer's PHP 8.3 requirement stays unchanged.
+Run the independently versioned Fast Forward Changelog CLI from a verified
+release. See :doc:`../commands/changelog` for selection and platform requirements.
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog add "Fixes release-note rendering." --category=fixed --no-interaction
-   cpx --skip-local fast-forward/changelog check --no-interaction
-   cpx --skip-local fast-forward/changelog status --source=tags --no-interaction
+   changelog add "Fixes release-note rendering." --category=fixed --no-interaction
+   changelog check --no-interaction
+   changelog status --source=tags --no-interaction
 
 Contributions use independent ``.changelog/*.md`` files. Inspect external command
 help for its options and output contracts. See :doc:`../commands/changelog` for
@@ -28,8 +27,8 @@ Runs PHPUnit with the resolved ``phpunit.xml``.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" tests --filter=EventTracerTest
+   vendor/bin/dev-tools tests
+   vendor/bin/dev-tools tests --filter=EventTracerTest
 
 Important details:
 
@@ -59,13 +58,13 @@ Analyzes missing, unused, misplaced, and outdated Composer dependencies.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --max-outdated=10
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --max-outdated=-1
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --dev
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --dump-usage=symfony/console
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --show-shadow-dependencies
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dependencies --upgrade --dev
+   vendor/bin/dev-tools dependencies
+   vendor/bin/dev-tools dependencies --max-outdated=10
+   vendor/bin/dev-tools dependencies --max-outdated=-1
+   vendor/bin/dev-tools dependencies --dev
+   vendor/bin/dev-tools dependencies --dump-usage=symfony/console
+   vendor/bin/dev-tools dependencies --show-shadow-dependencies
+   vendor/bin/dev-tools dependencies --upgrade --dev
 
 Important details:
 
@@ -101,10 +100,10 @@ Analyzes code metrics with PhpMetrics.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" metrics
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" metrics --target=.dev-tools/metrics
-   FAST_FORWARD_WORKSPACE_DIR=.artifacts cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" metrics
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" --working-dir=packages/example metrics
+   vendor/bin/dev-tools metrics
+   vendor/bin/dev-tools metrics --target=.dev-tools/metrics
+   FAST_FORWARD_WORKSPACE_DIR=.artifacts vendor/bin/dev-tools metrics
+   vendor/bin/dev-tools --working-dir=packages/example metrics
 
 Important details:
 
@@ -136,8 +135,8 @@ Runs Composer Normalize and ECS.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" code-style --fix
+   vendor/bin/dev-tools code-style
+   vendor/bin/dev-tools code-style --fix
 
 Important details:
 
@@ -156,7 +155,7 @@ Runs Rector against the current project.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" refactor --fix
+   vendor/bin/dev-tools refactor --fix
 
 Important details:
 
@@ -176,8 +175,8 @@ Coordinates PHP-CS-Fixer and a focused Rector pass for missing method PHPDoc.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" phpdoc --fix
+   vendor/bin/dev-tools phpdoc
+   vendor/bin/dev-tools phpdoc --fix
 
 Important details:
 
@@ -204,7 +203,7 @@ Builds the HTML documentation site with phpDocumentor.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" docs --source=docs --target=.dev-tools
+   vendor/bin/dev-tools docs --source=docs --target=.dev-tools
 
 Important details:
 
@@ -228,7 +227,7 @@ Builds Markdown API pages for a GitHub wiki.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" wiki
+   vendor/bin/dev-tools wiki
 
 Important details:
 
@@ -251,7 +250,7 @@ Runs the documentation and test-report pipeline used by GitHub Pages.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" reports
+   vendor/bin/dev-tools reports
 
 Important details:
 
@@ -291,9 +290,9 @@ Synchronizes supported funding metadata between Composer and GitHub formats.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding --dry-run
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" funding --check
+   vendor/bin/dev-tools funding
+   vendor/bin/dev-tools funding --dry-run
+   vendor/bin/dev-tools funding --check
 
 Important details:
 
@@ -313,9 +312,9 @@ Generates managed CODEOWNERS files from repository metadata.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" codeowners
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" codeowners --dry-run
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" codeowners --interactive
+   vendor/bin/dev-tools codeowners
+   vendor/bin/dev-tools codeowners --dry-run
+   vendor/bin/dev-tools codeowners --interactive
 
 Important details:
 
@@ -335,7 +334,7 @@ Synchronizes consumer-facing automation and defaults.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" dev-tools:sync
+   vendor/bin/dev-tools dev-tools:sync
 
 Important details:
 
@@ -352,7 +351,7 @@ Important details:
   .gitignore;
 - it calls ``gitattributes`` to manage export-ignore rules in .gitattributes;
 - it copies a missing local ``grumphp.yml`` and refreshes hooks that prefer
-  local GrumPHP, otherwise CPX ``phpro/grumphp-shim:2.26.0``; temporary
+  local GrumPHP, otherwise the explicitly selected standalone PHAR. Temporary
   runtime/cache paths are not stored in hooks;
 
 ``gitattributes``
@@ -362,7 +361,7 @@ Manages .gitattributes export-ignore rules for leaner Composer package archives.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" gitattributes
+   vendor/bin/dev-tools gitattributes
 
 Important details:
 
@@ -383,7 +382,7 @@ Merges and synchronizes .gitignore files.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore
+   vendor/bin/dev-tools gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore
 
 Important details:
 
@@ -402,7 +401,7 @@ Generates a LICENSE file from composer.json license information.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" license
+   vendor/bin/dev-tools license
 
 Important details:
 
@@ -421,7 +420,7 @@ Copies packaged or local resources into the consumer repository.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" copy-resource --source <path> --target <path> --overwrite
+   vendor/bin/dev-tools copy-resource --source <path> --target <path> --overwrite
 
 Important details:
 
@@ -438,7 +437,7 @@ Installs packaged Fast Forward Git hooks.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" git-hooks
+   vendor/bin/dev-tools git-hooks
 
 Important details:
 
@@ -457,7 +456,7 @@ Updates composer.json with Fast Forward dev-tools scripts and metadata.
 
 .. code-block:: bash
 
-   cpx --skip-local "fast-forward/dev-tools:$DEV_TOOLS_VERSION" update-composer-json --file=composer.json
+   vendor/bin/dev-tools update-composer-json --file=composer.json
 
 Important details:
 
