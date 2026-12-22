@@ -3093,14 +3093,12 @@
             <h2>External Changelog CLI</h2>
 
             
-    <p>Run the latest published independent Fast Forward Changelog CLI through
-<code>cpx --skip-local</code>
-. CPX and PHP 8.5 must be available on its execution path;
-the consumer&#039;s PHP 8.3 requirement stays unchanged.</p>
+    <p>Run the independently versioned Fast Forward Changelog CLI from a verified
+release. See <a href="./commands/changelog.html">External Fast Forward Changelog</a> for selection and platform requirements.</p>
 
-            <pre><code class="language-bash">cpx --skip-local fast-forward/changelog add &quot;Fixes release-note rendering.&quot; --category=fixed --no-interaction
-cpx --skip-local fast-forward/changelog check --no-interaction
-cpx --skip-local fast-forward/changelog status --source=tags --no-interaction</code></pre>
+            <pre><code class="language-bash">changelog add &quot;Fixes release-note rendering.&quot; --category=fixed --no-interaction
+changelog check --no-interaction
+changelog status --source=tags --no-interaction</code></pre>
 
             
     <p>Contributions use independent <code>.changelog/*.md</code>
@@ -3118,8 +3116,8 @@ runtime requirements and release-preview boundaries.</p>
     <p>Runs PHPUnit with the resolved <code>phpunit.xml</code>
 .</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --filter=EventTracerTest</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests
+vendor/bin/dev-tools tests --filter=EventTracerTest</code></pre>
 
             
     <p>Important details:</p>
@@ -3184,13 +3182,13 @@ PHPUnit writes extra text before the final JSON;</li>
             
     <p>Analyzes missing, unused, misplaced, and outdated Composer dependencies.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --max-outdated=10
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --max-outdated=-1
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --dev
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --dump-usage=symfony/console
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --show-shadow-dependencies
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --upgrade --dev</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies
+vendor/bin/dev-tools dependencies --max-outdated=10
+vendor/bin/dev-tools dependencies --max-outdated=-1
+vendor/bin/dev-tools dependencies --dev
+vendor/bin/dev-tools dependencies --dump-usage=symfony/console
+vendor/bin/dev-tools dependencies --show-shadow-dependencies
+vendor/bin/dev-tools dependencies --upgrade --dev</code></pre>
 
             
     <p>Important details:</p>
@@ -3261,10 +3259,10 @@ outdated dependencies are found.</li>
             
     <p>Analyzes code metrics with PhpMetrics.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; metrics
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; metrics --target=.dev-tools/metrics
-FAST_FORWARD_WORKSPACE_DIR=.artifacts cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; metrics
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; --working-dir=packages/example metrics</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools metrics
+vendor/bin/dev-tools metrics --target=.dev-tools/metrics
+FAST_FORWARD_WORKSPACE_DIR=.artifacts vendor/bin/dev-tools metrics
+vendor/bin/dev-tools --working-dir=packages/example metrics</code></pre>
 
             
     <p>Important details:</p>
@@ -3321,8 +3319,8 @@ enrichment cannot leave report generation stuck indefinitely.</li>
             
     <p>Runs Composer Normalize and ECS.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; code-style
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; code-style --fix</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools code-style
+vendor/bin/dev-tools code-style --fix</code></pre>
 
             
     <p>Important details:</p>
@@ -3359,7 +3357,7 @@ progress bar.</li>
             
     <p>Runs Rector against the current project.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; refactor --fix</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools refactor --fix</code></pre>
 
             
     <p>Important details:</p>
@@ -3397,8 +3395,8 @@ and disable its progress bar.</li>
             
     <p>Coordinates PHP-CS-Fixer and a focused Rector pass for missing method PHPDoc.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; phpdoc
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; phpdoc --fix</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools phpdoc
+vendor/bin/dev-tools phpdoc --fix</code></pre>
 
             
     <p>Important details:</p>
@@ -3451,7 +3449,7 @@ bar.</li>
             
     <p>Builds the HTML documentation site with phpDocumentor.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs --source=docs --target=.dev-tools</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools docs --source=docs --target=.dev-tools</code></pre>
 
             
     <p>Important details:</p>
@@ -3503,7 +3501,7 @@ mode;</li>
             
     <p>Builds Markdown API pages for a GitHub wiki.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; wiki</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools wiki</code></pre>
 
             
     <p>Important details:</p>
@@ -3550,7 +3548,7 @@ forces it off for a single run;</li>
             
     <p>Runs the documentation and test-report pipeline used by GitHub Pages.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools reports</code></pre>
 
             
     <p>Important details:</p>
@@ -3629,9 +3627,9 @@ DevTools no longer installs skill or agent links.</p>
             
     <p>Synchronizes supported funding metadata between Composer and GitHub formats.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding --dry-run
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding --check</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools funding
+vendor/bin/dev-tools funding --dry-run
+vendor/bin/dev-tools funding --check</code></pre>
 
             
     <p>Important details:</p>
@@ -3670,9 +3668,9 @@ drift can be surfaced in CI and reviewed locally.</li>
             
     <p>Generates managed CODEOWNERS files from repository metadata.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; codeowners
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; codeowners --dry-run
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; codeowners --interactive</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools codeowners
+vendor/bin/dev-tools codeowners --dry-run
+vendor/bin/dev-tools codeowners --interactive</code></pre>
 
             
     <p>Important details:</p>
@@ -3709,7 +3707,7 @@ consumer bootstrap steps.</li>
             
     <p>Synchronizes consumer-facing automation and defaults.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync</code></pre>
 
             
     <p>Important details:</p>
@@ -3750,8 +3748,7 @@ metadata;</li>
 
     <li class="dash">it copies a missing local <code>grumphp.yml</code>
  and refreshes hooks that prefer
-local GrumPHP, otherwise CPX <code>phpro/grumphp-shim:2.26.0</code>
-; temporary
+local GrumPHP, otherwise the explicitly selected standalone PHAR. Temporary
 runtime/cache paths are not stored in hooks;</li>
 
 </ul>
@@ -3765,7 +3762,7 @@ runtime/cache paths are not stored in hooks;</li>
             
     <p>Manages .gitattributes export-ignore rules for leaner Composer package archives.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitattributes</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools gitattributes</code></pre>
 
             
     <p>Important details:</p>
@@ -3800,7 +3797,7 @@ Reader, and Writer components from the GitAttributes namespace.</li>
             
     <p>Merges and synchronizes .gitignore files.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore</code></pre>
 
             
     <p>Important details:</p>
@@ -3830,7 +3827,7 @@ namespace.</li>
             
     <p>Generates a LICENSE file from composer.json license information.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; license</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools license</code></pre>
 
             
     <p>Important details:</p>
@@ -3868,7 +3865,7 @@ BSD-3-Clause, GPL-3.0, LGPL-3.0, and MPL-2.0);</li>
             
     <p>Copies packaged or local resources into the consumer repository.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; copy-resource --source &lt;path&gt; --target &lt;path&gt; --overwrite</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools copy-resource --source &lt;path&gt; --target &lt;path&gt; --overwrite</code></pre>
 
             
     <p>Important details:</p>
@@ -3902,7 +3899,7 @@ BSD-3-Clause, GPL-3.0, LGPL-3.0, and MPL-2.0);</li>
             
     <p>Installs packaged Fast Forward Git hooks.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; git-hooks</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools git-hooks</code></pre>
 
             
     <p>Important details:</p>
@@ -3940,7 +3937,7 @@ permissions do not block replacements;</li>
             
     <p>Updates composer.json with Fast Forward dev-tools scripts and metadata.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; update-composer-json --file=composer.json</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools update-composer-json --file=composer.json</code></pre>
 
             
     <p>Important details:</p>

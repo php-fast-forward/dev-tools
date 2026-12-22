@@ -3085,8 +3085,11 @@
             <h1>Standalone Runtime and Composer Scripts</h1>
 
             
-    <p>DevTools is a Composer-distributed library exposing <code>bin/dev-tools</code>
-.
+    <p>DevTools publishes a Box PHAR at <code>dist/dev-tools</code>
+. Composer exposes it
+as <code>vendor/bin/dev-tools</code>
+ and leaves its bundled tools out of dependency
+resolution. Source classes use the development autoloader.
 Version 2 removes the plugin, command provider and proxy commands.
 Installing or updating it does not synchronize a repository.</p>
 
@@ -3097,9 +3100,8 @@ Installing or updating it does not synchronize a repository.</p>
 autoloading supports tools executing project code; it does not select the CLI.</p>
 
             
-    <p>Use CPX with <code>--skip-local</code>
- and an exact package version. Reviewed Composer
-scripts can wrap that invocation without requiring DevTools. The command
+    <p>Pin an exact published version. Composer scripts may wrap the installed
+binary or a verified standalone PHAR. The command
 <code>runtime --json --no-ansi --no-interaction</code>
  reports <code>binary</code>
 , <code>autoload</code>
@@ -3107,7 +3109,8 @@ scripts can wrap that invocation without requiring DevTools. The command
 <code>package_root</code>
 , <code>project_root</code>
  and <code>version</code>
- for automation.
+. In PHAR mode, the package
+and autoloader paths are specific to that invocation.
 See <a href="./usage/dev-tools-2-migration.html">DevTools 2 Migration and Extraction Strategy</a>.</p>
 
     </section>

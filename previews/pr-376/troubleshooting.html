@@ -3152,7 +3152,7 @@ organization secrets over hard-coded credentials.</p>
             
 
 <ul>
-    <li class="dash"><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards</code>
+    <li class="dash"><code>vendor/bin/dev-tools standards</code>
  fails because a binary is missing;</li>
 
     <li class="dash">CI installs a dependency set that differs from the local machine;</li>
@@ -3196,12 +3196,9 @@ review the dependency diff:</p>
 git diff composer.lock</code></pre>
 
             
-    <p>Reusable workflow consumers use a separately resolved CPX installation.
-If a command fails before startup, check that CPX is available, the selected
-exact DevTools version is published, its PHP requirements are satisfied and
-<code>runtime --json --no-ansi --no-interaction</code>
- returns valid binary/autoload
-paths. Install the consumer&#039;s own dependencies separately. DevTools itself
+    <p>Reusable workflow consumers use a verified, versioned DevTools PHAR. If setup
+fails, confirm the exact tag, trusted SHA-256 digest and compatible PHP/platform
+requirements. Install the consumer&#039;s dependencies independently. DevTools
 uses checked-out source during producer CI.</p>
 
     </section>
@@ -3369,7 +3366,7 @@ non-PTY in CI or other non-interactive process runners.</p>
             
     <p>Recovery:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards -- --no-interaction</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools standards -- --no-interaction</code></pre>
 
             
     <p>When calling lower-level tools directly, use their non-interactive flags and
@@ -3404,7 +3401,7 @@ Xdebug is enabled;</li>
  for queued child processes when Xdebug is
 loaded but the child command does not need Xdebug for coverage. Coverage runs
 keep Xdebug available when PCOV is not loaded, and use PCOV when it is
-available. A warning printed by the top-level <code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards</code>
+available. A warning printed by the top-level <code>vendor/bin/dev-tools standards</code>
  process
 can still appear before DevTools itself starts; run that command with
 <code>XDEBUG_MODE=off</code>
@@ -3477,8 +3474,8 @@ separate nested subprocess logs.</li>
             
     <p>Recovery:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --coverage=.dev-tools/coverage</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests
+vendor/bin/dev-tools tests --coverage=.dev-tools/coverage</code></pre>
 
             
     <p>Add focused tests for the changed behavior before lowering thresholds. If local
@@ -3498,7 +3495,7 @@ coverage differs from CI, compare PHP, Xdebug or PCOV, and PHPUnit versions.</p>
             
 
 <ul>
-    <li class="dash"><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs</code>
+    <li class="dash"><code>vendor/bin/dev-tools docs</code>
  fails during API documentation generation;</li>
 
     <li class="dash">generated docs are missing classes or links;</li>
@@ -3524,8 +3521,8 @@ coverage differs from CI, compare PHP, Xdebug or PCOV, and PHPUnit versions.</p>
             
     <p>Recovery:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; phpdoc
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools phpdoc
+vendor/bin/dev-tools docs</code></pre>
 
             
     <p>Fix source PHPDoc first, then regenerate docs. Avoid editing generated API

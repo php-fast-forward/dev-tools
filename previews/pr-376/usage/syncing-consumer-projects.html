@@ -3092,9 +3092,9 @@ defaults, ignore/export rules, license and Git hooks. Normal sync also generates
 Wiki Markdown in <code>.dev-tools/wiki-generated</code>
  without creating a submodule.</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync --dry-run
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync --check
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync --dry-run
+vendor/bin/dev-tools dev-tools:sync --check
+vendor/bin/dev-tools dev-tools:sync</code></pre>
 
             
     <p>Inspect generated changes. Copied workflows and existing Dependabot policy

@@ -3135,9 +3135,8 @@ historical source <code>tags</code>
 , feedback <code>always</code>
  and release preparation enabled. The external
 defaults provide the Ubuntu runner and GitHub token. Local Changelog execution
-uses the latest published CLI through CPX and PHP 8.5, without changing the consumer PHP 8.3
-requirement. The workflow uses Docker on Linux with Bash and Git instead of the
-consumer Composer environment. Read <a href="./usage/github-actions.html">GitHub Actions Workflows</a> for caller
+uses the verified executable from an exact release. The external workflow
+provisions its own tooling on the runner. Read <a href="./usage/github-actions.html">GitHub Actions Workflows</a> for caller
 contracts and <a href="./commands/changelog.html">External Fast Forward Changelog</a> for local commands. The Changelog
 status and independent repository tests must be inspected on the exact version
 PR head; successful changelog validation does not prove that other CI ran.</p>
@@ -3151,7 +3150,7 @@ PR head; successful changelog validation does not prove that other CI ran.</p>
     <p>Run the project gate against the reviewed candidate:</p>
 
             <pre><code class="language-bash">composer install
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards</code></pre>
+vendor/bin/dev-tools standards</code></pre>
 
             
     <p>When guides or generated output change, inspect reports and wiki artifacts as
@@ -3184,7 +3183,7 @@ separate explicit authorization.</p>
 and integrated. Extract each version with the external <code>notes</code>
  command:</p>
 
-            <pre><code class="language-bash">cpx --skip-local fast-forward/changelog notes &lt;version&gt; --no-interaction</code></pre>
+            <pre><code class="language-bash">changelog notes &lt;version&gt; --no-interaction</code></pre>
 
             
     <p>A GitHub Release body contains that version&#039;s notes, preserving Markdown and

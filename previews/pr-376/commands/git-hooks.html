@@ -3113,9 +3113,9 @@ recopying it</li>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; git-hooks
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; git-hooks [options]
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; git-hooks [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools git-hooks
+vendor/bin/dev-tools git-hooks [options]
+vendor/bin/dev-tools git-hooks [options]
 vendor/bin/dev-tools git-hooks [options]</code></pre>
 
     </section>
@@ -3181,12 +3181,12 @@ output.</dd>
             
     <p>Install hooks with defaults:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; git-hooks</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools git-hooks</code></pre>
 
             
     <p>Install hooks without overwriting existing ones:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; git-hooks --no-overwrite</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools git-hooks --no-overwrite</code></pre>
 
     </section>
 
@@ -3238,13 +3238,10 @@ targets are compared without replacement or permission changes.</p>
     <p>Hooks prefer <code>vendor/bin/grumphp</code>
  or <code>vendor/bin/grumphp.phar</code>
 ; otherwise
-they run <code>cpx --skip-local phpro/grumphp-shim:2.26.0 grumphp</code>
-. The explicit
-binary name avoids an interactive choice between <code>grumphp</code>
- and <code>grumphp.phar</code>
-.
-CPX must be available
-when no local executable exists. GrumPHP is not a DevTools runtime dependency.
+they use bundled GrumPHP from the verified standalone executable at
+<code>.dev-tools/bin/dev-tools</code>
+. Install one of those executors before activating
+the hooks. A missing executor fails with a diagnostic. Hooks run offline.
 Explicit <code>dev-tools:sync</code>
  copies a missing <code>grumphp.yml</code>
  into the consumer

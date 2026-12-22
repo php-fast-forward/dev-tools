@@ -666,6 +666,11 @@ Search.appendIndex(
             "summary": "Registers\u0020PHP\u002DCS\u002DFixer\u0020presets\u0020and\u0020the\u0020legacy\u0020Symplify\u0020set\u0020without\u0020deprecated\u0020ECS\u0020APIs.",
             "url": "classes/FastForward-DevTools-Config-ECSConfig.html#method_applyPhpCsFixerSets"
         },                {
+            "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003AphpdocTagFixers\u0028\u0029",
+            "name": "phpdocTagFixers",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Config-ECSConfig.html#method_phpdocTagFixers"
+        },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003ADEFAULT_PHP_CS_FIXER_SETS",
             "name": "DEFAULT_PHP_CS_FIXER_SETS",
             "summary": "",
@@ -685,6 +690,16 @@ Search.appendIndex(
             "name": "DEFAULT_CONFIGURED_RULES",
             "summary": "",
             "url": "classes/FastForward-DevTools-Config-ECSConfig.html#constant_DEFAULT_CONFIGURED_RULES"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003APHPDOC_TAG_FIXERS",
+            "name": "PHPDOC_TAG_FIXERS",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Config-ECSConfig.html#constant_PHPDOC_TAG_FIXERS"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\Config\\ECSConfig\u003A\u003ALEGACY_PHPDOC_TAG_FIXER",
+            "name": "LEGACY_PHPDOC_TAG_FIXER",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Config-ECSConfig.html#constant_LEGACY_PHPDOC_TAG_FIXER"
         },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\RectorConfig",
             "name": "RectorConfig",
@@ -1220,6 +1235,11 @@ Search.appendIndex(
             "name": "execute",
             "summary": "Copies\u0020packaged\u0020Git\u0020hooks.",
             "url": "classes/FastForward-DevTools-Console-Command-GitHooksCommand.html#method_execute"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\Console\\Command\\GitHooksCommand\u003A\u003AinstallManagedHooks\u0028\u0029",
+            "name": "installManagedHooks",
+            "summary": "Stages\u0020both\u0020hooks\u0020before\u0020replacing\u0020either\u0020and\u0020restores\u0020previous\u0020files\u0020if\u0020replacement\u0020fails.",
+            "url": "classes/FastForward-DevTools-Console-Command-GitHooksCommand.html#method_installManagedHooks"
         },                {
             "fqsen": "\\FastForward\\DevTools\\Console\\Command\\GitHooksCommand\u003A\u003AshouldReplaceHook\u0028\u0029",
             "name": "shouldReplaceHook",
@@ -1960,11 +1980,6 @@ Search.appendIndex(
             "name": "io",
             "summary": "",
             "url": "classes/FastForward-DevTools-Console-Command-UpdateComposerJsonCommand.html#property_io"
-        },                {
-            "fqsen": "\\FastForward\\DevTools\\Console\\Command\\UpdateComposerJsonCommand\u003A\u003A\u0024versionChecker",
-            "name": "versionChecker",
-            "summary": "",
-            "url": "classes/FastForward-DevTools-Console-Command-UpdateComposerJsonCommand.html#property_versionChecker"
         },                {
             "fqsen": "\\FastForward\\DevTools\\Console\\Command\\WikiCommand",
             "name": "WikiCommand",
@@ -3291,6 +3306,16 @@ Search.appendIndex(
             "summary": "Renders\u0020packaged\u0020Git\u0020hooks\u0020with\u0020project\u002Downed\u0020configuration\u0020paths.",
             "url": "classes/FastForward-DevTools-GitHooks-HookContentRenderer.html"
         },                {
+            "fqsen": "\\FastForward\\DevTools\\GitHooks\\HookContentRenderer\u003A\u003AisManagedHook\u0028\u0029",
+            "name": "isManagedHook",
+            "summary": "Checks\u0020whether\u0020DevTools\u0020manages\u0020this\u0020hook\u0020name.",
+            "url": "classes/FastForward-DevTools-GitHooks-HookContentRenderer.html#method_isManagedHook"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\GitHooks\\HookContentRenderer\u003A\u003AownsLegacyHook\u0028\u0029",
+            "name": "ownsLegacyHook",
+            "summary": "Matches\u0020only\u0020byte\u002Dfor\u002Dbyte\u0020copies\u0020of\u0020known\u0020legacy\u0020hooks.",
+            "url": "classes/FastForward-DevTools-GitHooks-HookContentRenderer.html#method_ownsLegacyHook"
+        },                {
             "fqsen": "\\FastForward\\DevTools\\GitHooks\\HookContentRenderer\u003A\u003Arender\u0028\u0029",
             "name": "render",
             "summary": "Renders\u0020the\u0020hook\u0020contents\u0020for\u0020the\u0020active\u0020DevTools\u0020runtime.",
@@ -3300,6 +3325,11 @@ Search.appendIndex(
             "name": "MANAGED_GRUMPHP_CONFIG_PLACEHOLDER",
             "summary": "Placeholder\u0020replaced\u0020with\u0020the\u0020durable\u0020project\u002Dlocal\u0020GrumPHP\u0020config\u0020path.",
             "url": "classes/FastForward-DevTools-GitHooks-HookContentRenderer.html#constant_MANAGED_GRUMPHP_CONFIG_PLACEHOLDER"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\GitHooks\\HookContentRenderer\u003A\u003ALEGACY_HOOK_HASHES",
+            "name": "LEGACY_HOOK_HASHES",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-GitHooks-HookContentRenderer.html#constant_LEGACY_HOOK_HASHES"
         },                {
             "fqsen": "\\FastForward\\DevTools\\GitIgnore\\Classifier",
             "name": "Classifier",

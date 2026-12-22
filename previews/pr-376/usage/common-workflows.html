@@ -3098,7 +3098,7 @@
     <tbody>
     <tr>
             <td>Check everything before a pull request</td>
-            <td><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards</code>
+            <td><code>vendor/bin/dev-tools standards</code>
 </td>
             <td>Runs <code>refactor</code>
 , <code>phpdoc</code>
@@ -3109,30 +3109,30 @@ order.</td>
     </tr>
     <tr>
             <td>Auto-fix what can be changed safely</td>
-            <td><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards --fix</code>
+            <td><code>vendor/bin/dev-tools standards --fix</code>
 </td>
             <td>Passes <code>--fix</code>
  through the supported subcommands.</td>
     </tr>
     <tr>
             <td>Refresh only test results</td>
-            <td><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests</code>
+            <td><code>vendor/bin/dev-tools tests</code>
 </td>
             <td>Runs PHPUnit with the resolved <code>phpunit.xml</code>
 .</td>
     </tr>
     <tr>
             <td>Refresh only the documentation site</td>
-            <td><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs</code>
+            <td><code>vendor/bin/dev-tools docs</code>
 </td>
             <td>Runs phpDocumentor using PSR-4 namespaces and the <code>docs/</code>
  guide.</td>
     </tr>
     <tr>
             <td>Record a notable pull-request change</td>
-            <td><code>cpx --skip-local fast-forward/changelog add &quot;Describes the change.&quot; --no-interaction</code>
+            <td><code>changelog add &quot;Describes the change.&quot; --no-interaction</code>
 </td>
-            <td>Creates one independent change fragment using the external CPX runtime.</td>
+            <td>Creates one independent change fragment using the separate Changelog executable.</td>
     </tr>
     <tr>
             <td>Refresh procedural skills</td>
@@ -3152,7 +3152,7 @@ order.</td>
     </tr>
     <tr>
             <td>Inspect the next release</td>
-            <td><code>cpx --skip-local fast-forward/changelog status --source=tags --no-interaction</code>
+            <td><code>changelog status --source=tags --no-interaction</code>
 </td>
             <td>Plans from pending fragments; the managed version PR consolidates them
 for review. Merging the reviewed managed version PR automatically
@@ -3160,13 +3160,13 @@ publishes its tag and GitHub Release at the approved commit.</td>
     </tr>
     <tr>
             <td>Publish local automation defaults into a consumer repository</td>
-            <td><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync</code>
+            <td><code>vendor/bin/dev-tools dev-tools:sync</code>
 </td>
             <td>Updates metadata, scripts and managed repository assets explicitly.</td>
     </tr>
     <tr>
             <td>Regenerate wiki pages</td>
-            <td><code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; wiki</code>
+            <td><code>vendor/bin/dev-tools wiki</code>
 </td>
             <td>Builds Markdown API pages in <code>.github/wiki</code>
  by default; normal sync
@@ -3180,7 +3180,7 @@ explicitly uses <code>.dev-tools/wiki-generated</code>
             <h2>Choose the Right Entry Point</h2>
 
             
-    <p>Use pinned CPX commands for consumers. <code>php bin/dev-tools</code>
+    <p>Use a PHAR pinned to an exact release for consumers. <code>php bin/dev-tools</code>
  runs the checked-out
 DevTools source. Install instructions independently with LLM Skills.</p>
 
@@ -3192,24 +3192,24 @@ DevTools source. Install instructions independently with LLM Skills.</p>
             
     
 <ol start="1" type="1">
-    <li value="1">Run <code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests</code>
+    <li value="1">Run <code>vendor/bin/dev-tools tests</code>
 .</li>
 
-    <li value="2">Run <code>cpx --skip-local fast-forward/changelog add</code>
+    <li value="2">Run <code>changelog add</code>
  with a description when the branch
-introduces a notable change (requires CPX and PHP 8.5); then run
-<code>cpx --skip-local fast-forward/changelog check</code>
+introduces a notable change. Then run
+<code>changelog check</code>
 .</li>
 
     <li value="3">Preview LLM Skills updates when instruction sources change.</li>
 
-    <li value="5">Run <code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs</code>
+    <li value="5">Run <code>vendor/bin/dev-tools docs</code>
  if you changed guides or public APIs.</li>
 
-    <li value="6">Run <code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards --fix</code>
+    <li value="6">Run <code>vendor/bin/dev-tools standards --fix</code>
  when you want automated help.</li>
 
-    <li value="7">Run <code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards</code>
+    <li value="7">Run <code>vendor/bin/dev-tools standards</code>
  before pushing.</li>
 
 </ol>

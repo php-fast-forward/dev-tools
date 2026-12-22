@@ -3132,12 +3132,12 @@ when <code>--coverage</code>
             <section class="section " id="useful-examples">
             <h2>Useful Examples</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --filter=PluginTest
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --coverage=.dev-tools/coverage
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --no-cache --bootstrap=tests/bootstrap.php
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --json
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --pretty-json</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests
+vendor/bin/dev-tools tests --filter=PluginTest
+vendor/bin/dev-tools tests --coverage=.dev-tools/coverage
+vendor/bin/dev-tools tests --no-cache --bootstrap=tests/bootstrap.php
+vendor/bin/dev-tools tests --json
+vendor/bin/dev-tools tests --pretty-json</code></pre>
 
     </section>
 

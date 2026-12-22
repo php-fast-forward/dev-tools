@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <title>PhpMetrics report</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/milligram.min.css?v=2.11.0">
-    <link rel="stylesheet" href="css/style.css?v=2.11.0">
-    <link rel="stylesheet" href="css/roboto.css?v=2.11.0">
-    <link rel="stylesheet" href="css/normalize.css?v=2.11.0">
-    <link rel="stylesheet" href="css/material-icons.css?v=2.11.0">
+    <link rel="stylesheet" href="css/milligram.min.css?v=2.12.0">
+    <link rel="stylesheet" href="css/style.css?v=2.12.0">
+    <link rel="stylesheet" href="css/roboto.css?v=2.12.0">
+    <link rel="stylesheet" href="css/normalize.css?v=2.12.0">
+    <link rel="stylesheet" href="css/material-icons.css?v=2.12.0">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 <div class="page">
     <div class="content content-first">
         <div class="report-details">
-            Created at 2026-11-11 05:34:36        , with PHPMetrics 2.11.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
+            Created at 2026-12-22 14:12:50        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
         </div>
 
         
@@ -93,7 +93,7 @@
                             <path d="M0 0h24v24H0z" fill="none">
                             <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z">
                         </svg>
-                        Violations (104)
+                        Violations (110)
                     </a>
                 </li>
                                     <li>
@@ -236,18 +236,18 @@
 </div>
 </div>
 
-<script src="js/functions.js?v=2.11.0"></script>
+<script src="js/functions.js?v=2.12.0"></script>
 <script src="js/d3.v3.js"></script>
 <script src="js/d3.hexbin.v0.js"></script>
-<script src="js/sort-table.min.js?v=2.11.0"></script>
-<script src="js/graph-maintainability.js?v=2.11.0"></script>
-<script src="js/graph-licenses.js?v=2.11.0"></script>
-<script src="js/FileSaver.min.js?v=2.11.0"></script>
+<script src="js/sort-table.min.js?v=2.12.0"></script>
+<script src="js/graph-maintainability.js?v=2.12.0"></script>
+<script src="js/graph-licenses.js?v=2.12.0"></script>
+<script src="js/FileSaver.min.js?v=2.12.0"></script>
 
-<script src="js/clusterize.min.js?v=2.11.0"></script>
-<link rel="stylesheet" href="css/clusterize.css?v=2.11.0">
+<script src="js/clusterize.min.js?v=2.12.0"></script>
+<link rel="stylesheet" href="css/clusterize.css?v=2.12.0">
 
-<script src="classes.js?v=2.11.0"></script>
+<script src="classes.js?v=2.12.0"></script>
 
 <script>
     var accessibilityEnabled = false;
@@ -262,293 +262,17 @@
 
     var relations = [
     {
-        "name": "FastForward\\DevTools\\Console\\CommandLoader",
+        "name": "FastForward\\DevTools\\Tests\\Funding",
         "size": 3000,
         "relations": [
-            "Symfony\\Component\\Console\\CommandLoader",
-            "FastForward\\DevTools\\Filesystem",
-            "Psr\\Container",
-            "FastForward\\DevTools\\Reflection",
-            "global"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Console\\CommandLoader",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Filesystem",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Finder"
-        ]
-    },
-    {
-        "name": "Psr\\Container",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Reflection",
-        "size": 3000,
-        "relations": [
-            "global"
-        ]
-    },
-    {
-        "name": "global",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Console",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Console",
-            "Symfony\\Component\\Console\\CommandLoader",
-            "FastForward\\DevTools\\SelfUpdate",
-            "FastForward\\DevTools\\Environment",
-            "Symfony\\Component\\Console\\Input",
-            "Symfony\\Component\\Console\\Output",
-            "FastForward\\DevTools\\Console\\Command"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Console",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\SelfUpdate",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Process",
-            "FastForward\\DevTools\\Path",
-            "Composer",
-            "FastForward\\DevTools\\Environment",
-            "Symfony\\Component\\Console\\Output",
-            "Symfony\\Component\\Filesystem",
-            "global"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Environment",
-        "size": 3000,
-        "relations": [
-            "Ergebnis\\AgentDetector"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Console\\Input",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Console\\Output",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Console\\Command",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Console\\Command",
-            "FastForward\\DevTools\\Filesystem",
-            "Symfony\\Component\\Config",
-            "FastForward\\DevTools\\GitHooks",
-            "FastForward\\DevTools\\Resource",
-            "Symfony\\Component\\Console\\Style",
-            "Symfony\\Component\\Console\\Input",
-            "Symfony\\Component\\Console\\Output",
-            "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Console\\Question",
-            "FastForward\\DevTools\\SelfUpdate",
-            "FastForward\\DevTools\\Path",
-            "FastForward\\DevTools\\Reflection",
-            "FastForward\\DevTools\\GitAttributes",
-            "FastForward\\DevTools\\Composer\\Json",
-            "FastForward\\DevTools\\Process",
-            "FastForward\\DevTools\\License",
-            "Twig",
-            "Psr\\Clock",
-            "FastForward\\DevTools\\PhpUnit\\Coverage",
-            "FastForward\\DevTools\\PhpUnit\\Bootstrap",
-            "FastForward\\DevTools\\Project",
-            "FastForward\\DevTools\\Environment",
-            "Symfony\\Component\\Process",
-            "global",
+            "PHPUnit\\Framework",
             "FastForward\\DevTools\\Funding",
-            "FastForward\\DevTools\\GrumPhp",
-            "FastForward\\DevTools\\CodeOwners",
-            "FastForward\\DevTools\\Git",
-            "FastForward\\DevTools\\GitIgnore"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Console\\Output",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Console\\Output",
-            "FastForward\\DevTools\\Environment"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Console\\Logger\\Processor",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Console\\Input",
-            "global",
-            "Symfony\\Component\\Console\\Output"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Console\\Logger",
-        "size": 3000,
-        "relations": [
-            "Psr\\Log",
-            "Symfony\\Component\\Console\\Input",
-            "Symfony\\Component\\Console\\Output",
-            "Psr\\Clock",
-            "FastForward\\DevTools\\Environment",
-            "FastForward\\DevTools\\Console\\Logger\\Processor",
-            "FastForward\\DevTools\\Console\\Output"
-        ]
-    },
-    {
-        "name": "Psr\\Log",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Psr\\Clock",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Console\\Command",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Config",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\GitHooks",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Resource",
-        "size": 3000,
-        "relations": [
-            "SebastianBergmann\\Diff",
-            "FastForward\\DevTools\\Filesystem"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Console\\Style",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Filesystem",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Console\\Question",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Path",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Finder",
-            "global",
-            "FastForward\\DevTools\\Environment"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\GitAttributes",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Filesystem"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Composer\\Json",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Composer\\Json\\Schema",
-            "FastForward\\DevTools\\Path",
-            "Composer",
+            "Symfony\\Component\\Yaml",
             "global"
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Process",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Environment",
-            "FastForward\\DevTools\\Php",
-            "Symfony\\Component\\Process",
-            "Symfony\\Component\\Console\\Output",
-            "FastForward\\DevTools\\Path",
-            "FastForward\\DevTools\\Console\\Output",
-            "global",
-            "Symfony\\Component\\Console\\Input",
-            "Symfony\\Component\\Console\\Style"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\License",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Composer\\Json",
-            "Psr\\Clock",
-            "Twig",
-            "FastForward\\DevTools\\Filesystem"
-        ]
-    },
-    {
-        "name": "Twig",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\PhpUnit\\Coverage",
-        "size": 3000,
-        "relations": [
-            "global",
-            "PHPUnit\\Framework"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\PhpUnit\\Bootstrap",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Filesystem",
-            "Symfony\\Component\\Filesystem",
-            "FastForward\\DevTools\\Path"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Project",
-        "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Composer\\Json",
-            "FastForward\\DevTools\\Filesystem",
-            "global"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Process",
+        "name": "PHPUnit\\Framework",
         "size": 3000,
         "relations": []
     },
@@ -560,46 +284,22 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\GrumPhp",
+        "name": "Symfony\\Component\\Yaml",
         "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Filesystem"
-        ]
+        "relations": []
     },
     {
-        "name": "FastForward\\DevTools\\CodeOwners",
+        "name": "global",
         "size": 3000,
-        "relations": [
-            "FastForward\\DevTools\\Composer\\Json",
-            "FastForward\\DevTools\\Filesystem",
-            "Symfony\\Component\\Config"
-        ]
+        "relations": []
     },
     {
-        "name": "FastForward\\DevTools\\Git",
+        "name": "FastForward\\DevTools\\Tests\\Container",
         "size": 3000,
         "relations": [
-            "FastForward\\DevTools\\Process",
-            "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Process",
-            "global"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\GitIgnore",
-        "size": 3000,
-        "relations": [
-            "global",
-            "FastForward\\DevTools\\Filesystem"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Console\\Command\\Traits",
-        "size": 3000,
-        "relations": [
-            "Psr\\Log",
+            "PHPUnit\\Framework",
             "FastForward\\DevTools\\Container",
-            "Symfony\\Component\\Console\\Input"
+            "global"
         ]
     },
     {
@@ -612,86 +312,84 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Console\\Formatter",
+        "name": "FastForward\\DevTools\\Tests\\Reflection",
         "size": 3000,
         "relations": [
-            "Symfony\\Component\\Console\\Formatter"
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Reflection",
+            "Symfony\\Component\\Console\\Command"
         ]
     },
     {
-        "name": "Symfony\\Component\\Console\\Formatter",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Console\\Input",
+        "name": "FastForward\\DevTools\\Reflection",
         "size": 3000,
         "relations": [
-            "Symfony\\Component\\Console\\Input",
-            "FastForward\\DevTools\\Container",
-            "Symfony\\Component\\Filesystem"
+            "global"
         ]
     },
     {
-        "name": "FastForward\\DevTools\\PhpUnit\\Event\\TestSuite",
+        "name": "Symfony\\Component\\Console\\Command",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Resource",
         "size": 3000,
         "relations": [
-            "PHPUnit\\Event\\TestSuite",
-            "DG",
-            "PHPUnit\\Event\\TestRunner",
-            "FastForward\\DevTools\\PhpUnit\\Event",
-            "Joli\\JoliNotif",
-            "FastForward\\DevTools\\Path",
-            "Symfony\\Component\\Console\\Helper"
+            "global",
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Resource",
+            "SebastianBergmann\\Diff\\Output",
+            "SebastianBergmann\\Diff"
         ]
     },
     {
-        "name": "PHPUnit\\Event\\TestSuite",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "DG",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PHPUnit\\Event\\TestRunner",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\PhpUnit\\Event",
+        "name": "FastForward\\DevTools\\Resource",
         "size": 3000,
         "relations": [
-            "PHPUnit\\Event\\Tracer",
-            "PHPUnit\\Event"
+            "FastForward\\DevTools\\Filesystem",
+            "SebastianBergmann\\Diff"
         ]
     },
     {
-        "name": "Joli\\JoliNotif",
+        "name": "SebastianBergmann\\Diff\\Output",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "Symfony\\Component\\Console\\Helper",
+        "name": "SebastianBergmann\\Diff",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "PHPUnit\\Event\\Tracer",
+        "name": "FastForward\\DevTools\\Tests\\GitIgnore",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\GitIgnore",
+            "Prophecy"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\GitIgnore",
+        "size": 3000,
+        "relations": [
+            "global",
+            "FastForward\\DevTools\\Filesystem"
+        ]
+    },
+    {
+        "name": "Prophecy",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "PHPUnit\\Event",
+        "name": "FastForward\\DevTools\\Tests\\PhpUnit\\Runner\\Extension",
         "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PHPUnit\\Framework",
-        "size": 3000,
-        "relations": []
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\PhpUnit\\Runner\\Extension"
+        ]
     },
     {
         "name": "FastForward\\DevTools\\PhpUnit\\Runner\\Extension",
@@ -706,334 +404,6 @@
         ]
     },
     {
-        "name": "PHPUnit\\Runner\\Extension",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PHPUnit\\TextUI\\Configuration",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Rector",
-        "size": 3000,
-        "relations": [
-            "Rector\\Rector",
-            "Symplify\\RuleDocGenerator\\ValueObject",
-            "Symplify\\RuleDocGenerator\\ValueObject\\CodeSample",
-            "PhpParser",
-            "PhpParser\\Comment",
-            "PhpParser\\Node\\Stmt",
-            "PhpParser\\Node"
-        ]
-    },
-    {
-        "name": "Rector\\Rector",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symplify\\RuleDocGenerator\\ValueObject",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symplify\\RuleDocGenerator\\ValueObject\\CodeSample",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PhpParser",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PhpParser\\Comment",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PhpParser\\Node\\Stmt",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PhpParser\\Node",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Composer",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Container\\ServiceProvider",
-        "size": 3000,
-        "relations": [
-            "Interop\\Container",
-            "FastForward\\DevTools\\Path",
-            "Symfony\\Component\\Config"
-        ]
-    },
-    {
-        "name": "DI",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Interop\\Container",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Composer\\Json\\Schema",
-        "size": 3000,
-        "relations": [
-            "global"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Finder",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Yaml",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Php",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Config",
-        "size": 3000,
-        "relations": [
-            "Symplify\\EasyCodingStandard\\Configuration",
-            "FastForward\\DevTools\\Path",
-            "Symplify\\EasyCodingStandard\\Config",
-            "PhpCsFixer\\RuleSet",
-            "PhpCsFixer",
-            "ShipMonk\\ComposerDependencyAnalyser\\Config",
-            "FastForward\\DevTools\\Environment",
-            "Rector\\Config",
-            "Composer"
-        ]
-    },
-    {
-        "name": "Symplify\\EasyCodingStandard\\Configuration",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symplify\\EasyCodingStandard\\Config",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PhpCsFixer\\RuleSet",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "PhpCsFixer",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "ShipMonk\\ComposerDependencyAnalyser\\Config",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Rector\\Config",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "SebastianBergmann\\Diff",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Ergebnis\\AgentDetector",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Psr\\Clock",
-        "size": 3000,
-        "relations": [
-            "Psr\\Clock",
-            "global"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Console\\Command",
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Container",
-            "Prophecy",
-            "Symfony\\Component\\Console\\Input",
-            "Symfony\\Component\\Console\\Output",
-            "FastForward\\DevTools\\Path",
-            "FastForward\\DevTools\\Console",
-            "global"
-        ]
-    },
-    {
-        "name": "Prophecy",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\CommandLoader",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "Prophecy",
-            "Symfony\\Component\\Finder",
-            "global",
-            "FastForward\\DevTools\\Console\\CommandLoader"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\Output",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Console\\Output",
-            "Symfony\\Component\\Console\\Output"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\Logger",
-        "size": 3000,
-        "relations": [
-            "global",
-            "PHPUnit\\Framework",
-            "Symfony\\Component\\Console\\Input",
-            "FastForward\\DevTools\\Console\\Logger\\Processor",
-            "FastForward\\DevTools\\Console\\Logger",
-            "Prophecy",
-            "Symfony\\Component\\Console\\Output",
-            "FastForward\\DevTools\\Console\\Output"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Console\\Logger\\Processor",
-            "Symfony\\Component\\Console\\Input",
-            "Symfony\\Component\\Console\\Output"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\Command",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "Prophecy",
-            "FastForward\\DevTools\\GrumPhp",
-            "FastForward\\DevTools\\Console\\Command",
-            "global",
-            "FastForward\\DevTools\\Resource",
-            "FastForward\\DevTools\\Console\\Output",
-            "FastForward\\DevTools\\Process",
-            "Symfony\\Component\\Process",
-            "Symfony\\Component\\Console\\Formatter",
-            "FastForward\\DevTools\\Path",
-            "FastForward\\DevTools\\Container",
-            "FastForward\\DevTools\\PhpUnit\\Bootstrap",
-            "FastForward\\DevTools\\Project",
-            "FastForward\\DevTools\\PhpUnit\\Coverage",
-            "Symfony\\Component\\Finder",
-            "Symfony\\Component\\Console\\Tester",
-            "Symfony\\Component\\Filesystem",
-            "FastForward\\DevTools\\Funding",
-            "Symfony\\Component\\Yaml",
-            "FastForward\\DevTools\\Composer\\Json\\Schema",
-            "Twig\\Loader",
-            "Twig",
-            "FastForward\\DevTools\\GitHooks",
-            "Symfony\\Component\\Filesystem\\Exception"
-        ]
-    },
-    {
-        "name": "Symfony\\Component\\Console\\Tester",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Twig\\Loader",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Filesystem\\Exception",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\Formatter",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Console\\Formatter",
-            "Symfony\\Component\\Console\\Formatter"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Console\\Input",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Environment",
-            "Symfony\\Component\\Console\\Input"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Project",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "Symfony\\Component\\Filesystem",
-            "FastForward\\DevTools\\Filesystem",
-            "FastForward\\DevTools\\Project"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\License",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\License",
-            "Prophecy",
-            "global",
-            "Twig\\Loader",
-            "Twig",
-            "FastForward\\DevTools\\Composer\\Json\\Schema"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\CodeOwners",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\CodeOwners",
-            "FastForward\\DevTools\\Composer\\Json\\Schema",
-            "global"
-        ]
-    },
-    {
         "name": "FastForward\\DevTools\\Tests\\PhpUnit\\Event",
         "size": 3000,
         "relations": [
@@ -1044,14 +414,40 @@
         ]
     },
     {
+        "name": "FastForward\\DevTools\\PhpUnit\\Event",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Event\\Tracer",
+            "PHPUnit\\Event"
+        ]
+    },
+    {
+        "name": "PHPUnit\\Event",
+        "size": 3000,
+        "relations": []
+    },
+    {
         "name": "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\TestSuite",
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
             "FastForward\\DevTools\\PhpUnit\\Event\\TestSuite",
-            "Symfony\\Component\\VarExporter",
             "Prophecy",
-            "global"
+            "global",
+            "Symfony\\Component\\VarExporter"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\PhpUnit\\Event\\TestSuite",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Event\\TestRunner",
+            "FastForward\\DevTools\\PhpUnit\\Event",
+            "Joli\\JoliNotif",
+            "FastForward\\DevTools\\Path",
+            "Symfony\\Component\\Console\\Helper",
+            "PHPUnit\\Event\\TestSuite",
+            "DG"
         ]
     },
     {
@@ -1066,6 +462,25 @@
             "PHPUnit\\Framework",
             "FastForward\\DevTools\\PhpUnit\\Bootstrap",
             "FastForward\\DevTools\\Path"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\PhpUnit\\Bootstrap",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Filesystem",
+            "Symfony\\Component\\Filesystem",
+            "FastForward\\DevTools\\Path"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Path",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Filesystem",
+            "global",
+            "Symfony\\Component\\Finder",
+            "FastForward\\DevTools\\Environment"
         ]
     },
     {
@@ -1092,6 +507,14 @@
         "relations": []
     },
     {
+        "name": "FastForward\\DevTools\\PhpUnit\\Coverage",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "global"
+        ]
+    },
+    {
         "name": "SebastianBergmann\\CodeCoverage",
         "size": 3000,
         "relations": []
@@ -1102,11 +525,477 @@
         "relations": []
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\PhpUnit\\Runner\\Extension",
+        "name": "FastForward\\DevTools\\Tests\\GrumPhp",
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
-            "FastForward\\DevTools\\PhpUnit\\Runner\\Extension"
+            "FastForward\\DevTools\\GrumPhp"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\GrumPhp",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Filesystem"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Git",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Git",
+            "Prophecy"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Git",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Process",
+            "Symfony\\Component\\Filesystem",
+            "Symfony\\Component\\Process",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\GitHubActions",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "global",
+            "Symfony\\Component\\Yaml",
+            "Symfony\\Component\\Process",
+            "Symfony\\Component\\Filesystem"
+        ]
+    },
+    {
+        "name": "Symfony\\Component\\Process",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Filesystem",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\CodeOwners",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\CodeOwners",
+            "FastForward\\DevTools\\Composer\\Json\\Schema",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\CodeOwners",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Composer\\Json",
+            "FastForward\\DevTools\\Filesystem",
+            "Symfony\\Component\\Config"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Composer\\Json\\Schema",
+        "size": 3000,
+        "relations": [
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\GitAttributes",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\GitAttributes"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\GitAttributes",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Filesystem"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Process",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Process",
+            "Prophecy\\Prophecy",
+            "Prophecy",
+            "FastForward\\DevTools\\Path",
+            "Symfony\\Component\\Process\\Exception"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Process",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Environment",
+            "FastForward\\DevTools\\Php",
+            "Symfony\\Component\\Process",
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Console\\Output",
+            "global",
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Console\\Style",
+            "FastForward\\DevTools\\Path"
+        ]
+    },
+    {
+        "name": "Prophecy\\Prophecy",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Process\\Exception",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Path",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Path",
+            "FastForward\\DevTools\\Environment"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Environment",
+        "size": 3000,
+        "relations": [
+            "Ergebnis\\AgentDetector"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Psr\\Clock",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Psr\\Clock",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Psr\\Clock",
+        "size": 3000,
+        "relations": [
+            "Psr\\Clock",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Composer\\Json\\Schema"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Composer\\Json",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Composer\\Json"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Composer\\Json",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Composer\\Json\\Schema",
+            "FastForward\\DevTools\\Path",
+            "Composer",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\License",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\License",
+            "Prophecy",
+            "global",
+            "Twig\\Loader",
+            "Twig",
+            "FastForward\\DevTools\\Composer\\Json\\Schema"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\License",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Composer\\Json",
+            "Psr\\Clock",
+            "Twig",
+            "FastForward\\DevTools\\Filesystem"
+        ]
+    },
+    {
+        "name": "Twig\\Loader",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Twig",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\Formatter",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Console\\Formatter",
+            "Symfony\\Component\\Console\\Formatter"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Formatter",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\Formatter"
+        ]
+    },
+    {
+        "name": "Symfony\\Component\\Console\\Formatter",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\Output",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Console\\Output",
+            "Symfony\\Component\\Console\\Output"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Output",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Environment"
+        ]
+    },
+    {
+        "name": "Symfony\\Component\\Console\\Output",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\Command",
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Container",
+            "Prophecy",
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Path",
+            "FastForward\\DevTools\\Console",
+            "global"
+        ]
+    },
+    {
+        "name": "Symfony\\Component\\Console\\Input",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Console",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console",
+            "Symfony\\Component\\Console\\CommandLoader",
+            "FastForward\\DevTools\\SelfUpdate",
+            "FastForward\\DevTools\\Environment",
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Console\\Command"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\CommandLoader",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "Prophecy",
+            "Symfony\\Component\\Finder",
+            "global",
+            "FastForward\\DevTools\\Console\\CommandLoader"
+        ]
+    },
+    {
+        "name": "Symfony\\Component\\Finder",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\CommandLoader",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\CommandLoader",
+            "FastForward\\DevTools\\Filesystem",
+            "Psr\\Container",
+            "FastForward\\DevTools\\Reflection",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\Command",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "Symfony\\Component\\Console\\Formatter",
+            "Prophecy",
+            "FastForward\\DevTools\\Console\\Command",
+            "FastForward\\DevTools\\Path",
+            "FastForward\\DevTools\\Process",
+            "Symfony\\Component\\Process",
+            "global",
+            "FastForward\\DevTools\\Container",
+            "FastForward\\DevTools\\PhpUnit\\Bootstrap",
+            "FastForward\\DevTools\\Project",
+            "FastForward\\DevTools\\PhpUnit\\Coverage",
+            "FastForward\\DevTools\\Resource",
+            "FastForward\\DevTools\\Console\\Output",
+            "Symfony\\Component\\Finder",
+            "FastForward\\DevTools\\GrumPhp",
+            "FastForward\\DevTools\\Funding",
+            "Symfony\\Component\\Yaml",
+            "FastForward\\DevTools\\GitHooks",
+            "Symfony\\Component\\Filesystem",
+            "Symfony\\Component\\Filesystem\\Exception",
+            "Symfony\\Component\\Console\\Tester",
+            "FastForward\\DevTools\\Composer\\Json\\Schema",
+            "Twig\\Loader",
+            "Twig"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Command",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\Command",
+            "FastForward\\DevTools\\GitIgnore",
+            "Symfony\\Component\\Config",
+            "FastForward\\DevTools\\Resource",
+            "Symfony\\Component\\Console\\Style",
+            "FastForward\\DevTools\\Path",
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Console\\Output",
+            "Symfony\\Component\\Console\\Question",
+            "FastForward\\DevTools\\SelfUpdate",
+            "FastForward\\DevTools\\Process",
+            "FastForward\\DevTools\\License",
+            "FastForward\\DevTools\\Filesystem",
+            "FastForward\\DevTools\\Project",
+            "FastForward\\DevTools\\GitAttributes",
+            "FastForward\\DevTools\\Composer\\Json",
+            "FastForward\\DevTools\\GitHooks",
+            "Symfony\\Component\\Process",
+            "Symfony\\Component\\Filesystem",
+            "global",
+            "FastForward\\DevTools\\PhpUnit\\Coverage",
+            "FastForward\\DevTools\\PhpUnit\\Bootstrap",
+            "FastForward\\DevTools\\Environment",
+            "Twig",
+            "Psr\\Clock",
+            "FastForward\\DevTools\\Reflection",
+            "FastForward\\DevTools\\Git",
+            "FastForward\\DevTools\\Funding",
+            "FastForward\\DevTools\\CodeOwners",
+            "FastForward\\DevTools\\GrumPhp"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Project",
+        "size": 3000,
+        "relations": [
+            "FastForward\\DevTools\\Composer\\Json",
+            "FastForward\\DevTools\\Filesystem",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\GitHooks",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Filesystem\\Exception",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Console\\Tester",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\Input",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Environment",
+            "Symfony\\Component\\Console\\Input"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Console\\Logger\\Processor",
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Console\\Output"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Logger\\Processor",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\Output",
+            "Symfony\\Component\\Console\\Input",
+            "global"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Console\\Logger",
+        "size": 3000,
+        "relations": [
+            "global",
+            "PHPUnit\\Framework",
+            "Symfony\\Component\\Console\\Input",
+            "FastForward\\DevTools\\Console\\Logger\\Processor",
+            "FastForward\\DevTools\\Console\\Logger",
+            "Prophecy",
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Console\\Output"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Logger",
+        "size": 3000,
+        "relations": [
+            "Psr\\Log",
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Console\\Output",
+            "Psr\\Clock",
+            "FastForward\\DevTools\\Environment",
+            "FastForward\\DevTools\\Console\\Logger\\Processor",
+            "FastForward\\DevTools\\Console\\Output"
         ]
     },
     {
@@ -1125,7 +1014,40 @@
         ]
     },
     {
+        "name": "FastForward\\DevTools\\Rector",
+        "size": 3000,
+        "relations": [
+            "Rector\\Rector",
+            "Symplify\\RuleDocGenerator\\ValueObject",
+            "Symplify\\RuleDocGenerator\\ValueObject\\CodeSample",
+            "PhpParser",
+            "PhpParser\\Comment",
+            "PhpParser\\Node\\Stmt",
+            "PhpParser\\Node"
+        ]
+    },
+    {
+        "name": "PhpParser\\Node\\Stmt",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PhpParser\\Comment",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PhpParser",
+        "size": 3000,
+        "relations": []
+    },
+    {
         "name": "PhpParser\\Node\\Expr",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PhpParser\\Node",
         "size": 3000,
         "relations": []
     },
@@ -1133,15 +1055,6 @@
         "name": "PhpParser\\Node\\Name",
         "size": 3000,
         "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Git",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Git",
-            "Prophecy"
-        ]
     },
     {
         "name": "FastForward\\DevTools\\Tests\\SelfUpdate",
@@ -1155,64 +1068,16 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\Container",
+        "name": "FastForward\\DevTools\\SelfUpdate",
         "size": 3000,
         "relations": [
-            "FastForward\\DevTools\\Container",
-            "PHPUnit\\Framework",
-            "global"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Composer\\Json",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Composer\\Json"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Composer\\Json\\Schema"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Path",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
+            "global",
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Environment",
             "FastForward\\DevTools\\Path",
-            "FastForward\\DevTools\\Environment"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Funding",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Funding",
-            "Symfony\\Component\\Yaml",
-            "global"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Php",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Php"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Filesystem",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Filesystem",
-            "Symfony\\Component\\Filesystem"
+            "Symfony\\Component\\Filesystem",
+            "FastForward\\DevTools\\Process",
+            "Composer"
         ]
     },
     {
@@ -1226,70 +1091,21 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\Config",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Config",
-            "Composer",
-            "Symplify\\EasyCodingStandard\\Config",
-            "global",
-            "Symplify\\EasyCodingStandard\\Configuration",
-            "ShipMonk\\ComposerDependencyAnalyser\\Config",
-            "FastForward\\DevTools\\Environment",
-            "Rector\\Config",
-            "FastForward\\DevTools\\Path",
-            "Rector\\Configuration\\Parameter"
-        ]
-    },
-    {
-        "name": "Rector\\Configuration\\Parameter",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\ServiceProvider",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Container\\ServiceProvider",
-            "DI"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Resource",
-        "size": 3000,
-        "relations": [
-            "global",
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Resource",
-            "SebastianBergmann\\Diff\\Output",
-            "SebastianBergmann\\Diff"
-        ]
-    },
-    {
-        "name": "SebastianBergmann\\Diff\\Output",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\GitIgnore",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\GitIgnore",
-            "Prophecy"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\GitHubActions",
+        "name": "FastForward\\DevTools\\Tests\\Project",
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
             "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Process",
-            "Symfony\\Component\\Yaml",
-            "global"
+            "FastForward\\DevTools\\Filesystem",
+            "FastForward\\DevTools\\Project"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Filesystem",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Filesystem",
+            "Symfony\\Component\\Finder"
         ]
     },
     {
@@ -1302,21 +1118,93 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\GitAttributes",
+        "name": "Ergebnis\\AgentDetector",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Config",
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
-            "FastForward\\DevTools\\GitAttributes"
+            "FastForward\\DevTools\\Config",
+            "Composer",
+            "Symplify\\EasyCodingStandard\\Config",
+            "global",
+            "Symplify\\EasyCodingStandard\\Configuration",
+            "Rector\\Config",
+            "FastForward\\DevTools\\Path",
+            "Rector\\Configuration\\Parameter",
+            "ShipMonk\\ComposerDependencyAnalyser\\Config",
+            "FastForward\\DevTools\\Environment"
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\Psr\\Clock",
+        "name": "FastForward\\DevTools\\Config",
+        "size": 3000,
+        "relations": [
+            "ShipMonk\\ComposerDependencyAnalyser\\Config",
+            "FastForward\\DevTools\\Environment",
+            "FastForward\\DevTools\\Path",
+            "Symplify\\EasyCodingStandard\\Configuration",
+            "Symplify\\EasyCodingStandard\\Config",
+            "PhpCsFixer\\RuleSet",
+            "PhpCsFixer",
+            "Rector\\Config",
+            "Composer"
+        ]
+    },
+    {
+        "name": "Composer",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symplify\\EasyCodingStandard\\Config",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symplify\\EasyCodingStandard\\Configuration",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Rector\\Config",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Rector\\Configuration\\Parameter",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "ShipMonk\\ComposerDependencyAnalyser\\Config",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Filesystem",
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Psr\\Clock",
-            "global"
+            "FastForward\\DevTools\\Filesystem",
+            "Symfony\\Component\\Filesystem"
         ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Tests\\Php",
+        "size": 3000,
+        "relations": [
+            "PHPUnit\\Framework",
+            "FastForward\\DevTools\\Php"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\Php",
+        "size": 3000,
+        "relations": []
     },
     {
         "name": "FastForward\\DevTools\\Tests\\Distribution",
@@ -1329,46 +1217,153 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\GrumPhp",
+        "name": "FastForward\\DevTools\\Tests\\ServiceProvider",
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
-            "FastForward\\DevTools\\GrumPhp"
+            "FastForward\\DevTools\\Container\\ServiceProvider",
+            "DI"
         ]
     },
     {
-        "name": "FastForward\\DevTools\\Tests\\Reflection",
+        "name": "FastForward\\DevTools\\Container\\ServiceProvider",
         "size": 3000,
         "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Reflection",
-            "Symfony\\Component\\Console\\Command"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Tests\\Process",
-        "size": 3000,
-        "relations": [
-            "PHPUnit\\Framework",
-            "FastForward\\DevTools\\Process",
-            "Prophecy\\Prophecy",
-            "Prophecy",
+            "Interop\\Container",
             "FastForward\\DevTools\\Path",
-            "Symfony\\Component\\Process\\Exception"
+            "Symfony\\Component\\Config"
         ]
     },
     {
-        "name": "Prophecy\\Prophecy",
+        "name": "DI",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "Symfony\\Component\\Process\\Exception",
+        "name": "Symfony\\Component\\Config",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "Example\\Documentation",
+        "name": "Symfony\\Component\\Console\\Style",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Console\\Question",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Psr\\Clock",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Psr\\Container",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Interop\\Container",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PHPUnit\\Runner\\Extension",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PHPUnit\\Event\\Tracer",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PHPUnit\\Event\\TestSuite",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PHPUnit\\TextUI\\Configuration",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PHPUnit\\Event\\TestRunner",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Joli\\JoliNotif",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Console\\Helper",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "DG",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Console",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Console\\CommandLoader",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Command\\Traits",
+        "size": 3000,
+        "relations": [
+            "Psr\\Log",
+            "FastForward\\DevTools\\Container",
+            "Symfony\\Component\\Console\\Input"
+        ]
+    },
+    {
+        "name": "Psr\\Log",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Console\\Input",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Console\\Input",
+            "Symfony\\Component\\Filesystem",
+            "FastForward\\DevTools\\Container"
+        ]
+    },
+    {
+        "name": "Rector\\Rector",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symplify\\RuleDocGenerator\\ValueObject",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symplify\\RuleDocGenerator\\ValueObject\\CodeSample",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PhpCsFixer\\RuleSet",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "PhpCsFixer",
         "size": 3000,
         "relations": []
     }

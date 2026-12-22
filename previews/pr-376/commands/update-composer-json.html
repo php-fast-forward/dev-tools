@@ -3114,8 +3114,8 @@ preserving consumer-owned settings</li>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; update-composer-json
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; update-composer-json [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools update-composer-json
+vendor/bin/dev-tools update-composer-json [options]
 vendor/bin/dev-tools update-composer-json [options]</code></pre>
 
     </section>
@@ -3164,12 +3164,12 @@ output.</dd>
             
     <p>Update the default composer.json:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; update-composer-json</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools update-composer-json</code></pre>
 
             
     <p>Update a specific file:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; update-composer-json --file=composer.json</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools update-composer-json --file=composer.json</code></pre>
 
     </section>
 

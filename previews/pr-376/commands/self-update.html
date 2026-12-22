@@ -3085,32 +3085,15 @@
             <h1>self-update</h1>
 
             
-    <p><code>self-update</code>
- refreshes DevTools through its owning package manager.
-Non-global execution runs <code>cpx update fast-forward/dev-tools</code>
- without
-changing the consumer&#039;s Composer manifest or lockfile.</p>
-
-            <section class="section " id="usage">
-            <h2>Usage</h2>
-
-            <pre><code class="language-bash">vendor/bin/dev-tools self-update</code></pre>
+    <p>For Composer-managed DevTools installations, update the package through Composer
+and review the resulting manifest and lockfile changes. When using an exact
+version constraint, change that constraint explicitly to select a newer version.</p>
 
             
-    <p>For CPX consumption, update reviewed exact version selectors explicitly.
-Cache refresh does not change a pinned script, workflow input or skill-source
-ref, so adopting a newer release still requires a reviewed pin change.</p>
-
-            
-    <p>When the standalone <code>dev-tools</code>
- binary is itself loaded from Composer&#039;s
-global installation, <code>self-update</code>
- automatically targets
-<code>composer global update fast-forward/dev-tools</code>
-. Other execution uses the
-CPX cache update route, including execution from a project-local binary.</p>
-
-    </section>
+    <p>For a standalone PHAR, choose a new exact version and use the verified setup
+procedure in <a href="./getting-started/installation.html">Installation</a>. Keep the previous verified
+artifact and checksum for rollback. Explicit setup selects the executable used
+on subsequent runs.</p>
 
             <section class="section " id="global-runtime-options">
             <h2>Global runtime options</h2>
@@ -3120,8 +3103,7 @@ CPX cache update route, including execution from a project-local binary.</p>
 options before the command name:</p>
 
             <pre><code class="language-bash">vendor/bin/dev-tools --working-dir=/path/to/project tests
-vendor/bin/dev-tools --workspace-dir=.artifacts reports
-vendor/bin/dev-tools --auto-update tests</code></pre>
+vendor/bin/dev-tools --workspace-dir=.artifacts reports</code></pre>
 
             
     <p><code>--working-dir</code>
@@ -3148,35 +3130,6 @@ Explicit command options such as <code>--target</code>
 ,
 and <code>--cache-dir</code>
  continue to take precedence over the workspace default.</p>
-
-            
-    <p><code>--auto-update</code>
- runs the self-update flow before the requested command. The
-same behavior MAY be enabled with <code>FAST_FORWARD_AUTO_UPDATE=1</code>
-. When the
-active <code>dev-tools</code>
- binary is already installed globally, auto-update also
-targets the global installation by default. Auto-update failures are reported
-as warnings and do not block the requested command.</p>
-
-    </section>
-
-            <section class="section " id="version-freshness-check">
-            <h2>Version freshness check</h2>
-
-            
-    <p>When DevTools runs from an installed package, the binary checks Composer
-metadata for the latest stable <code>fast-forward/dev-tools</code>
- release. If a newer
-stable version is available, DevTools prints a warning recommending
-<code>dev-tools self-update</code>
-. This check is best-effort: network, Composer, or
-metadata failures are ignored so the requested command can continue normally.
-The check is skipped automatically in CI environments, including GitHub
-Actions, so freshly installed consumer workflows do not spend time querying
-release metadata. Set <code>FAST_FORWARD_SKIP_VERSION_CHECK=1</code>
- to disable the
-warning in other non-interactive contexts.</p>
 
     </section>
 

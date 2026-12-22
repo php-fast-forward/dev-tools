@@ -3088,8 +3088,7 @@
             <h2>How can I use DevTools without require-dev?</h2>
 
             
-    <p>Use CPX with <code>--skip-local</code>
- and an exact published version. Follow
+    <p>Use the Box PHAR from an exact published version. Follow
 <a href="./getting-started/installation.html">Installation</a> and <a href="./usage/dev-tools-2-migration.html">DevTools 2 Migration and Extraction Strategy</a>.</p>
 
     </section>
@@ -3151,7 +3150,7 @@ current package name when possible.</p>
  command with <code>--filter</code>
 :</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --filter=SyncCommandTest</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --filter=SyncCommandTest</code></pre>
 
     </section>
 

@@ -3100,9 +3100,9 @@ with the project&#039;s existing .gitignore.</p>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitignore
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitignore [options]
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitignore [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools gitignore
+vendor/bin/dev-tools gitignore [options]
+vendor/bin/dev-tools gitignore [options]
 vendor/bin/dev-tools gitignore [options]</code></pre>
 
     </section>
@@ -3154,12 +3154,12 @@ output.</dd>
             
     <p>Merge .gitignore files:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitignore</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools gitignore</code></pre>
 
             
     <p>Specify custom paths:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore</code></pre>
 
     </section>
 

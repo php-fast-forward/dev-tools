@@ -3085,36 +3085,76 @@
             <h1>Installation</h1>
 
             
-    <p>DevTools 2 is a standalone CLI. CPX keeps its runtime outside the consumer&#039;s
-Composer dependency graph. Install CPX following <a href="https://github.com/laravel/cpx">https://github.com/laravel/cpx</a>
-and select PHP compatible with the chosen DevTools release and bundled tools.
-Install the consumer&#039;s own dependencies before executing tests.</p>
+    <p>DevTools 2 ships as a pre-built Box PHAR. Use a PHP CLI that meets the
+selected release&#039;s PHP and extension requirements. Install the consumer&#039;s own
+dependencies before executing tests.</p>
+
+            <section class="section " id="composer-installation">
+            <h2>Composer installation</h2>
 
             
-    <p>Assign an exact published 2.x numeric version to <code>DEV_TOOLS_VERSION</code>
-. This
-variable does not assert that a particular release is already published.</p>
+    <p>Assign the exact published 2.x numeric version to <code>DEV_TOOLS_VERSION</code>
+:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; list
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests</code></pre>
+            <pre><code class="language-bash">composer require --dev &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot;
+vendor/bin/dev-tools list
+vendor/bin/dev-tools tests</code></pre>
+
+            
+    <p>The binary is available at <code>vendor/bin/dev-tools</code>
+. The package contains
+its runtime graph inside <code>dist/dev-tools</code>
+ and declares only PHP platform
+requirements to Composer.</p>
+
+    </section>
+
+            <section class="section " id="standalone-installation">
+            <h2>Standalone installation</h2>
+
+            
+    <p>Obtain <code>dist/dev-tools</code>
+ and <code>scripts/phar/install.php</code>
+ from the reviewed
+release source. Set <code>DEV_TOOLS_VERSION</code>
+ to the exact numeric release and
+<code>DEV_TOOLS_SHA256</code>
+ to its independently trusted SHA-256 digest. Run setup
+from the consumer root:</p>
+
+            <pre><code class="language-bash">php /path/to/install.php /path/to/dist/dev-tools &quot;$DEV_TOOLS_SHA256&quot; &quot;$DEV_TOOLS_VERSION&quot;
+.dev-tools/bin/dev-tools tests</code></pre>
+
+            
+    <p>The trusted digest identifies the exact release bytes. Setup checks that digest
+and verifies PHP runtime compatibility before replacing the selected executable. Execution uses the installed copy offline.
+For rollback, run the same installer with the previous verified artifact,
+version and digest. Keep that artifact and provenance when upgrading.</p>
+
+    </section>
+
+            <section class="section " id="repository-setup">
+            <h2>Repository setup</h2>
 
             
     <p>Run from the consumer root or use <code>--working-dir</code>
-. <code>--skip-local</code>
- avoids
-a project-local installation. No Composer commands or automatic install/update
-hooks are registered. Repository setup is explicit:</p>
+. Repository synchronization
+is explicit:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync --dry-run
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync --dry-run
+vendor/bin/dev-tools dev-tools:sync</code></pre>
 
             
-    <p>Install skills separately through <a href="./usage/syncing-packaged-skills.html">Installing Packaged Skills</a>.
+    <p>Use <code>.dev-tools/bin/dev-tools</code>
+ for the standalone installation.
+Install skills separately through <a href="./usage/syncing-packaged-skills.html">Installing Packaged Skills</a>.
 For DevTools development itself use <code>composer install</code>
  followed by
 <code>php bin/dev-tools tests</code>
  or the root <code>composer dev-tools</code>
  script.</p>
+
+    </section>
 
     </section>
 

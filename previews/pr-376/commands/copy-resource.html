@@ -3117,8 +3117,8 @@ target is resolved to an absolute path using <code>FilesystemInterface</code>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; copy-resource --source &lt;path&gt; --target &lt;path&gt;
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; copy-resource --source &lt;path&gt; --target &lt;path&gt; [--overwrite] [--dry-run] [--check] [--interactive]
+            <pre><code class="language-bash">vendor/bin/dev-tools copy-resource --source &lt;path&gt; --target &lt;path&gt;
+vendor/bin/dev-tools copy-resource --source &lt;path&gt; --target &lt;path&gt; [--overwrite] [--dry-run] [--check] [--interactive]
 vendor/bin/dev-tools copy-resource --source &lt;path&gt; --target &lt;path&gt; [--overwrite] [--dry-run] [--check] [--interactive]</code></pre>
 
     </section>
@@ -3177,17 +3177,17 @@ output.</dd>
             
     <p>Copy a docblock template:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; copy-resource --source resources/docblock --target .docheader</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools copy-resource --source resources/docblock --target .docheader</code></pre>
 
             
     <p>Copy a directory of resources:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; copy-resource --source resources/git-hooks --target .git/hooks --overwrite</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools copy-resource --source resources/git-hooks --target .git/hooks --overwrite</code></pre>
 
             
     <p>Copy and overwrite an existing file:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; copy-resource --source .editorconfig --target .editorconfig --overwrite</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools copy-resource --source .editorconfig --target .editorconfig --overwrite</code></pre>
 
     </section>
 

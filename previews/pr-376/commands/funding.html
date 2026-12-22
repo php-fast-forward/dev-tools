@@ -3130,9 +3130,9 @@ mirrored back into <code>composer.json</code>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding [options]
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools funding
+vendor/bin/dev-tools funding [options]
+vendor/bin/dev-tools funding [options]
 vendor/bin/dev-tools funding [options]</code></pre>
 
     </section>
@@ -3186,22 +3186,22 @@ output.</dd>
             
     <p>Synchronize the default files:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools funding</code></pre>
 
             
     <p>Preview funding drift:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding --dry-run</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools funding --dry-run</code></pre>
 
             
     <p>Validate funding metadata in CI:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding --check</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools funding --check</code></pre>
 
             
     <p>Use custom paths:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; funding --composer-file=packages/example/composer.json --funding-file=packages/example/.github/FUNDING.yml</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools funding --composer-file=packages/example/composer.json --funding-file=packages/example/.github/FUNDING.yml</code></pre>
 
     </section>
 

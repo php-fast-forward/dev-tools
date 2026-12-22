@@ -3140,8 +3140,8 @@
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync [options]</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync
+vendor/bin/dev-tools dev-tools:sync [options]</code></pre>
 
     </section>
 
@@ -3189,22 +3189,22 @@ output.</dd>
             
     <p>Run sync:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync</code></pre>
 
             
     <p>Sync with overwrite:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync --overwrite</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync --overwrite</code></pre>
 
             
     <p>Preview managed-file drift:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync --dry-run</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync --dry-run</code></pre>
 
             
     <p>Fail in CI when managed files drift:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dev-tools:sync --check</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dev-tools:sync --check</code></pre>
 
     </section>
 

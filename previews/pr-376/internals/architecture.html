@@ -3085,9 +3085,9 @@
             <h1>Architecture and Command Lifecycle</h1>
 
             
-    <p>CPX installs the chosen DevTools runtime separately. <code>bin/dev-tools</code>
- loads
-its own autoloader and resolves <code>Console\DevTools</code>
+    <p>The Box PHAR extracts its private runtime for filesystem-based tools.
+The source entrypoint <code>bin/dev-tools</code>
+ loads the bundled autoloader and resolves <code>Console\DevTools</code>
  through the shared
 container. <code>DevToolsCommandLoader</code>
  lazily discovers Symfony commands.
@@ -3105,9 +3105,8 @@ the old skill/agent link synchronizer is removed.</p>
 
             
     <p>DevTools may require extracted config, container or other runtime libraries.
-Those libraries run DevTools through CPX for development, avoiding a reverse
-Composer dependency. Separate resolution does not guarantee incompatible PHP
-APIs can coexist in one process. Preserve actual consumer test dependencies
+Those libraries can execute the verified PHAR without adding a reverse Composer
+dependency. Tools that load consumer code still need compatible PHP APIs. Preserve actual consumer test dependencies
 and validate the test/runtime boundary.</p>
 
             

@@ -3093,23 +3093,22 @@ package for fragments, version planning, history and publication policy.</p>
             <h2>Runtime</h2>
 
             
-    <p>Run <code>cpx --skip-local fast-forward/changelog</code>
- from the consumer project.
-Omitting a version constraint selects the latest published release. Inspect its
-help before choosing command options.
-Make CPX available on <code>PATH</code>
- with PHP 8.5. This isolated tool installation
-does not raise the consumer package&#039;s PHP 8.3 requirement or add Changelog to
-its Composer dependency graph. Consult the
-<a href="https://github.com/laravel/cpx">official CPX setup</a> before installation.</p>
+    <p>Choose an exact published Changelog release with a compiled <code>dist/changelog</code>
+.
+Review its runtime requirements and verify the executable against the trusted
+release source. Put that executable on <code>PATH</code>
+ or invoke it by its full path.
+Run it from the consumer project. See the upstream
+<a href="https://github.com/php-fast-forward/changelog/blob/v0.7.1/docs/phar.md">PHAR distribution guide</a>
+for the v0.7.1 distribution contract.</p>
 
             
     <p>Inspect the selected runtime before running its commands:</p>
 
-            <pre><code class="language-bash">cpx --skip-local fast-forward/changelog list --raw
-cpx --skip-local fast-forward/changelog help add
-cpx --skip-local fast-forward/changelog help check
-cpx --skip-local fast-forward/changelog help version</code></pre>
+            <pre><code class="language-bash">changelog list --raw
+changelog help add
+changelog help check
+changelog help version</code></pre>
 
             
     <p>Use <code>add</code>
@@ -3140,8 +3139,8 @@ Preserves Markdown links when exporting release notes.</code></pre>
             
     <p>Or create it once through the CLI:</p>
 
-            <pre><code class="language-bash">cpx --skip-local fast-forward/changelog add &quot;Preserves Markdown links when exporting release notes.&quot; --category=fixed --no-interaction
-cpx --skip-local fast-forward/changelog check --no-interaction</code></pre>
+            <pre><code class="language-bash">changelog add &quot;Preserves Markdown links when exporting release notes.&quot; --category=fixed --no-interaction
+changelog check --no-interaction</code></pre>
 
             
     <p><code>add</code>
@@ -3151,7 +3150,7 @@ unchanged. Categories describe the nature of the change; <code>type</code>
 records its semantic-version impact. Preserve other contributions&#039; fragments.
 After committing the contribution, validate it against the intended Git base:</p>
 
-            <pre><code class="language-bash">cpx --skip-local fast-forward/changelog check --since=origin/main --no-interaction</code></pre>
+            <pre><code class="language-bash">changelog check --since=origin/main --no-interaction</code></pre>
 
             
     <p>No new <code>Unreleased</code>
@@ -3170,10 +3169,10 @@ require the explicit <code>--resolve-pull-requests</code>
             <section class="section " id="history-and-release-preparation">
             <h2>History and release preparation</h2>
 
-            <pre><code class="language-bash">cpx --skip-local fast-forward/changelog status --source=tags --no-interaction
-cpx --skip-local fast-forward/changelog format --dry-run --no-interaction
-cpx --skip-local fast-forward/changelog backfill --dry-run --source=tags --no-interaction
-cpx --skip-local fast-forward/changelog notes &lt;version&gt; --no-interaction</code></pre>
+            <pre><code class="language-bash">changelog status --source=tags --no-interaction
+changelog format --dry-run --no-interaction
+changelog backfill --dry-run --source=tags --no-interaction
+changelog notes &lt;version&gt; --no-interaction</code></pre>
 
             
     <p>Read <code>help &lt;command&gt;</code>
@@ -3189,9 +3188,9 @@ and the single new version link after every rehearsal.</p>
             
     <p>The repository caller selects the external workflow&#039;s <code>@v0</code>
  channel, which
-tracks published 0.x releases. Local CPX examples select the latest published
-CLI without a version constraint. Resolve the workflow channel and record the
-CLI version used when validating release operations; review their compatibility.
+tracks published 0.x releases. Resolve the workflow channel and record the
+exact local CLI release used when validating release operations. Review their
+compatibility.
 The repository caller uses <code>changelog/version</code>
  and configures
 <code>version-pr-title: &#039;chore(release): fast-forward/dev-tools v{current_version} → v{next_version}&#039;</code>

@@ -3117,9 +3117,9 @@ It supports:</p>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests [path] [options]
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests [path] [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools tests
+vendor/bin/dev-tools tests [path] [options]
+vendor/bin/dev-tools tests [path] [options]
 vendor/bin/dev-tools tests [path] [options]</code></pre>
 
     </section>
@@ -3203,53 +3203,53 @@ valid JSON and intentionally does not include ANSI color escapes.</dd>
             
     <p>Run all tests:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests</code></pre>
 
             
     <p>Run tests in a specific directory:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests ./tests/unit</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests ./tests/unit</code></pre>
 
             
     <p>Run with coverage report:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --coverage=.dev-tools/coverage</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --coverage=.dev-tools/coverage</code></pre>
 
             
     <p>Run with concise coverage text output:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --coverage=.dev-tools/coverage --coverage-summary</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --coverage=.dev-tools/coverage --coverage-summary</code></pre>
 
             
     <p>Run tests matching a pattern:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --filter=EventTracerTest</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --filter=EventTracerTest</code></pre>
 
             
     <p>Run with minimum coverage enforcement:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --min-coverage=80</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --min-coverage=80</code></pre>
 
             
     <p>Run with structured JSON output:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --json
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --pretty-json</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --json
+vendor/bin/dev-tools tests --pretty-json</code></pre>
 
             
     <p>Run without cache:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --no-cache</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --no-cache</code></pre>
 
             
     <p>Force cache on explicitly:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --cache</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --cache</code></pre>
 
             
     <p>Run with PHPUnit progress output enabled:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; tests --progress</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools tests --progress</code></pre>
 
     </section>
 

@@ -3109,10 +3109,10 @@ It generates documentation from:</p>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs [options]
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools docs
+vendor/bin/dev-tools docs
+vendor/bin/dev-tools docs [options]
+vendor/bin/dev-tools docs [options]
 vendor/bin/dev-tools docs [options]</code></pre>
 
     </section>
@@ -3180,22 +3180,22 @@ output.</dd>
             
     <p>Generate docs with defaults:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools docs</code></pre>
 
             
     <p>Generate to custom directory:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs --target=dist/docs</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools docs --target=dist/docs</code></pre>
 
             
     <p>Use custom source:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs --source=docs/user-guide</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools docs --source=docs/user-guide</code></pre>
 
             
     <p>Generate without cache:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; docs --no-cache</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools docs --no-cache</code></pre>
 
     </section>
 

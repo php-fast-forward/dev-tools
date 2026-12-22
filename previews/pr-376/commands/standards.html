@@ -3116,16 +3116,16 @@
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards --fix
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools standards
+vendor/bin/dev-tools standards --fix
+vendor/bin/dev-tools standards [options]
 vendor/bin/dev-tools standards [options]</code></pre>
 
             
     <p>Alternatively, you can run the unified fixing variant:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards --fix</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools standards
+vendor/bin/dev-tools standards --fix</code></pre>
 
     </section>
 
@@ -3194,7 +3194,7 @@ terminal inspection.</li>
             
 
 <ul>
-    <li class="dash">This is the default command when running <code>cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; standards</code>
+    <li class="dash">This is the default command when running <code>vendor/bin/dev-tools standards</code>
  without args.</li>
 
     <li class="dash">Each phase runs in sequence; every nonzero queue status makes the command

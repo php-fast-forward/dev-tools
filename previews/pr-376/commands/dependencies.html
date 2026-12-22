@@ -3117,8 +3117,8 @@ consumer repositories do not need extra setup before running the command.</p>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies
+vendor/bin/dev-tools dependencies [options]
 
 composer deps
 vendor/bin/dev-tools dependencies [options]</code></pre>
@@ -3221,37 +3221,37 @@ output.</dd>
             
     <p>Run dependency analysis:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies</code></pre>
 
             
     <p>Allow up to 10 outdated packages:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --max-outdated=10</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies --max-outdated=10</code></pre>
 
             
     <p>Report outdated packages without failing on their count:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --max-outdated=-1</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies --max-outdated=-1</code></pre>
 
             
     <p>Preview the upgrade workflow:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --dev</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies --dev</code></pre>
 
             
     <p>Dump all matched usages for one package:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --dump-usage=symfony/console</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies --dump-usage=symfony/console</code></pre>
 
             
     <p>Audit shadow dependencies:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --show-shadow-dependencies</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies --show-shadow-dependencies</code></pre>
 
             
     <p>Apply the upgrade workflow and then analyze dependencies:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; dependencies --upgrade --dev</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools dependencies --upgrade --dev</code></pre>
 
             
     <p>Using the alias:</p>

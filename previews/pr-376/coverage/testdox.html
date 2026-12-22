@@ -230,6 +230,7 @@
             <li class="success">Get funding will ignore invalid entries and invalid section types</li>
             <li class="success">Get autoload will return configured mappings</li>
             <li class="success">Get autoload will return empty array when section or requested mapping is invalid</li>
+            <li class="success">Get autoload will discover only the dev tools checkout source</li>
             <li class="success">Get autoload dev will return configured mappings</li>
             <li class="success">Get autoload dev will return empty array when section or requested mapping is invalid</li>
             <li class="success">Get minimum stability will return configured value</li>
@@ -391,6 +392,7 @@
             <li class="success">Implements service provider interface</li>
             <li class="success">Get extensions return empty array</li>
             <li class="success">Get factories return factories</li>
+            <li class="success">Detector resolves to the shared environment detector</li>
             <li class="success">File locator resolves working project path when the service is requested</li>
         </ul>
         <h2>Docs Command (FastForward\DevTools\Tests\Console\Command\DocsCommand)</h2>
@@ -408,6 +410,7 @@
         <ul>
             <li class="success">Configure will return e c s config builder</li>
             <li class="success">Configure will load presets and preserve consumer rule customization</li>
+            <li class="success">Standalone preset will register the upstream docblock fixers</li>
             <li class="success">It will expose reusable default skipped rules</li>
             <li class="success">Apply default paths and skips will keep working with a builder</li>
         </ul>
@@ -569,6 +572,7 @@
             <li class="success">Command will set expected name description and help</li>
             <li class="success">Execute will copy packaged hooks</li>
             <li class="success">Execute will render managed grum php config into placeholder hooks</li>
+            <li class="success">Execute will restore the first hook when the second cannot be replaced</li>
             <li class="success">Execute will skip existing hooks when no overwrite is requested</li>
             <li class="success">Execute will return failure in check mode when hook would change</li>
             <li class="success">Execute will skip replacing hook when interactive confirmation is declined</li>
@@ -703,20 +707,23 @@
         </ul>
         <h2>Packaged Hooks (FastForward\DevTools\Tests\GitHooks\PackagedHooks)</h2>
         <ul>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;pre-commit with config 0&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;pre-commit with config 23&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;pre-commit without config 0&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;pre-commit without config 23&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;commit-msg with config 0&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;commit-msg with config 23&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;commit-msg without config 0&quot;</li>
-            <li class="success">Packaged hook will invoke cpx once with arguments diff and original exit status with data set &quot;commit-msg without config 23&quot;</li>
-            <li class="success">Packaged hook will prefer executable local runner to cpx with data set &quot;pre-commit grumphp&quot;</li>
-            <li class="success">Packaged hook will prefer executable local runner to cpx with data set &quot;pre-commit grumphp.phar&quot;</li>
-            <li class="success">Packaged hook will prefer executable local runner to cpx with data set &quot;commit-msg grumphp&quot;</li>
-            <li class="success">Packaged hook will prefer executable local runner to cpx with data set &quot;commit-msg grumphp.phar&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit with config 0&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit with config 23&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit without config 0&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit without config 23&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg with config 0&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg with config 23&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg without config 0&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg without config 23&quot;</li>
+            <li class="success">Packaged hook will prefer executable local runner to selected phar with data set &quot;pre-commit grumphp&quot;</li>
+            <li class="success">Packaged hook will prefer executable local runner to selected phar with data set &quot;pre-commit grumphp.phar&quot;</li>
+            <li class="success">Packaged hook will prefer executable local runner to selected phar with data set &quot;commit-msg grumphp&quot;</li>
+            <li class="success">Packaged hook will prefer executable local runner to selected phar with data set &quot;commit-msg grumphp.phar&quot;</li>
             <li class="success">Packaged hook will fail clearly when no runner is available</li>
             <li class="success">Fixture processes will ignore inherited repository and index paths</li>
+            <li class="success">Git will reject commits at either installed hook without changing head</li>
+            <li class="success">Synchronization will preserve an effective custom hooks path</li>
+            <li class="success">Synchronization will preserve an unknown hook and install the missing hook</li>
         </ul>
         <h2>Pages Deployment Action (FastForward\DevTools\Tests\GitHubActions\PagesDeploymentAction)</h2>
         <ul>
@@ -745,18 +752,20 @@
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;string attempt&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;missing attempt&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;different attempt&quot;</li>
-            <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status queued&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status completed&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status cancelled&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status missing&quot;</li>
             <li class="success">Pending publisher will explain each rejected run without writing with data set &quot;status untrusted
 TOKEN_MARKER&quot;</li>
             <li class="success">Pending publisher will keep the valid run publishing path</li>
+            <li class="success">Pending publisher waits for the same run and attempt to start</li>
+            <li class="success">Pending publisher stops after eight snapshots without writes</li>
+            <li class="success">Pending publisher rejects a superseding attempt during polling</li>
         </ul>
         <h2>Php Cs Fixer Config (FastForward\DevTools\Tests\Distribution\PhpCsFixerConfig)</h2>
         <ul>
             <li class="success">Config will load without dev tools autoload and preserve exclusions with data set &quot;source checkout&quot;</li>
-            <li class="success">Config will load without dev tools autoload and preserve exclusions with data set &quot;CPX vendor installation&quot;</li>
+            <li class="success">Config will load without dev tools autoload and preserve exclusions with data set &quot;Isolated vendor installation&quot;</li>
         </ul>
         <h2>Php Doc Command (FastForward\DevTools\Tests\Console\Command\PhpDocCommand)</h2>
         <ul>
@@ -876,12 +885,28 @@ TOKEN_MARKER&quot;</li>
             <li class="success">Reports workflow will detect generated report surfaces</li>
             <li class="success">Reports workflow will only verify generated artifacts</li>
             <li class="success">Reports workflow will only comment and summarize generated artifacts</li>
+            <li class="success">Reports workflow will upload fork reports and publish same repository previews</li>
         </ul>
         <h2>Report Template Runtime (FastForward\DevTools\Tests\GitHubActions\ReportTemplateRuntime)</h2>
         <ul>
             <li class="success">Report template will fall back to the isolated runtime dependency</li>
             <li class="success">Report template will use consumer path and matching consumer version together</li>
             <li class="success">Report template will reject an old selected consumer template</li>
+        </ul>
+        <h2>Required Test Status Workflow (FastForward\DevTools\Tests\GitHubActions\RequiredTestStatusWorkflow)</h2>
+        <ul>
+            <li class="success">Publisher waits for complete current attempt across all pages</li>
+            <li class="success">Publisher stops after eight snapshots without publishing an older success</li>
+            <li class="success">Publisher will not mirror an entirely green current attempt when the dependency failed</li>
+            <li class="success">Publisher waits when a current attempt failure contradicts a successful dependency</li>
+            <li class="success">Publisher only rerun cannot mirror previously completed matrix jobs</li>
+            <li class="success">Publisher will not substitute an older success even when another failure matches the aggregate with data set &quot;missing from every snapshot&quot;</li>
+            <li class="success">Publisher will not substitute an older success even when another failure matches the aggregate with data set &quot;visible incomplete and later disappears&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;ambiguous&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;wrong run&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;superseding attempt&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;malformed response&quot;</li>
+            <li class="success">Publisher rejects invalid evidence without waiting or writing with data set &quot;invalid result&quot;</li>
         </ul>
         <h2>Resolver (FastForward\DevTools\Tests\License\Resolver)</h2>
         <ul>
@@ -895,6 +920,8 @@ TOKEN_MARKER&quot;</li>
         <ul>
             <li class="success">Action will skip gracefully when a failed job log cannot be downloaded</li>
             <li class="success">Action will request a rerun when every failed job matches a transient signature</li>
+            <li class="success">Action can request a full rerun for the test workflow</li>
+            <li class="success">Retry workflow selects a full rerun for the test workflow</li>
         </ul>
         <h2>Runtime Command (FastForward\DevTools\Tests\Console\Command\RuntimeCommand)</h2>
         <ul>
@@ -917,7 +944,9 @@ TOKEN_MARKER&quot;</li>
             <li class="success">Is ci will return true when generic ci is enabled</li>
             <li class="success">Is composer test run will return whether composer tests flag is enabled</li>
             <li class="success">Is composer test run will return true during php unit runtime</li>
-            <li class="success">Is agent present will return whether known agent variables exist</li>
+            <li class="success">Is agent present will respect the agent detection setting with data set &quot;disable flag unset&quot;</li>
+            <li class="success">Is agent present will respect the agent detection setting with data set &quot;disable flag empty&quot;</li>
+            <li class="success">Is agent present will respect the agent detection setting with data set &quot;detection disabled&quot;</li>
         </ul>
         <h2>Self Update Command (FastForward\DevTools\Tests\Console\Command\SelfUpdateCommand)</h2>
         <ul>
@@ -930,11 +959,11 @@ TOKEN_MARKER&quot;</li>
         <ul>
             <li class="success">Detect runtime will use the workspace root for dev tools self tests</li>
             <li class="success">Detect runtime will ignore consumer installed dev tools and workflow source</li>
-            <li class="success">Consumer runtime will use pinned cpx metadata and preserve arguments</li>
-            <li class="success">Consumer runtime will reject relative metadata paths</li>
+            <li class="success">Consumer runtime will use verified phar and preserve arguments</li>
+            <li class="success">Consumer runtime will reject mismatched digest before executing phar</li>
             <li class="success">Consumer runtime will reject missing autoload</li>
-            <li class="success">Consumer runtime will reject floating versions before executing cpx</li>
-            <li class="success">Action will install cpx without installing workflow source dependencies</li>
+            <li class="success">Consumer runtime will reject floating versions</li>
+            <li class="success">Consumer runtime will require an explicit trusted digest</li>
         </ul>
         <h2>Skills Distribution (FastForward\DevTools\Tests\Distribution\SkillsDistribution)</h2>
         <ul>
@@ -1003,7 +1032,7 @@ TOKEN_MARKER&quot;</li>
         </ul>
         <h2>Update Composer Json Command (FastForward\DevTools\Tests\Console\Command\UpdateComposerJsonCommand)</h2>
         <ul>
-            <li class="success">Managed scripts will follow the released runtime without changing self execution</li>
+            <li class="success">Managed scripts will select an installed phar or the source checkout</li>
             <li class="success">Command will set expected name description and help</li>
             <li class="success">Execute will update composer json scripts and managed metadata</li>
             <li class="success">Execute will remove only managed grum php config default path</li>

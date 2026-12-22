@@ -3118,8 +3118,8 @@ runs after PHPUnit so it can reuse the generated JUnit report.</p>
             <section class="section " id="usage">
             <h2>Usage</h2>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports
-cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports [options]
+            <pre><code class="language-bash">vendor/bin/dev-tools reports
+vendor/bin/dev-tools reports [options]
 vendor/bin/dev-tools reports -- [options]</code></pre>
 
     </section>
@@ -3194,22 +3194,22 @@ output.</dd>
             
     <p>Generate reports with defaults:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools reports</code></pre>
 
             
     <p>Generate to custom directories:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports --target=.dev-tools --coverage=.dev-tools/coverage</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools reports --target=.dev-tools --coverage=.dev-tools/coverage</code></pre>
 
             
     <p>Generate reports with a custom metrics directory:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports --metrics=.dev-tools/metrics</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools reports --metrics=.dev-tools/metrics</code></pre>
 
             
     <p>Generate reports with cache disabled for nested docs and tests:</p>
 
-            <pre><code class="language-bash">cpx --skip-local &quot;fast-forward/dev-tools:$DEV_TOOLS_VERSION&quot; reports --no-cache</code></pre>
+            <pre><code class="language-bash">vendor/bin/dev-tools reports --no-cache</code></pre>
 
     </section>
 
