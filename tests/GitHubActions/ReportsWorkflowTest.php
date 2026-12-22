@@ -174,6 +174,51 @@ final class ReportsWorkflowTest extends TestCase
     }
 
     /**
+     * @return void
+     */
+    #[Test]
+    public function reportsWorkflowWillUploadForkReportsAndPublishSameRepositoryPreviews(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
+        $steps = $workflow['jobs']['reports']['steps'];
+        $upload = $this->findStep($steps, 'Upload fork PR reports');
+
+        self::assertSame(
+            "github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository",
+            $upload['if'] ?? null,
+        );
+        self::assertStringStartsWith('actions/upload-artifact@', (string) ($upload['uses'] ?? ''));
+        self::assertSame('${{ env.REPORTS_TARGET }}/', $upload['with']['path'] ?? null);
+        self::assertTrue($upload['with']['include-hidden-files'] ?? false);
+        self::assertSame(
+            '${{ steps.upload_fork_reports.outputs.artifact-url }}',
+            $workflow['jobs']['reports']['outputs']['preview_artifact_url'] ?? null,
+        );
+
+        $sameRepository = 'github.event.pull_request.head.repo.full_name == github.repository';
+        self::assertSame(
+            "github.event_name == 'pull_request' && " . $sameRepository,
+            $this->findStep($steps, 'Deploy PR preview')['if'] ?? null,
+        );
+        self::assertSame(
+            "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
+            $this->findStep($steps, 'Deploy main reports')['if'] ?? null,
+        );
+        self::assertSame(
+            "github.event_name == 'pull_request' && github.event.action != 'closed' && " . $sameRepository,
+            $workflow['jobs']['verify_preview_reports']['if'] ?? null,
+        );
+        self::assertSame(
+            "github.event_name == 'pull_request' && github.event.action != 'closed' && " . $sameRepository,
+            $workflow['jobs']['comment_preview']['if'] ?? null,
+        );
+        self::assertSame(
+            "github.event_name == 'pull_request' && github.event.action == 'closed' && " . $sameRepository,
+            $workflow['jobs']['cleanup_preview']['if'] ?? null,
+        );
+    }
+
+    /**
      * @param array<int, mixed> $steps
      * @param string|null $name
      * @param string|null $id

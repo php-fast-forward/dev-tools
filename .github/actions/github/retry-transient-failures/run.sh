@@ -5,6 +5,7 @@ run_id="${INPUT_RUN_ID}"
 run_attempt="${INPUT_RUN_ATTEMPT}"
 workflow_name="${INPUT_WORKFLOW_NAME}"
 max_run_attempts="${INPUT_MAX_RUN_ATTEMPTS:-2}"
+rerun_all_jobs="${INPUT_RERUN_ALL_JOBS:-false}"
 
 if [ -z "${GH_TOKEN:-}" ]; then
     echo "GH_TOKEN is required." >&2
@@ -74,7 +75,11 @@ build_summary() {
 
     case "${status}" in
         rerun-requested)
-            lines+=("- Action: Requested a rerun of failed jobs because every inspectable failed job matched transient GitHub-side error signatures.")
+            if [ "${rerun_all_jobs}" = "true" ]; then
+                lines+=("- Action: Requested a rerun of all jobs because every inspectable failed job matched transient GitHub-side error signatures.")
+            else
+                lines+=("- Action: Requested a rerun of failed jobs because every inspectable failed job matched transient GitHub-side error signatures.")
+            fi
             ;;
         skipped-run-attempt-limit)
             lines+=("- Action: Skipped rerun because the workflow already reached the configured retry limit.")
@@ -181,6 +186,10 @@ while IFS= read -r failed_job; do
     rm -f "${temporary_log_file}"
 done <<< "${failed_jobs_json}"
 
-gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/rerun-failed-jobs" >/dev/null
+rerun_endpoint="rerun-failed-jobs"
+if [ "${rerun_all_jobs}" = "true" ]; then
+    rerun_endpoint="rerun"
+fi
+gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/${rerun_endpoint}" >/dev/null
 
 write_status_and_summary "rerun-requested"

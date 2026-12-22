@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace FastForward\DevTools\Tests\ServiceProvider;
 
 use DI\Container;
+use Ergebnis\AgentDetector\Detector;
+use Ergebnis\AgentDetector\EnvironmentDetector;
 use FastForward\DevTools\Container\ServiceProvider\DevToolsServiceProvider;
 use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Path\WorkingProjectPathResolver;
@@ -108,6 +110,17 @@ final class DevToolsServiceProviderTest extends TestCase
 
         self::assertIsArray($factories);
         self::assertNotEmpty($factories);
+    }
+
+    #[Test]
+    public function detectorResolvesToTheSharedEnvironmentDetector(): void
+    {
+        $container = new Container($this->provider->getFactories());
+
+        $detector = $container->get(Detector::class);
+
+        self::assertInstanceOf(EnvironmentDetector::class, $detector);
+        self::assertSame($container->get(EnvironmentDetector::class), $detector);
     }
 
     /**

@@ -19,15 +19,18 @@ declare(strict_types=1);
 
 namespace FastForward\DevTools\Tests\Environment;
 
-use Ergebnis\AgentDetector\Detector;
+use Ergebnis\AgentDetector\EnvironmentDetector;
 use FastForward\DevTools\Environment\EnvironmentInterface;
 use FastForward\DevTools\Environment\RuntimeEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
+
+use function Safe\putenv;
 
 #[CoversClass(RuntimeEnvironment::class)]
 final class RuntimeEnvironmentTest extends TestCase
@@ -86,7 +89,7 @@ final class RuntimeEnvironmentTest extends TestCase
     protected function setUp(): void
     {
         $this->environment = $this->prophesize(EnvironmentInterface::class);
-        $this->runtimeEnvironment = new RuntimeEnvironment($this->environment->reveal(), new Detector());
+        $this->runtimeEnvironment = new RuntimeEnvironment($this->environment->reveal(), new EnvironmentDetector());
     }
 
     /**
@@ -164,17 +167,26 @@ final class RuntimeEnvironmentTest extends TestCase
         self::assertTrue($this->runtimeEnvironment->isComposerTestRun());
     }
 
-    /**
-     * @return void
-     */
     #[Test]
-    public function isAgentPresentWillReturnWhetherKnownAgentVariablesExist(): void
+    #[TestWith(['AGENT_DETECTOR_DISABLE', true], 'disable flag unset')]
+    #[TestWith(['AGENT_DETECTOR_DISABLE=', true], 'disable flag empty')]
+    #[TestWith(['AGENT_DETECTOR_DISABLE=1', false], 'detection disabled')]
+    public function isAgentPresentWillRespectTheAgentDetectionSetting(string $disableAssignment, bool $expected): void
     {
-        $this->environment->get()
-            ->willReturn([
-                'CODEX_SANDBOX' => '1',
-            ]);
+        $originalEnvironment = [
+            'CODEX_SANDBOX' => getenv('CODEX_SANDBOX'),
+            'AGENT_DETECTOR_DISABLE' => getenv('AGENT_DETECTOR_DISABLE'),
+        ];
 
-        self::assertTrue($this->runtimeEnvironment->isAgentPresent());
+        try {
+            putenv('CODEX_SANDBOX=1');
+            putenv($disableAssignment);
+
+            self::assertSame($expected, $this->runtimeEnvironment->isAgentPresent());
+        } finally {
+            foreach ($originalEnvironment as $name => $value) {
+                putenv(false === $value ? $name : $name . '=' . $value);
+            }
+        }
     }
 }
