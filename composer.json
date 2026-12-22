@@ -48,6 +48,7 @@
         "ergebnis/phpunit-agent-reporter": "^1.0",
         "ergebnis/rector-rules": "^1.18",
         "fakerphp/faker": "^1.24",
+        "fast-forward/container": "^1.10.1",
         "fast-forward/phpdoc-bootstrap-template": "^2.0",
         "friendsofphp/php-cs-fixer": "^3.95",
         "jolicode/jolinotif": "^3.3",

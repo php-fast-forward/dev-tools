@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 namespace FastForward\DevTools\Environment;
 
-use Ergebnis\AgentDetector\EnvironmentDetector;
+use Ergebnis\AgentDetector\Detector;
 
 /**
  * Resolves common runtime-environment flags used by DevTools integrations.
@@ -28,11 +28,11 @@ final readonly class RuntimeEnvironment implements RuntimeEnvironmentInterface
 {
     /**
      * @param EnvironmentInterface $environment reads raw process environment variables
-     * @param EnvironmentDetector $agentDetector detects known AI-agent environment markers
+     * @param Detector $agentDetector detects known AI-agent environment markers
      */
     public function __construct(
         private EnvironmentInterface $environment,
-        private EnvironmentDetector $agentDetector,
+        private Detector $agentDetector,
     ) {}
 
     /**
