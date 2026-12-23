@@ -371,6 +371,46 @@ final class WikiCommandTest extends TestCase
     }
 
     /**
+     * @param string $origin
+     * @param string $wiki
+     *
+     * @return void
+     */
+    #[Test]
+    #[TestWith(['https://github.com/example/project', 'https://github.com/example/project.wiki.git'])]
+    #[TestWith(['https://github.com/example/project/', 'https://github.com/example/project.wiki.git'])]
+    #[TestWith(['https://github.com/example/project.git', 'https://github.com/example/project.wiki.git'])]
+    #[TestWith(['ssh://git@github.com/example/project', 'ssh://git@github.com/example/project.wiki.git'])]
+    #[TestWith(['ssh://git@github.com/example/project.git', 'ssh://git@github.com/example/project.wiki.git'])]
+    #[TestWith(['git@github.com:example/project', 'git@github.com:example/project.wiki.git'])]
+    #[TestWith(['git@github.com:example/my.git.repo.git', 'git@github.com:example/my.git.repo.wiki.git'])]
+    public function executeWithInitWillAddWikiRemote(string $origin, string $wiki): void
+    {
+        $this->input->getOption('init')
+            ->willReturn(true);
+        $this->filesystem->getAbsolutePath('.github/wiki')
+            ->willReturn(getcwd() . '/.github/wiki');
+        $this->filesystem->exists(getcwd() . '/.github/wiki')->willReturn(false);
+        $this->gitClient->getConfig('remote.origin.url', getcwd())
+            ->willReturn($origin);
+        $this->processBuilder->withArgument($wiki)
+            ->willReturn($this->processBuilder->reveal())
+            ->shouldBeCalledOnce();
+        $this->processBuilder->build('git')
+            ->willReturn($this->process->reveal());
+        $this->processQueue->add($this->process->reveal(), Argument::cetera())->shouldBeCalledOnce();
+        $this->processQueue->run($this->output->reveal())
+            ->willReturn(WikiCommand::SUCCESS);
+        $this->logger->log(
+            'info',
+            'Wiki submodule initialized successfully.',
+            Argument::type('array')
+        )->shouldBeCalledOnce();
+
+        self::assertSame(WikiCommand::SUCCESS, $this->executeCommand());
+    }
+
+    /**
      * @return void
      */
     #[Test]
