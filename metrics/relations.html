@@ -49,7 +49,7 @@
 <div class="page">
     <div class="content content-first">
         <div class="report-details">
-            Created at 2026-12-23 21:54:16        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
+            Created at 2026-12-23 21:57:37        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
         </div>
 
         
@@ -93,7 +93,7 @@
                             <path d="M0 0h24v24H0z" fill="none">
                             <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z">
                         </svg>
-                        Violations (107)
+                        Violations (108)
                     </a>
                 </li>
                                     <li>
@@ -863,6 +863,14 @@
         ]
     },
     {
+        "name": "\\FastForward\\DevTools\\Tests\\GitHubActions\\CallerPermissionsTest",
+        "size": 3000,
+        "relations": [
+            "\\PHPUnit\\Framework\\TestCase",
+            "\\Symfony\\Component\\Yaml\\Yaml"
+        ]
+    },
+    {
         "name": "\\FastForward\\DevTools\\Tests\\GitHubActions\\PendingTestStatusWorkflowTest",
         "size": 3000,
         "relations": [
@@ -1403,27 +1411,27 @@
         "relations": []
     },
     {
-        "name": "\\anonymous@000000000000148b0000000000000000",
+        "name": "\\anonymous@00000000000014870000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@00000000000016500000000000000000",
+        "name": "\\anonymous@00000000000017240000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@0000000000001c140000000000000000",
+        "name": "\\anonymous@0000000000001c180000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@00000000000010810000000000000000",
+        "name": "\\anonymous@0000000000000c590000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@00000000000010b00000000000000000",
+        "name": "\\anonymous@000000000000086b0000000000000000",
         "size": 3000,
         "relations": []
     },
@@ -1434,13 +1442,13 @@
             "\\PHPUnit\\Framework\\TestCase",
             "\\FastForward\\DevTools\\Container\\ContainerFactory",
             "\\Prophecy\\Argument",
-            "\\anonymous@000000000000148b0000000000000000",
+            "\\anonymous@00000000000014870000000000000000",
             "\\Symfony\\Component\\Console\\Input\\ArrayInput",
             "\\Symfony\\Component\\Console\\Output\\BufferedOutput",
-            "\\anonymous@00000000000016500000000000000000",
-            "\\anonymous@0000000000001c140000000000000000",
-            "\\anonymous@00000000000010810000000000000000",
-            "\\anonymous@00000000000010b00000000000000000",
+            "\\anonymous@00000000000017240000000000000000",
+            "\\anonymous@0000000000001c180000000000000000",
+            "\\anonymous@0000000000000c590000000000000000",
+            "\\anonymous@000000000000086b0000000000000000",
             "\\FastForward\\DevTools\\Path\\ManagedWorkspace",
             "\\FastForward\\DevTools\\Console\\DevTools",
             "\\ReflectionMethod",
@@ -1997,6 +2005,14 @@
             "\\Symfony\\Component\\Finder\\Finder",
             "\\FastForward\\DevTools\\Path\\DevToolsPathResolver",
             "\\FastForward\\DevTools\\Resource\\FileDiff",
+            "\\FastForward\\DevTools\\Filesystem\\Filesystem",
+            "\\Symfony\\Component\\Config\\FileLocator",
+            "\\FastForward\\DevTools\\Filesystem\\FinderFactory",
+            "\\SebastianBergmann\\Diff\\Output\\UnifiedDiffOutputBuilder",
+            "\\SebastianBergmann\\Diff\\Differ",
+            "\\FastForward\\DevTools\\Resource\\UnifiedDiffer",
+            "\\FastForward\\DevTools\\Resource\\FileDiffer",
+            "\\Symfony\\Component\\Console\\Tester\\CommandTester",
             "\\Symfony\\Component\\Filesystem\\Exception\\IOException",
             "\\ReflectionMethod"
         ]
@@ -2025,6 +2041,33 @@
             "\\Symfony\\Component\\Console\\Question\\ConfirmationQuestion",
             "\\FastForward\\DevTools\\Resource\\FileDiff"
         ]
+    },
+    {
+        "name": "\\FastForward\\DevTools\\Filesystem\\Filesystem",
+        "size": 3000,
+        "relations": [
+            "\\FastForward\\DevTools\\Filesystem\\FilesystemInterface",
+            "\\Symfony\\Component\\Filesystem\\Filesystem",
+            "\\Symfony\\Component\\Filesystem\\Path"
+        ]
+    },
+    {
+        "name": "\\Symfony\\Component\\Config\\FileLocator",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "\\FastForward\\DevTools\\Filesystem\\FinderFactory",
+        "size": 3000,
+        "relations": [
+            "\\FastForward\\DevTools\\Filesystem\\FinderFactoryInterface",
+            "\\Symfony\\Component\\Finder\\Finder"
+        ]
+    },
+    {
+        "name": "\\Symfony\\Component\\Console\\Tester\\CommandTester",
+        "size": 3000,
+        "relations": []
     },
     {
         "name": "\\Symfony\\Component\\Filesystem\\Exception\\IOException",
@@ -2295,7 +2338,7 @@
         ]
     },
     {
-        "name": "\\anonymous@0000000000002fdd0000000000000000",
+        "name": "\\anonymous@0000000000001f150000000000000000",
         "size": 3000,
         "relations": []
     },
@@ -2316,7 +2359,7 @@
             "\\FastForward\\DevTools\\Console\\Logger\\Processor\\CompositeContextProcessor",
             "\\FastForward\\DevTools\\Console\\Logger\\OutputFormatLogger",
             "\\Prophecy\\Argument",
-            "\\anonymous@0000000000002fdd0000000000000000",
+            "\\anonymous@0000000000001f150000000000000000",
             "\\stdClass",
             "\\Symfony\\Component\\Console\\Output\\BufferedOutput",
             "\\FastForward\\DevTools\\Console\\Output\\GithubActionOutput"
@@ -2633,15 +2676,6 @@
         ]
     },
     {
-        "name": "\\FastForward\\DevTools\\Filesystem\\Filesystem",
-        "size": 3000,
-        "relations": [
-            "\\FastForward\\DevTools\\Filesystem\\FilesystemInterface",
-            "\\Symfony\\Component\\Filesystem\\Filesystem",
-            "\\Symfony\\Component\\Filesystem\\Path"
-        ]
-    },
-    {
         "name": "\\FastForward\\DevTools\\Tests\\Environment\\RuntimeEnvironmentTest",
         "size": 3000,
         "relations": [
@@ -2800,14 +2834,6 @@
         ]
     },
     {
-        "name": "\\FastForward\\DevTools\\Filesystem\\FinderFactory",
-        "size": 3000,
-        "relations": [
-            "\\FastForward\\DevTools\\Filesystem\\FinderFactoryInterface",
-            "\\Symfony\\Component\\Finder\\Finder"
-        ]
-    },
-    {
         "name": "\\FastForward\\DevTools\\Tests\\Php\\ExtensionTest",
         "size": 3000,
         "relations": [
@@ -2872,11 +2898,6 @@
     },
     {
         "name": "\\Interop\\Container\\ServiceProviderInterface",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "\\Symfony\\Component\\Config\\FileLocator",
         "size": 3000,
         "relations": []
     },

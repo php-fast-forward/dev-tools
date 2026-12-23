@@ -1,41 +1,41 @@
 {
     "LOC": {
-        "linesOfCode": 23329,
-        "logicalLinesOfCode": 14541,
-        "commentLinesOfCode": 8813,
-        "avgVolume": 646.33,
-        "avgCommentWeight": 39.34,
-        "avgIntelligentContent": 39.34,
+        "linesOfCode": 23424,
+        "logicalLinesOfCode": 14597,
+        "commentLinesOfCode": 8852,
+        "avgVolume": 650.35,
+        "avgCommentWeight": 39.36,
+        "avgIntelligentContent": 39.36,
         "logicalLinesByClass": 63,
         "logicalLinesByMethod": 11
     },
     "OOP": {
-        "classes": 231,
+        "classes": 232,
         "interface": 37,
-        "methods": 1332,
-        "methodsByClass": 5.77,
+        "methods": 1335,
+        "methodsByClass": 5.75,
         "lackCohesionOfMethods": 2.13
     },
     "Coupling": {
-        "avgAfferentCoupling": 1.16,
-        "avgEfferentCoupling": 4.23,
+        "avgAfferentCoupling": 1.18,
+        "avgEfferentCoupling": 4.25,
         "avgInstability": 0.81,
         "inheritanceTreeDepth": 1.09
     },
     "Package": {
         "packages": 83,
-        "acgClassesPerPackage": 3.23,
+        "acgClassesPerPackage": 3.24,
         "avgDistance": 0.15,
-        "avgIncomingClassDependencies": 3.39,
-        "avgOutgoingClassDependencies": 6.2,
-        "avgIncomingPackageDependencies": 1.6,
-        "avgOutgoingPackageDependencies": 4.35
+        "avgIncomingClassDependencies": 3.4,
+        "avgOutgoingClassDependencies": 6.3,
+        "avgIncomingPackageDependencies": 1.61,
+        "avgOutgoingPackageDependencies": 4.41
     },
     "Complexity": {
-        "avgCyclomaticComplexityByClass": 6.65,
-        "avgWeightedMethodCountByClass": 11.42,
-        "avgRelativeSystemComplexity": 460.33,
-        "avgDifficulty": 6.55
+        "avgCyclomaticComplexityByClass": 6.68,
+        "avgWeightedMethodCountByClass": 11.44,
+        "avgRelativeSystemComplexity": 462.5,
+        "avgDifficulty": 6.53
     },
     "Bugs": {
         "avgBugsByClass": 0.22,
@@ -43,7 +43,7 @@
     },
     "Violations": {
         "critical": 0,
-        "error": 29,
+        "error": 30,
         "warning": 67,
         "information": 11
     }
