@@ -1,9 +1,9 @@
 {
     "LOC": {
-        "linesOfCode": 23431,
-        "logicalLinesOfCode": 14594,
+        "linesOfCode": 23432,
+        "logicalLinesOfCode": 14595,
         "commentLinesOfCode": 8863,
-        "avgVolume": 651.22,
+        "avgVolume": 651.46,
         "avgCommentWeight": 39.4,
         "avgIntelligentContent": 39.4,
         "logicalLinesByClass": 63,
@@ -32,8 +32,8 @@
         "avgOutgoingPackageDependencies": 4.35
     },
     "Complexity": {
-        "avgCyclomaticComplexityByClass": 6.66,
-        "avgWeightedMethodCountByClass": 11.44,
+        "avgCyclomaticComplexityByClass": 6.67,
+        "avgWeightedMethodCountByClass": 11.45,
         "avgRelativeSystemComplexity": 460.25,
         "avgDifficulty": 6.56
     },

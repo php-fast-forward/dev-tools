@@ -1,15 +1,15 @@
 {
     "avg": {
-        "wmc": 11.44,
-        "ccn": 6.66,
+        "wmc": 11.45,
+        "ccn": 6.67,
         "bugs": 0.22,
         "kanDefect": 0.45,
         "relativeSystemComplexity": 460.25,
         "relativeDataComplexity": 0.71,
         "relativeStructuralComplexity": 459.53,
-        "volume": 651.22,
+        "volume": 651.46,
         "commentWeight": 39.4,
-        "intelligentContent": 96.87,
+        "intelligentContent": 96.89,
         "lcom": 2.13,
         "instability": 0.81,
         "afferentCoupling": 1.16,
@@ -24,9 +24,9 @@
         "classesPerPackage": 3.23
     },
     "sum": {
-        "loc": 23431,
+        "loc": 23432,
         "cloc": 8863,
-        "lloc": 14594,
+        "lloc": 14595,
         "nbMethods": 1335,
         "nbClasses": 231,
         "nbInterfaces": 37,
