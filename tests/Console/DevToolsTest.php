@@ -31,6 +31,7 @@ use FastForward\DevTools\Environment\EnvironmentInterface;
 use FastForward\DevTools\Environment\RuntimeEnvironment;
 use FastForward\DevTools\Environment\RuntimeEnvironmentInterface;
 use FastForward\DevTools\Filesystem\FinderFactory;
+use FastForward\DevTools\Filesystem\Filesystem;
 use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Path\ManagedWorkspace;
 use FastForward\DevTools\Path\WorkingProjectPathResolver;
@@ -53,6 +54,9 @@ use FastForward\DevTools\SelfUpdate\WorkingDirectorySwitcherInterface;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -66,16 +70,25 @@ use Symfony\Component\Console\Command\HelpCommand;
 use Symfony\Component\Console\Command\ListCommand;
 use Symfony\Component\Console\CommandLoader\CommandLoaderInterface;
 use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Output\BufferedOutput;
+
+use function Safe\getcwd;
+use function Safe\chdir;
+use function Safe\putenv;
+use function Safe\json_encode;
+use function Safe\json_decode;
+use function Safe\file_get_contents;
 
 #[CoversClass(DevTools::class)]
 #[UsesClass(DevToolsPathResolver::class)]
 #[UsesClass(ManagedWorkspace::class)]
 #[UsesClass(DevToolsCommandLoader::class)]
 #[UsesClass(FinderFactory::class)]
+#[UsesClass(Filesystem::class)]
 #[UsesClass(DevToolsServiceProvider::class)]
 #[UsesClass(WorkingProjectPathResolver::class)]
 #[UsesClass(SelfUpdateCommand::class)]
@@ -545,12 +558,114 @@ final class DevToolsTest extends TestCase
     public function configureWorkspaceDirectoryWillExposeWorkspaceDirectoryToManagedWorkspace(): void
     {
         $input = $this->prophesize(InputInterface::class);
-        $input->getParameterOption('--workspace-dir', null, true)
+        $input->getParameterOption(['--workspace-dir', '-w'], null, true)
             ->willReturn('.artifacts');
 
         $this->invokeConfigureWorkspaceDirectory($input->reveal());
 
         self::assertSame('.artifacts', ManagedWorkspace::getWorkspaceRoot());
+    }
+
+    /**
+     * @return iterable<string, array{list<string>, string|null, string, string}>
+     */
+    public static function workspaceArguments(): iterable
+    {
+        yield 'long' => [['--workspace-dir', '.artifacts'], null, '--json', '.artifacts'];
+        yield 'long equals' => [['--workspace-dir=.artifacts'], null, '--json', '.artifacts'];
+        yield 'short' => [['-w', '.artifacts'], null, '--json', '.artifacts'];
+        yield 'short attached' => [['-w.artifacts'], null, '--json', '.artifacts'];
+        yield 'unset' => [[], null, '--json', '.dev-tools'];
+        yield 'short with working directory' => [['-w', '.artifacts'], '--working-dir', '--json', '.artifacts'];
+        yield 'attached with short working directory' => [['-w.artifacts'], '-d', '--json', '.artifacts'];
+        yield 'short with pretty JSON' => [['-w', '.artifacts'], '--working-dir', '--pretty-json', '.artifacts'];
+    }
+
+    /**
+     * @param list<string> $workspaceArguments
+     * @param string|null $workingDirectoryOption
+     * @param string $jsonOption
+     * @param string $expectedWorkspace
+     *
+     * @return void
+     */
+    #[Test]
+    #[DataProvider('workspaceArguments')]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function doRunWithArgvWillConfigureWorkspaceBeforeLoadingArtifactCommand(
+        array $workspaceArguments,
+        ?string $workingDirectoryOption,
+        string $jsonOption,
+        string $expectedWorkspace,
+    ): void {
+        $filesystem = new Filesystem();
+        $initialDirectory = getcwd();
+        $originalWorkspace = getenv(ManagedWorkspace::ENV_WORKSPACE_DIR);
+        $root = sys_get_temp_dir() . '/workspace-argv-' . bin2hex(random_bytes(8));
+        $project = $root . '/project';
+        $filesystem->mkdir($project);
+        putenv(ManagedWorkspace::ENV_WORKSPACE_DIR);
+        unset($_ENV[ManagedWorkspace::ENV_WORKSPACE_DIR], $_SERVER[ManagedWorkspace::ENV_WORKSPACE_DIR]);
+
+        try {
+            chdir($root);
+            $this->workingDirectorySwitcher->switchTo(null === $workingDirectoryOption ? null : $project)
+                ->will(static function (array $arguments): void {
+                    (new WorkingDirectorySwitcher())->switchTo($arguments[0]);
+                });
+            $this->versionCheckNotifier->notify(Argument::any())->shouldNotBeCalled();
+            $this->selfUpdateRunner->update(Argument::cetera())->shouldNotBeCalled();
+            $this->commandLoader->getNames()
+                ->willReturn(['artifact']);
+            $this->commandLoader->has('artifact')
+                ->willReturn(true);
+            $this->commandLoader->get('artifact')
+                ->will(static function (): Command {
+                    $command = new Command('artifact');
+                    $command->addOption('json', mode: InputOption::VALUE_NONE);
+                    $command->addOption('pretty-json', mode: InputOption::VALUE_NONE);
+                    $command->addOption(
+                        'target',
+                        mode: InputOption::VALUE_REQUIRED,
+                        default: ManagedWorkspace::getOutputDirectory('artifact.txt')
+                    );
+                    $command->setCode(static function (InputInterface $input, OutputInterface $output): int {
+                        $target = WorkingProjectPathResolver::getProjectPath($input->getOption('target'));
+                        (new Filesystem())->dumpFile($target, 'fixture artifact');
+                        $output->writeln(json_encode([
+                            'workspace' => ManagedWorkspace::getWorkspaceRoot(),
+                            'target' => $target,
+                        ]));
+
+                        return Command::SUCCESS;
+                    });
+
+                    return $command;
+                });
+            $workingArguments = null === $workingDirectoryOption ? [] : [$workingDirectoryOption, $project];
+            $input = new ArgvInput([
+                'dev-tools',
+                ...$workspaceArguments,
+                ...$workingArguments,
+                'artifact',
+                $jsonOption,
+            ]);
+            $output = new BufferedOutput();
+
+            self::assertSame(Command::SUCCESS, $this->devTools->doRun($input, $output));
+            $result = json_decode($output->fetch(), true);
+            $expectedBase = null === $workingDirectoryOption ? $root : $project;
+            self::assertSame($expectedWorkspace, $result['workspace']);
+            self::assertSame($expectedBase . '/' . $expectedWorkspace . '/artifact.txt', $result['target']);
+            self::assertSame('fixture artifact', file_get_contents($result['target']));
+        } finally {
+            chdir($initialDirectory);
+            putenv(
+                ManagedWorkspace::ENV_WORKSPACE_DIR . (false === $originalWorkspace ? '' : '=' . $originalWorkspace)
+            );
+            $filesystem->remove($root);
+        }
     }
 
     /**
