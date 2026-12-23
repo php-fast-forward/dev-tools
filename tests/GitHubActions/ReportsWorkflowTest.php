@@ -31,6 +31,30 @@ final class ReportsWorkflowTest extends TestCase
      * @return void
      */
     #[Test]
+    public function reportsWillRetainThePublisherRevisionWhenVerificationIsRerun(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
+        self::assertSame(
+            '${{ steps.publication.outputs.revision }}',
+            $workflow['jobs']['reports']['outputs']['publication_revision'] ?? null,
+        );
+        self::assertSame(
+            'publication',
+            $this->findStep($workflow['jobs']['reports']['steps'], 'Mark report publication')['id'] ?? null,
+        );
+        foreach (['verify_main_reports', 'verify_preview_reports'] as $job) {
+            self::assertSame('reports', $workflow['jobs'][$job]['needs']);
+            self::assertSame(
+                '${{ needs.reports.outputs.publication_revision }}',
+                $this->findVerifyDeploymentStep($workflow['jobs'][$job]['steps'])['with']['expected-revision'] ?? null,
+            );
+        }
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function reportsWorkflowWillDetectGeneratedReportSurfaces(): void
     {
         $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
@@ -57,6 +81,28 @@ final class ReportsWorkflowTest extends TestCase
             '${{ steps.detect_reports.outputs.any_generated }}',
             $workflow['jobs']['reports']['outputs']['any_generated'] ?? null,
         );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function allPagesWritersWillWaitForTheSameBranch(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
+
+        self::assertStringEndsWith("|| 'reports-pages' }}", $workflow['concurrency']['group']);
+
+        foreach (['reports', 'cleanup_preview', 'cleanup_orphaned_previews'] as $job) {
+            self::assertSame(
+                [
+                    'group' => 'reports-pages-writer',
+                    'queue' => 'max',
+                ],
+                $workflow['jobs'][$job]['concurrency'] ?? null,
+                $job,
+            );
+        }
     }
 
     /**

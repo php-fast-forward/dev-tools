@@ -27,6 +27,7 @@ use FastForward\DevTools\Process\ProcessEnvironmentConfiguratorInterface;
 use FastForward\DevTools\Process\ProcessQueue;
 use FastForward\DevTools\Process\ProcessQueueInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
@@ -35,9 +36,11 @@ use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 use Symfony\Component\Console\Formatter\OutputFormatterInterface;
 use Symfony\Component\Console\Output\ConsoleOutputInterface;
+use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Process\Exception\ProcessStartFailedException;
 use Symfony\Component\Process\Process;
+
 use function Safe\preg_replace;
 
 #[CoversClass(ProcessQueue::class)]
@@ -226,6 +229,52 @@ final class ProcessQueueTest extends TestCase
     public function runWithEmptyQueueReturnsSuccess(): void
     {
         self::assertSame(ProcessQueueInterface::SUCCESS, $this->queue->run($this->output->reveal()));
+    }
+
+    /**
+     * @return iterable<string, array{bool, bool, bool, int}>
+     */
+    public static function provideRunsWithoutOutput(): iterable
+    {
+        yield 'empty queue with default output' => [false, false, false, 0];
+        yield 'empty queue with null output' => [true, false, false, 0];
+        yield 'blocking success with default output' => [false, true, false, 0];
+        yield 'blocking success with null output' => [true, true, false, 0];
+        yield 'blocking failure with default output' => [false, true, false, 7];
+        yield 'blocking failure with null output' => [true, true, false, 7];
+        yield 'detached process with default output' => [false, true, true, 0];
+        yield 'detached process with null output' => [true, true, true, 0];
+    }
+
+    /**
+     * @param bool $explicitNull
+     * @param bool $hasProcess
+     * @param bool $detached
+     * @param int $exitCode
+     *
+     * @return void
+     */
+    #[Test]
+    #[DataProvider('provideRunsWithoutOutput')]
+    public function runWithoutOutputPreservesQueueStatus(
+        bool $explicitNull,
+        bool $hasProcess,
+        bool $detached,
+        int $exitCode
+    ): void {
+        if ($hasProcess) {
+            $process = $detached
+                ? $this->createDetachedProcessMock(false)
+                : $this->createBlockingProcessMock($exitCode);
+            $this->environmentConfigurator->configure($process->reveal(), Argument::type(NullOutput::class))
+                ->shouldBeCalledOnce();
+
+            $this->queue->add(process: $process->reveal(), detached: $detached);
+        }
+
+        $statusCode = $explicitNull ? $this->queue->run(null) : $this->queue->run();
+
+        self::assertSame($exitCode, $statusCode);
     }
 
     /**
