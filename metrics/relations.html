@@ -49,7 +49,7 @@
 <div class="page">
     <div class="content content-first">
         <div class="report-details">
-            Created at 2026-12-23 21:57:37        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
+            Created at 2026-12-23 22:00:25        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
         </div>
 
         
@@ -93,7 +93,7 @@
                             <path d="M0 0h24v24H0z" fill="none">
                             <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z">
                         </svg>
-                        Violations (108)
+                        Violations (110)
                     </a>
                 </li>
                                     <li>
@@ -942,7 +942,10 @@
         "size": 3000,
         "relations": [
             "\\PHPUnit\\Framework\\TestCase",
-            "\\FastForward\\DevTools\\GitAttributes\\Merger"
+            "\\FastForward\\DevTools\\GitAttributes\\Merger",
+            "\\Symfony\\Component\\Filesystem\\Filesystem",
+            "\\FastForward\\DevTools\\GitAttributes\\ExportIgnoreFilter",
+            "\\Symfony\\Component\\Process\\Process"
         ]
     },
     {
@@ -953,18 +956,18 @@
         ]
     },
     {
+        "name": "\\FastForward\\DevTools\\GitAttributes\\ExportIgnoreFilter",
+        "size": 3000,
+        "relations": [
+            "\\FastForward\\DevTools\\GitAttributes\\ExportIgnoreFilterInterface"
+        ]
+    },
+    {
         "name": "\\FastForward\\DevTools\\Tests\\GitAttributes\\ExportIgnoreFilterTest",
         "size": 3000,
         "relations": [
             "\\PHPUnit\\Framework\\TestCase",
             "\\FastForward\\DevTools\\GitAttributes\\ExportIgnoreFilter"
-        ]
-    },
-    {
-        "name": "\\FastForward\\DevTools\\GitAttributes\\ExportIgnoreFilter",
-        "size": 3000,
-        "relations": [
-            "\\FastForward\\DevTools\\GitAttributes\\ExportIgnoreFilterInterface"
         ]
     },
     {
@@ -1411,27 +1414,27 @@
         "relations": []
     },
     {
-        "name": "\\anonymous@00000000000014870000000000000000",
+        "name": "\\anonymous@0000000000000cec0000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@00000000000017240000000000000000",
+        "name": "\\anonymous@000000000000063c0000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@0000000000001c180000000000000000",
+        "name": "\\anonymous@000000000000088d0000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@0000000000000c590000000000000000",
+        "name": "\\anonymous@00000000000005150000000000000000",
         "size": 3000,
         "relations": []
     },
     {
-        "name": "\\anonymous@000000000000086b0000000000000000",
+        "name": "\\anonymous@00000000000002b30000000000000000",
         "size": 3000,
         "relations": []
     },
@@ -1442,13 +1445,13 @@
             "\\PHPUnit\\Framework\\TestCase",
             "\\FastForward\\DevTools\\Container\\ContainerFactory",
             "\\Prophecy\\Argument",
-            "\\anonymous@00000000000014870000000000000000",
+            "\\anonymous@0000000000000cec0000000000000000",
             "\\Symfony\\Component\\Console\\Input\\ArrayInput",
             "\\Symfony\\Component\\Console\\Output\\BufferedOutput",
-            "\\anonymous@00000000000017240000000000000000",
-            "\\anonymous@0000000000001c180000000000000000",
-            "\\anonymous@0000000000000c590000000000000000",
-            "\\anonymous@000000000000086b0000000000000000",
+            "\\anonymous@000000000000063c0000000000000000",
+            "\\anonymous@000000000000088d0000000000000000",
+            "\\anonymous@00000000000005150000000000000000",
+            "\\anonymous@00000000000002b30000000000000000",
             "\\FastForward\\DevTools\\Path\\ManagedWorkspace",
             "\\FastForward\\DevTools\\Console\\DevTools",
             "\\ReflectionMethod",
@@ -1592,8 +1595,8 @@
             "\\FastForward\\DevTools\\Project\\ProjectCapabilities",
             "\\FastForward\\DevTools\\Path\\ManagedWorkspace",
             "\\FastForward\\DevTools\\Path\\DevToolsPathResolver",
-            "\\FastForward\\DevTools\\Project\\ProjectCapabilitiesResolver",
             "\\FastForward\\DevTools\\PhpUnit\\Coverage\\CoverageSummary",
+            "\\FastForward\\DevTools\\Project\\ProjectCapabilitiesResolver",
             "\\RuntimeException",
             "\\ReflectionMethod",
             "\\Symfony\\Component\\Process\\Process"
@@ -2338,7 +2341,7 @@
         ]
     },
     {
-        "name": "\\anonymous@0000000000001f150000000000000000",
+        "name": "\\anonymous@00000000000021330000000000000000",
         "size": 3000,
         "relations": []
     },
@@ -2359,7 +2362,7 @@
             "\\FastForward\\DevTools\\Console\\Logger\\Processor\\CompositeContextProcessor",
             "\\FastForward\\DevTools\\Console\\Logger\\OutputFormatLogger",
             "\\Prophecy\\Argument",
-            "\\anonymous@0000000000001f150000000000000000",
+            "\\anonymous@00000000000021330000000000000000",
             "\\stdClass",
             "\\Symfony\\Component\\Console\\Output\\BufferedOutput",
             "\\FastForward\\DevTools\\Console\\Output\\GithubActionOutput"

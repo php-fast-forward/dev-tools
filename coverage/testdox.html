@@ -470,6 +470,7 @@
             <li class="success">Filter will remove configured paths even with slash variants</li>
             <li class="success">Filter will preserve original candidate order</li>
             <li class="success">Filter will keep nested candidates when parent path is configured</li>
+            <li class="success">Filter will remove ancestors of nested kept files</li>
         </ul>
         <h2>Extension (FastForward\DevTools\Tests\Php\Extension)</h2>
         <ul>
@@ -691,6 +692,8 @@
             <li class="success">Merge keeps attribute overrides for explicitly kept paths</li>
             <li class="success">Merge does not conflate root anchored and unanchored globs</li>
             <li class="success">Merge ignores blank generated and keep entries</li>
+            <li class="success">Merge will remove ancestor exclusions and preserve other rules</li>
+            <li class="success">Merged rules will keep nested file in real git archive</li>
         </ul>
         <h2>Merger (FastForward\DevTools\Tests\GitIgnore\Merger)</h2>
         <ul>
@@ -820,6 +823,14 @@ TOKEN_MARKER&quot;</li>
         <ul>
             <li class="success">Add will not enable pty for queued processes</li>
             <li class="success">Run with empty queue returns success</li>
+            <li class="success">Run without output preserves queue status with data set &quot;empty queue with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;empty queue with null output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking success with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking success with null output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking failure with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking failure with null output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;detached process with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;detached process with null output&quot;</li>
             <li class="success">Run with successful blocking process returns success</li>
             <li class="success">Run configures blocking process environment before execution</li>
             <li class="success">Run wraps blocking process output in local section</li>
@@ -1023,6 +1034,10 @@ TOKEN_MARKER&quot;</li>
         <h2>Tests Command (FastForward\DevTools\Tests\Console\Command\TestsCommand)</h2>
         <ul>
             <li class="success">Execute will run php unit process with config file</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;coverage&quot;</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;minimum coverage&quot;</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;reports&quot;</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;reports with minimum coverage&quot;</li>
             <li class="success">Execute with no cache will disable php unit result cache</li>
             <li class="success">Execute will disable php unit progress when json is requested</li>
             <li class="success">Execute will capture structured php unit summary when agent environment is detected</li>
