@@ -179,7 +179,7 @@ final class DevTools extends Application
      */
     private function configureWorkspaceDirectory(InputInterface $input): void
     {
-        $workspaceDirectory = $input->getParameterOption('--workspace-dir', null, true);
+        $workspaceDirectory = $input->getParameterOption(['--workspace-dir', '-w'], null, true);
 
         if (! \is_string($workspaceDirectory) || '' === $workspaceDirectory) {
             return;
