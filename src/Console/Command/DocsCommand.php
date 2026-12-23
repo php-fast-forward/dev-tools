@@ -38,7 +38,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Output\OutputInterface;
+
 use function Safe\getcwd;
+use function Safe\mkdir;
 
 /**
  * Generates the package API documentation through phpDocumentor.
@@ -169,42 +171,56 @@ final class DocsCommand extends Command
             );
         }
 
-        $config = $this->createPhpDocumentorConfig(
-            source: $source,
-            target: $target,
-            template: $template,
-            cacheDir: $cacheEnabled ? $cacheDir : sys_get_temp_dir(),
-            projectCapabilities: $projectCapabilities,
-        );
+        $temporaryDirectory = null;
 
-        $processBuilder = $this->processBuilder
-            ->withArgument('--config', $config)
-            ->withArgument('--ansi')
-            ->withArgument('--markers', 'TODO,FIXME,BUG,HACK');
-
-        if ($cacheEnabled) {
-            $processBuilder = $processBuilder->withArgument('--cache-folder', $cacheDir);
+        if (! $cacheEnabled) {
+            $temporaryDirectory = sys_get_temp_dir() . '/dev-tools-phpdoc-' . bin2hex(random_bytes(16));
+            mkdir($temporaryDirectory, 0o700);
+            $cacheDir = $temporaryDirectory;
         }
 
-        if (! $progress) {
-            $processBuilder = $processBuilder->withArgument('--no-progress');
-        }
+        try {
+            $config = $this->createPhpDocumentorConfig(
+                source: $source,
+                target: $target,
+                template: $template,
+                cacheDir: $cacheDir,
+                projectCapabilities: $projectCapabilities,
+            );
 
-        $phpdoc = $processBuilder->build([DevToolsPathResolver::getPreferredToolBinaryPath('phpdoc')]);
+            $processBuilder = $this->processBuilder
+                ->withArgument('--config', $config)
+                ->withArgument('--ansi')
+                ->withArgument('--markers', 'TODO,FIXME,BUG,HACK');
 
-        $this->processQueue->add(process: $phpdoc, label: 'Generating API Docs with phpDocumentor');
+            if ($cacheEnabled) {
+                $processBuilder = $processBuilder->withArgument('--cache-folder', $cacheDir);
+            }
 
-        $result = $this->processQueue->run($processOutput);
+            if (! $progress) {
+                $processBuilder = $processBuilder->withArgument('--no-progress');
+            }
 
-        if (self::SUCCESS === $result) {
-            return $this->success('API documentation generated successfully.', $input, [
+            $phpdoc = $processBuilder->build([DevToolsPathResolver::getPreferredToolBinaryPath('phpdoc')]);
+
+            $this->processQueue->add(process: $phpdoc, label: 'Generating API Docs with phpDocumentor');
+
+            $result = $this->processQueue->run($processOutput);
+
+            if (self::SUCCESS === $result) {
+                return $this->success('API documentation generated successfully.', $input, [
+                    'output' => $processOutput,
+                ]);
+            }
+
+            return $this->failure('API documentation generation failed.', $input, [
                 'output' => $processOutput,
             ]);
+        } finally {
+            if (null !== $temporaryDirectory) {
+                $this->filesystem->remove($temporaryDirectory);
+            }
         }
-
-        return $this->failure('API documentation generation failed.', $input, [
-            'output' => $processOutput,
-        ]);
     }
 
     /**
