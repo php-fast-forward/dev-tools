@@ -84,42 +84,23 @@ async function loadConfiguredProject(github, projectOwner, projectNumber) {
 
     const result = await github.graphql(
         `query($owner: String!, $number: Int!) {
-          organization(login: $owner) {
-            projectV2(number: $number) {
-              id
-              title
-              fields(first: 50) {
-                nodes {
-                  __typename
-                  ... on ProjectV2SingleSelectField {
-                    id
-                    name
-                    options {
+          repositoryOwner(login: $owner) {
+            ... on ProjectV2Owner {
+              projectV2(number: $number) {
+                id
+                title
+                fields(first: 50) {
+                  nodes {
+                    __typename
+                    ... on ProjectV2SingleSelectField {
                       id
                       name
-                      color
-                      description
-                    }
-                  }
-                }
-              }
-            }
-          }
-          user(login: $owner) {
-            projectV2(number: $number) {
-              id
-              title
-              fields(first: 50) {
-                nodes {
-                  __typename
-                  ... on ProjectV2SingleSelectField {
-                    id
-                    name
-                    options {
-                      id
-                      name
-                      color
-                      description
+                      options {
+                        id
+                        name
+                        color
+                        description
+                      }
                     }
                   }
                 }
@@ -133,7 +114,7 @@ async function loadConfiguredProject(github, projectOwner, projectNumber) {
         },
     );
 
-    return result.organization?.projectV2 ?? result.user?.projectV2 ?? null;
+    return result.repositoryOwner?.projectV2 ?? null;
 }
 
 /**
