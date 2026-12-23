@@ -23,6 +23,12 @@ use FastForward\DevTools\Composer\Json\ComposerJsonInterface;
 use FastForward\DevTools\Console\Command\Traits\LogsCommandResults;
 use FastForward\DevTools\Console\Command\DocsCommand;
 use FastForward\DevTools\Filesystem\FilesystemInterface;
+use FastForward\DevTools\Filesystem\Filesystem;
+use Fiber;
+use RuntimeException;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\NullOutput;
 use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Process\ProcessBuilderInterface;
 use FastForward\DevTools\Process\ProcessQueueInterface;
@@ -52,11 +58,14 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Process\Process;
 use Twig\Environment;
 
+use function Safe\file_get_contents;
+
 #[UsesClass(ContainerFactory::class)]
 #[UsesClass(DevToolsServiceProvider::class)]
 #[UsesClass(DevToolsEnvironment::class)]
 #[UsesClass(RuntimeEnvironment::class)]
 #[CoversClass(DocsCommand::class)]
+#[UsesClass(Filesystem::class)]
 #[UsesClass(DevToolsPathResolver::class)]
 #[UsesClass(ManagedWorkspace::class)]
 #[UsesClass(ProjectCapabilities::class)]
@@ -272,6 +281,7 @@ final class DocsCommandTest extends TestCase
     #[Test]
     public function executeWillReturnSuccessWhenProcessQueueSucceeds(): void
     {
+        $this->filesystem->remove(Argument::any())->shouldNotBeCalled();
         $this->filesystem->dumpFile('phpdocumentor.xml', '<phpdocumentor />', '/repo/.dev-tools/cache/phpdoc')
             ->shouldBeCalled();
         $this->processBuilder->withArgument('--cache-folder', '/repo/.dev-tools/cache/phpdoc')
@@ -334,8 +344,15 @@ final class DocsCommandTest extends TestCase
     {
         $this->input->getOption('no-cache')
             ->willReturn(true);
-        $this->filesystem->dumpFile('phpdocumentor.xml', '<phpdocumentor />', sys_get_temp_dir())
+        $this->filesystem->dumpFile('phpdocumentor.xml', '<phpdocumentor />', Argument::type('string'))
             ->shouldBeCalled();
+        $this->filesystem->getAbsolutePath('phpdocumentor.xml', Argument::type('string'))
+            ->will(static fn(array $arguments): string => $arguments[1] . '/phpdocumentor.xml');
+        $this->filesystem->remove(Argument::type('string'))
+            ->will(static function (array $arguments): void {
+                (new Filesystem())->remove($arguments[0]);
+            })
+            ->shouldBeCalledOnce();
         $this->processBuilder->withArgument('--cache-folder', Argument::cetera())
             ->shouldNotBeCalled();
         $this->processQueue->add($this->process->reveal(), Argument::cetera())
@@ -374,6 +391,121 @@ final class DocsCommandTest extends TestCase
             ->shouldBeCalled();
 
         self::assertSame(DocsCommand::SUCCESS, $this->executeCommand());
+    }
+
+    /**
+     * @param int|string $firstResult
+     *
+     * @return void
+     */
+    #[Test]
+    #[TestWith([0])]
+    #[TestWith([1])]
+    #[TestWith(['exception'])]
+    public function overlappingNoCacheInvocationsWillKeepTheirOwnConfiguration(int|string $firstResult): void
+    {
+        $filesystem = new Filesystem();
+        $root = sys_get_temp_dir() . '/docs-concurrency-' . bin2hex(random_bytes(8));
+        $paths = [];
+        $contents = [];
+        $fibers = [];
+
+        try {
+            foreach (['first', 'second'] as $name) {
+                $source = $root . '/' . $name . '/docs';
+                $target = $root . '/' . $name . '/output';
+                $filesystem->mkdir($source);
+                $composer = $this->prophesize(ComposerJsonInterface::class);
+                $composer->getName()
+                    ->willReturn($name);
+                $renderer = $this->prophesize(Environment::class);
+                $content = '<config title="' . $name . '" source="' . $source . '" target="' . $target . '" />';
+                $contents[$name] = $content;
+                $renderer->render('phpdocumentor.xml', Argument::that(
+                    static fn(array $context): bool => $name === $context['title']
+                        && $target === $context['target']
+                        && str_contains($context['guidePath'], $name . '/docs'),
+                ))->willReturn($content);
+                $builder = $this->prophesize(ProcessBuilderInterface::class);
+                $builder->withArgument(Argument::cetera())->willReturn($builder->reveal());
+                $builder->withArgument('--config', Argument::type('string'))->will(
+                    static function (array $arguments) use (&$paths, $name, $builder): ProcessBuilderInterface {
+                        $paths[$name] = $arguments[1];
+
+                        return $builder->reveal();
+                    },
+                );
+                $builder->build(Argument::any())->willReturn($this->process->reveal());
+                $queue = $this->prophesize(ProcessQueueInterface::class);
+                $queue->add(Argument::cetera())->will(static function (): void {});
+                $queue->run(Argument::any())->will(static function () use (
+                    &$paths,
+                    $name,
+                    $content,
+                    $firstResult
+                ): int {
+                    Fiber::suspend();
+                    self::assertSame($content, file_get_contents($paths[$name]));
+
+                    if ('first' === $name && 'exception' === $firstResult) {
+                        throw new RuntimeException('Renderer failed.');
+                    }
+
+                    return 'first' === $name ? $firstResult : DocsCommand::SUCCESS;
+                });
+                $command = new DocsCommand(
+                    $builder->reveal(),
+                    $queue->reveal(),
+                    $renderer->reveal(),
+                    $filesystem,
+                    $composer->reveal(),
+                    $this->projectCapabilitiesResolver->reveal(),
+                );
+                $command->getDefinition()
+                    ->addOption(new InputOption('no-cache', mode: InputOption::VALUE_NONE));
+                $input = new ArrayInput([
+                    '--no-cache' => true,
+                    '--source' => $source,
+                    '--target' => $target,
+                ], $command->getDefinition());
+                $fibers[$name] = new Fiber(static fn(): int => (new ReflectionMethod($command, 'execute'))->invoke(
+                    $command,
+                    $input,
+                    new NullOutput()
+                ));
+                $fibers[$name]->start();
+            }
+
+            self::assertNotSame($paths['first'], $paths['second']);
+            self::assertSame($contents['first'], file_get_contents($paths['first']));
+            self::assertSame($contents['second'], file_get_contents($paths['second']));
+
+            try {
+                $fibers['first']->resume();
+                self::assertSame($firstResult, $fibers['first']->getReturn());
+            } catch (RuntimeException $exception) {
+                self::assertSame('exception', $firstResult);
+                self::assertSame('Renderer failed.', $exception->getMessage());
+            }
+
+            self::assertFileDoesNotExist($paths['first']);
+            self::assertDirectoryDoesNotExist(\dirname($paths['first']));
+            self::assertSame($contents['second'], file_get_contents($paths['second']));
+            $fibers['second']->resume();
+            self::assertSame(DocsCommand::SUCCESS, $fibers['second']->getReturn());
+            self::assertFileDoesNotExist($paths['second']);
+            self::assertDirectoryDoesNotExist(\dirname($paths['second']));
+        } finally {
+            foreach ($paths as $path) {
+                $filesystem->remove($path);
+
+                if (\dirname($path) !== sys_get_temp_dir()) {
+                    $filesystem->remove(\dirname($path));
+                }
+            }
+
+            $filesystem->remove($root);
+        }
     }
 
     /**
