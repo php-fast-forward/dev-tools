@@ -1,5 +1,5 @@
 name: Verify GitHub Pages Deployment
-description: Health-check a set of GitHub Pages URLs with bounded propagation polling (180 seconds total).
+description: Wait for the expected publication, then health-check GitHub Pages URLs within bounded budgets.
 
 inputs:
   base-url:
@@ -11,6 +11,10 @@ inputs:
   checks:
     description: Newline-separated list of relative_path|label entries.
     required: true
+  expected-revision:
+    description: Optional SHA, run ID and attempt marker to await for up to 900 seconds before health checks.
+    required: false
+    default: ''
   attempts:
     description: Number of retry attempts.
     required: false
@@ -31,4 +35,5 @@ runs:
         INPUT_CHECKS: ${{ inputs.checks }}
         INPUT_ATTEMPTS: ${{ inputs.attempts }}
         INPUT_DELAY: ${{ inputs.delay }}
+        INPUT_EXPECTED_REVISION: ${{ inputs.expected-revision }}
       run: ${{ github.action_path }}/run.sh
