@@ -106,7 +106,7 @@ final class GitIgnoreCommand extends Command
                 shortcut: 't',
                 mode: InputOption::VALUE_OPTIONAL,
                 description: 'Path to the target .gitignore file (project)',
-                default: $this->fileLocator->locate(self::FILENAME)
+                default: self::FILENAME,
             )
             ->addOption(
                 name: 'dry-run',
