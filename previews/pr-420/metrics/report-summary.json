@@ -1,0 +1,50 @@
+{
+    "LOC": {
+        "linesOfCode": 23360,
+        "logicalLinesOfCode": 14564,
+        "commentLinesOfCode": 8821,
+        "avgVolume": 649.21,
+        "avgCommentWeight": 39.34,
+        "avgIntelligentContent": 39.34,
+        "logicalLinesByClass": 63,
+        "logicalLinesByMethod": 11
+    },
+    "OOP": {
+        "classes": 231,
+        "interface": 37,
+        "methods": 1333,
+        "methodsByClass": 5.77,
+        "lackCohesionOfMethods": 2.13
+    },
+    "Coupling": {
+        "avgAfferentCoupling": 1.16,
+        "avgEfferentCoupling": 4.23,
+        "avgInstability": 0.81,
+        "inheritanceTreeDepth": 1.09
+    },
+    "Package": {
+        "packages": 83,
+        "acgClassesPerPackage": 3.23,
+        "avgDistance": 0.15,
+        "avgIncomingClassDependencies": 3.39,
+        "avgOutgoingClassDependencies": 6.2,
+        "avgIncomingPackageDependencies": 1.6,
+        "avgOutgoingPackageDependencies": 4.35
+    },
+    "Complexity": {
+        "avgCyclomaticComplexityByClass": 6.66,
+        "avgWeightedMethodCountByClass": 11.43,
+        "avgRelativeSystemComplexity": 460.25,
+        "avgDifficulty": 6.55
+    },
+    "Bugs": {
+        "avgBugsByClass": 0.22,
+        "avgDefectsByClass": 0.45
+    },
+    "Violations": {
+        "critical": 0,
+        "error": 29,
+        "warning": 67,
+        "information": 11
+    }
+}
