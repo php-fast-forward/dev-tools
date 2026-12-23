@@ -19,13 +19,21 @@ declare(strict_types=1);
 
 namespace FastForward\DevTools\Tests\GitAttributes;
 
+use FastForward\DevTools\GitAttributes\ExportIgnoreFilter;
 use FastForward\DevTools\GitAttributes\Merger;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Process\Process;
+
+use function Safe\file_put_contents;
+use function sys_get_temp_dir;
 
 #[CoversClass(Merger::class)]
+#[UsesClass(ExportIgnoreFilter::class)]
 final class MergerTest extends TestCase
 {
     /**
@@ -60,9 +68,13 @@ final class MergerTest extends TestCase
     {
         yield 'explicit unset exception' => ["*.txt export-ignore\nkeep.txt -export-ignore"];
         yield 'explicit unspecified exception' => ["*.txt export-ignore\nkeep.txt !export-ignore"];
-        yield 'repeated positive after exception' => ["*.txt export-ignore\nkeep.txt -export-ignore\n*.txt export-ignore"];
+        yield 'repeated positive after exception' => [
+            "*.txt export-ignore\nkeep.txt -export-ignore\n*.txt export-ignore",
+        ];
         yield 'repeated custom attributes' => ["* text=auto\n*.txt -text\n* text=auto"];
-        yield 'overlapping patterns' => ["docs/** export-ignore\ndocs/keep.* -export-ignore\ndocs/keep.txt export-ignore"];
+        yield 'overlapping patterns' => [
+            "docs/** export-ignore\ndocs/keep.* -export-ignore\ndocs/keep.txt export-ignore",
+        ];
         yield 'comments and whitespace' => ["# comment\n/docs/    export-ignore\n/tests/  export-ignore"];
         yield 'quoted path' => ['"docs with spaces/file.txt" export-ignore'];
     }
@@ -136,5 +148,90 @@ final class MergerTest extends TestCase
     public function mergeIgnoresBlankGeneratedAndKeepEntries(): void
     {
         self::assertSame('/docs/ export-ignore', (new Merger())->merge('', ['', ' ', '/docs/'], ['', ' ']));
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function mergeWillRemoveAncestorExclusionsAndPreserveOtherRules(): void
+    {
+        $content = "/docs/ export-ignore\n/docs/api/ export-ignore\n/docs/api/ -export-ignore\n*.json -diff";
+        $entries = ['/docs/', '/docs/api/', '/docs/api/generated/', '/docs/api2/', '/docs-other/'];
+
+        self::assertSame(
+            "/docs/api/generated/ export-ignore\n/docs/api2/ export-ignore\n/docs-other/ export-ignore\n/docs/api/ -export-ignore\n*.json -diff",
+            (new Merger())->merge($content, $entries, ['/docs/api/schema.json']),
+        );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function mergedRulesWillKeepNestedFileInRealGitArchive(): void
+    {
+        $filesystem = new Filesystem();
+        $workspace = $filesystem->tempnam(sys_get_temp_dir(), 'dev-tools-archive-');
+        $filesystem->remove($workspace);
+        $filesystem->mkdir([$workspace . '/docs/api/generated', $workspace . '/docs/api2', $workspace . '/docs-other']);
+
+        try {
+            $keep = ['/docs/api/schema.json'];
+            $entries = [
+                '/docs/',
+                '/docs/api/',
+                '/docs/api/generated/',
+                '/docs/api2/',
+                '/docs-other/',
+                '/docs/readme.md',
+            ];
+            $filtered = (new ExportIgnoreFilter())->filter($entries, $keep);
+            $content = (new Merger())->merge("/docs/ export-ignore\n/docs/api/ export-ignore", $filtered, $keep);
+            file_put_contents($workspace . '/.gitattributes', $content);
+
+            foreach ([
+                'docs/api/schema.json',
+                'docs/api/generated/cache.txt',
+                'docs/api2/index.md',
+                'docs-other/readme.md',
+                'docs/readme.md',
+            ] as $path) {
+                file_put_contents($workspace . '/' . $path, 'fixture');
+            }
+
+            $environment = [
+                'GIT_CONFIG_NOSYSTEM' => '1',
+                'GIT_CONFIG_GLOBAL' => '/dev/null',
+                'GIT_DIR' => false,
+                'GIT_WORK_TREE' => false,
+                'GIT_INDEX_FILE' => false,
+            ];
+
+            foreach ([['git', '-c', 'init.templateDir=', 'init'], ['git', 'add', '.']] as $command) {
+                (new Process($command, $workspace, $environment))->mustRun();
+            }
+
+            $tree = new Process(['git', 'write-tree'], $workspace, $environment);
+            $tree->mustRun();
+            $archive = new Process([
+                'git',
+                'archive',
+                '--format=tar',
+                trim($tree->getOutput()),
+            ], $workspace, $environment);
+            $archive->mustRun();
+            $listing = new Process(['tar', '-tf', '-'], $workspace);
+            $listing->setInput($archive->getOutput());
+            $listing->mustRun();
+
+            self::assertStringContainsString("docs/api/schema.json\n", $listing->getOutput());
+            self::assertStringNotContainsString('cache.txt', $listing->getOutput());
+            self::assertStringNotContainsString('docs/api2/', $listing->getOutput());
+            self::assertStringNotContainsString('docs-other/', $listing->getOutput());
+            self::assertStringNotContainsString('docs/readme.md', $listing->getOutput());
+        } finally {
+            $filesystem->remove($workspace);
+        }
     }
 }

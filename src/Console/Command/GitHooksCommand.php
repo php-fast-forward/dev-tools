@@ -182,9 +182,14 @@ final class GitHooksCommand extends Command
                 $comparison = $sourceContents === $renderedSourceContents
                     ? $this->fileDiffer->diff($sourcePath, $hookPath)
                     : $this->compareRenderedHookContents($sourcePath, $hookPath, $renderedSourceContents);
+                $requiresExecutableMode = '\\' !== \DIRECTORY_SEPARATOR
+                    && $comparison->isUnchanged()
+                    && is_file($hookPath)
+                    && ! is_link($hookPath)
+                    && ! is_executable($hookPath);
 
                 $this->log(
-                    $comparison->getSummary(),
+                    $requiresExecutableMode ? 'Git hook {hook_path} requires executable permissions.' : $comparison->getSummary(),
                     $input,
                     [
                         'hook_name' => $file->getFilename(),
@@ -210,7 +215,7 @@ final class GitHooksCommand extends Command
                     }
                 }
 
-                if ($comparison->isUnchanged()) {
+                if ($comparison->isUnchanged() && ! $requiresExecutableMode) {
                     continue;
                 }
 

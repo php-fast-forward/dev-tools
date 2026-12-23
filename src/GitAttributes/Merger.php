@@ -145,7 +145,11 @@ final class Merger implements MergerInterface
     private function isKeptPath(string $pathKey, array $keptExportLookup): bool
     {
         foreach (array_keys($keptExportLookup) as $keptPath) {
-            if ($pathKey === $keptPath || str_starts_with($pathKey . '/', $keptPath . '/')) {
+            if (
+                $pathKey === $keptPath
+                || str_starts_with($pathKey . '/', $keptPath . '/')
+                || ($this->isLiteralPathSpec($pathKey) && str_starts_with($keptPath . '/', $pathKey . '/'))
+            ) {
                 return true;
             }
         }

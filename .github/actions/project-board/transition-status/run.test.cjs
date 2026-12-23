@@ -98,11 +98,8 @@ function createGithub(projectItems) {
 
             if (query.includes('projectV2(number: $number)')) {
                 return {
-                    organization: {
+                    repositoryOwner: {
                         projectV2: project,
-                    },
-                    user: {
-                        projectV2: null,
                     },
                 };
             }

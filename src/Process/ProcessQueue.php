@@ -115,6 +115,7 @@ final class ProcessQueue implements ProcessQueueInterface
      */
     public function run(?OutputInterface $output = new NullOutput()): int
     {
+        $output ??= new NullOutput();
         $statusCode = self::SUCCESS;
 
         foreach ($this->entries as $entry) {
