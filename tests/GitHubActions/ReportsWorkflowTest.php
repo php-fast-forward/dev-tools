@@ -31,17 +31,21 @@ final class ReportsWorkflowTest extends TestCase
      * @return void
      */
     #[Test]
-    public function reportsWillPublishAndVerifyTheExactRunRevision(): void
+    public function reportsWillRetainThePublisherRevisionWhenVerificationIsRerun(): void
     {
         $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
         self::assertSame(
-            'printf \'%s\' "${GITHUB_SHA}:${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}" > "${REPORTS_TARGET}/deployment-revision.txt"',
-            $this->findStep($workflow['jobs']['reports']['steps'], 'Mark report publication')['run'] ?? null,
+            '${{ steps.publication.outputs.revision }}',
+            $workflow['jobs']['reports']['outputs']['publication_revision'] ?? null,
+        );
+        self::assertSame(
+            'publication',
+            $this->findStep($workflow['jobs']['reports']['steps'], 'Mark report publication')['id'] ?? null,
         );
         foreach (['verify_main_reports', 'verify_preview_reports'] as $job) {
             self::assertSame('reports', $workflow['jobs'][$job]['needs']);
             self::assertSame(
-                '${{ format(\'{0}:{1}:{2}\', github.sha, github.run_id, github.run_attempt) }}',
+                '${{ needs.reports.outputs.publication_revision }}',
                 $this->findVerifyDeploymentStep($workflow['jobs'][$job]['steps'])['with']['expected-revision'] ?? null,
             );
         }
