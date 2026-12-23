@@ -1,24 +1,24 @@
 {
     "LOC": {
-        "linesOfCode": 23562,
-        "logicalLinesOfCode": 14697,
-        "commentLinesOfCode": 8890,
-        "avgVolume": 660.38,
-        "avgCommentWeight": 39.35,
-        "avgIntelligentContent": 39.35,
-        "logicalLinesByClass": 63,
+        "linesOfCode": 23781,
+        "logicalLinesOfCode": 14833,
+        "commentLinesOfCode": 8974,
+        "avgVolume": 674.11,
+        "avgCommentWeight": 39.41,
+        "avgIntelligentContent": 39.41,
+        "logicalLinesByClass": 64,
         "logicalLinesByMethod": 11
     },
     "OOP": {
         "classes": 232,
         "interface": 37,
-        "methods": 1342,
-        "methodsByClass": 5.78,
-        "lackCohesionOfMethods": 2.16
+        "methods": 1349,
+        "methodsByClass": 5.81,
+        "lackCohesionOfMethods": 2.17
     },
     "Coupling": {
-        "avgAfferentCoupling": 1.18,
-        "avgEfferentCoupling": 4.27,
+        "avgAfferentCoupling": 1.19,
+        "avgEfferentCoupling": 4.29,
         "avgInstability": 0.81,
         "inheritanceTreeDepth": 1.09
     },
@@ -26,25 +26,25 @@
         "packages": 83,
         "acgClassesPerPackage": 3.24,
         "avgDistance": 0.15,
-        "avgIncomingClassDependencies": 3.4,
-        "avgOutgoingClassDependencies": 6.33,
-        "avgIncomingPackageDependencies": 1.61,
-        "avgOutgoingPackageDependencies": 4.43
+        "avgIncomingClassDependencies": 3.42,
+        "avgOutgoingClassDependencies": 6.37,
+        "avgIncomingPackageDependencies": 1.64,
+        "avgOutgoingPackageDependencies": 4.46
     },
     "Complexity": {
-        "avgCyclomaticComplexityByClass": 6.73,
-        "avgWeightedMethodCountByClass": 11.51,
-        "avgRelativeSystemComplexity": 464.34,
-        "avgDifficulty": 6.52
+        "avgCyclomaticComplexityByClass": 6.77,
+        "avgWeightedMethodCountByClass": 11.59,
+        "avgRelativeSystemComplexity": 475.25,
+        "avgDifficulty": 6.53
     },
     "Bugs": {
         "avgBugsByClass": 0.22,
-        "avgDefectsByClass": 0.45
+        "avgDefectsByClass": 0.46
     },
     "Violations": {
         "critical": 0,
-        "error": 31,
+        "error": 32,
         "warning": 68,
-        "information": 11
+        "information": 12
     }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1798063370">
-  <project timestamp="1798063370" name="Clover Coverage">
+<coverage generated="1798063729">
+  <project timestamp="1798063729" name="Clover Coverage">
     <package name="FastForward\DevTools\CodeOwners">
       <file name="/home/runner/work/dev-tools/dev-tools/src/CodeOwners/CodeOwnersGenerator.php">
         <class name="FastForward\DevTools\CodeOwners\CodeOwnersGenerator" namespace="FastForward\DevTools\CodeOwners">
@@ -3206,39 +3206,39 @@
       </file>
       <file name="/home/runner/work/dev-tools/dev-tools/src/Console/Command/WikiCommand.php">
         <class name="FastForward\DevTools\Console\Command\WikiCommand" namespace="FastForward\DevTools\Console\Command">
-          <metrics complexity="19" methods="7" coveredmethods="4" conditionals="0" coveredconditionals="0" statements="117" coveredstatements="87" elements="124" coveredelements="91"/>
+          <metrics complexity="20" methods="7" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="119" coveredstatements="107" elements="126" coveredelements="112"/>
         </class>
-        <line num="73" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="9"/>
-        <line num="81" type="stmt" count="9"/>
-        <line num="92" type="method" name="configure" visibility="protected" complexity="1" crap="1" count="9"/>
-        <line num="94" type="stmt" count="9"/>
-        <line num="95" type="stmt" count="9"/>
-        <line num="96" type="stmt" count="9"/>
-        <line num="97" type="stmt" count="9"/>
-        <line num="98" type="stmt" count="9"/>
-        <line num="99" type="stmt" count="9"/>
-        <line num="100" type="stmt" count="9"/>
-        <line num="101" type="stmt" count="9"/>
-        <line num="102" type="stmt" count="9"/>
-        <line num="103" type="stmt" count="9"/>
-        <line num="104" type="stmt" count="9"/>
-        <line num="105" type="stmt" count="9"/>
-        <line num="106" type="stmt" count="9"/>
-        <line num="107" type="stmt" count="9"/>
-        <line num="108" type="stmt" count="9"/>
-        <line num="109" type="stmt" count="9"/>
-        <line num="110" type="stmt" count="9"/>
-        <line num="111" type="stmt" count="9"/>
-        <line num="112" type="stmt" count="9"/>
-        <line num="113" type="stmt" count="9"/>
-        <line num="127" type="method" name="execute" visibility="protected" complexity="10" crap="10.28" count="9"/>
-        <line num="129" type="stmt" count="9"/>
-        <line num="130" type="stmt" count="9"/>
-        <line num="131" type="stmt" count="9"/>
-        <line num="132" type="stmt" count="9"/>
-        <line num="133" type="stmt" count="9"/>
-        <line num="135" type="stmt" count="9"/>
-        <line num="136" type="stmt" count="1"/>
+        <line num="73" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="16"/>
+        <line num="81" type="stmt" count="16"/>
+        <line num="92" type="method" name="configure" visibility="protected" complexity="1" crap="1" count="16"/>
+        <line num="94" type="stmt" count="16"/>
+        <line num="95" type="stmt" count="16"/>
+        <line num="96" type="stmt" count="16"/>
+        <line num="97" type="stmt" count="16"/>
+        <line num="98" type="stmt" count="16"/>
+        <line num="99" type="stmt" count="16"/>
+        <line num="100" type="stmt" count="16"/>
+        <line num="101" type="stmt" count="16"/>
+        <line num="102" type="stmt" count="16"/>
+        <line num="103" type="stmt" count="16"/>
+        <line num="104" type="stmt" count="16"/>
+        <line num="105" type="stmt" count="16"/>
+        <line num="106" type="stmt" count="16"/>
+        <line num="107" type="stmt" count="16"/>
+        <line num="108" type="stmt" count="16"/>
+        <line num="109" type="stmt" count="16"/>
+        <line num="110" type="stmt" count="16"/>
+        <line num="111" type="stmt" count="16"/>
+        <line num="112" type="stmt" count="16"/>
+        <line num="113" type="stmt" count="16"/>
+        <line num="127" type="method" name="execute" visibility="protected" complexity="10" crap="10.28" count="16"/>
+        <line num="129" type="stmt" count="16"/>
+        <line num="130" type="stmt" count="16"/>
+        <line num="131" type="stmt" count="16"/>
+        <line num="132" type="stmt" count="16"/>
+        <line num="133" type="stmt" count="16"/>
+        <line num="135" type="stmt" count="16"/>
+        <line num="136" type="stmt" count="8"/>
         <line num="139" type="stmt" count="8"/>
         <line num="141" type="stmt" count="8"/>
         <line num="143" type="stmt" count="8"/>
@@ -3289,18 +3289,18 @@
         <line num="203" type="stmt" count="0"/>
         <line num="204" type="stmt" count="0"/>
         <line num="205" type="stmt" count="0"/>
-        <line num="215" type="method" name="isDefaultWikiTarget" visibility="private" complexity="1" crap="1" count="9"/>
-        <line num="217" type="stmt" count="9"/>
-        <line num="218" type="stmt" count="9"/>
-        <line num="219" type="stmt" count="9"/>
-        <line num="229" type="method" name="normalizeProjectRelativePath" visibility="private" complexity="2" crap="2" count="9"/>
-        <line num="231" type="stmt" count="9"/>
-        <line num="233" type="stmt" count="9"/>
+        <line num="215" type="method" name="isDefaultWikiTarget" visibility="private" complexity="1" crap="1" count="16"/>
+        <line num="217" type="stmt" count="16"/>
+        <line num="218" type="stmt" count="16"/>
+        <line num="219" type="stmt" count="16"/>
+        <line num="229" type="method" name="normalizeProjectRelativePath" visibility="private" complexity="2" crap="2" count="16"/>
+        <line num="231" type="stmt" count="16"/>
+        <line num="233" type="stmt" count="16"/>
         <line num="234" type="stmt" count="1"/>
-        <line num="237" type="stmt" count="9"/>
-        <line num="249" type="method" name="initializeWikiSubmodule" visibility="private" complexity="3" crap="5.80" count="1"/>
-        <line num="251" type="stmt" count="1"/>
-        <line num="253" type="stmt" count="1"/>
+        <line num="237" type="stmt" count="16"/>
+        <line num="249" type="method" name="initializeWikiSubmodule" visibility="private" complexity="4" crap="4.03" count="8"/>
+        <line num="251" type="stmt" count="8"/>
+        <line num="253" type="stmt" count="8"/>
         <line num="254" type="stmt" count="1"/>
         <line num="255" type="stmt" count="1"/>
         <line num="256" type="stmt" count="1"/>
@@ -3309,30 +3309,32 @@
         <line num="259" type="stmt" count="1"/>
         <line num="260" type="stmt" count="1"/>
         <line num="261" type="stmt" count="1"/>
-        <line num="264" type="stmt" count="0"/>
-        <line num="265" type="stmt" count="0"/>
-        <line num="267" type="stmt" count="0"/>
-        <line num="268" type="stmt" count="0"/>
-        <line num="269" type="stmt" count="0"/>
-        <line num="270" type="stmt" count="0"/>
-        <line num="271" type="stmt" count="0"/>
-        <line num="272" type="stmt" count="0"/>
-        <line num="273" type="stmt" count="0"/>
-        <line num="274" type="stmt" count="0"/>
-        <line num="275" type="stmt" count="0"/>
-        <line num="277" type="stmt" count="0"/>
-        <line num="279" type="stmt" count="0"/>
-        <line num="280" type="stmt" count="0"/>
-        <line num="281" type="stmt" count="0"/>
-        <line num="282" type="stmt" count="0"/>
-        <line num="283" type="stmt" count="0"/>
-        <line num="286" type="stmt" count="0"/>
-        <line num="287" type="stmt" count="0"/>
-        <line num="288" type="stmt" count="0"/>
-        <line num="289" type="stmt" count="0"/>
-        <line num="297" type="method" name="getGitRepositoryUrl" visibility="private" complexity="1" crap="2" count="0"/>
-        <line num="299" type="stmt" count="0"/>
-        <metrics loc="302" ncloc="224" classes="1" methods="7" coveredmethods="4" conditionals="0" coveredconditionals="0" statements="117" coveredstatements="87" elements="124" coveredelements="91"/>
+        <line num="264" type="stmt" count="7"/>
+        <line num="265" type="stmt" count="7"/>
+        <line num="266" type="stmt" count="3"/>
+        <line num="269" type="stmt" count="7"/>
+        <line num="271" type="stmt" count="7"/>
+        <line num="272" type="stmt" count="7"/>
+        <line num="273" type="stmt" count="7"/>
+        <line num="274" type="stmt" count="7"/>
+        <line num="275" type="stmt" count="7"/>
+        <line num="276" type="stmt" count="7"/>
+        <line num="277" type="stmt" count="7"/>
+        <line num="278" type="stmt" count="7"/>
+        <line num="279" type="stmt" count="7"/>
+        <line num="281" type="stmt" count="7"/>
+        <line num="283" type="stmt" count="7"/>
+        <line num="284" type="stmt" count="7"/>
+        <line num="285" type="stmt" count="7"/>
+        <line num="286" type="stmt" count="7"/>
+        <line num="287" type="stmt" count="7"/>
+        <line num="290" type="stmt" count="0"/>
+        <line num="291" type="stmt" count="0"/>
+        <line num="292" type="stmt" count="0"/>
+        <line num="293" type="stmt" count="0"/>
+        <line num="301" type="method" name="getGitRepositoryUrl" visibility="private" complexity="1" crap="1" count="7"/>
+        <line num="303" type="stmt" count="7"/>
+        <metrics loc="306" ncloc="228" classes="1" methods="7" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="119" coveredstatements="107" elements="126" coveredelements="112"/>
       </file>
     </package>
     <package name="FastForward\DevTools\Console\Command\Traits">
@@ -3340,8 +3342,8 @@
         <class name="FastForward\DevTools\Console\Command\Traits\HasCommandLogger" namespace="FastForward\DevTools\Console\Command\Traits">
           <metrics complexity="1" methods="1" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="1" coveredstatements="1" elements="2" coveredelements="2"/>
         </class>
-        <line num="41" type="method" name="getLogger" visibility="public" complexity="1" crap="1" count="191"/>
-        <line num="43" type="stmt" count="191"/>
+        <line num="41" type="method" name="getLogger" visibility="public" complexity="1" crap="1" count="198"/>
+        <line num="43" type="stmt" count="198"/>
         <metrics loc="46" ncloc="20" classes="1" methods="1" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="1" coveredstatements="1" elements="2" coveredelements="2"/>
       </file>
       <file name="/home/runner/work/dev-tools/dev-tools/src/Console/Command/Traits/LogsCommandResults.php">
@@ -3357,14 +3359,14 @@
         <line num="60" type="stmt" count="160"/>
         <line num="62" type="stmt" count="160"/>
         <line num="63" type="stmt" count="160"/>
-        <line num="76" type="method" name="success" visibility="private" complexity="1" crap="1" count="129"/>
-        <line num="82" type="stmt" count="129"/>
-        <line num="83" type="stmt" count="129"/>
-        <line num="84" type="stmt" count="129"/>
-        <line num="85" type="stmt" count="129"/>
-        <line num="87" type="stmt" count="129"/>
-        <line num="88" type="stmt" count="129"/>
-        <line num="90" type="stmt" count="129"/>
+        <line num="76" type="method" name="success" visibility="private" complexity="1" crap="1" count="136"/>
+        <line num="82" type="stmt" count="136"/>
+        <line num="83" type="stmt" count="136"/>
+        <line num="84" type="stmt" count="136"/>
+        <line num="85" type="stmt" count="136"/>
+        <line num="87" type="stmt" count="136"/>
+        <line num="88" type="stmt" count="136"/>
+        <line num="90" type="stmt" count="136"/>
         <line num="104" type="method" name="failure" visibility="private" complexity="1" crap="1" count="45"/>
         <line num="111" type="stmt" count="45"/>
         <line num="112" type="stmt" count="45"/>
@@ -3422,55 +3424,55 @@
         <class name="FastForward\DevTools\Console\DevTools" namespace="FastForward\DevTools\Console">
           <metrics complexity="24" methods="9" coveredmethods="7" conditionals="0" coveredconditionals="0" statements="61" coveredstatements="54" elements="70" coveredelements="61"/>
         </class>
-        <line num="76" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="14"/>
-        <line num="86" type="stmt" count="14"/>
-        <line num="88" type="stmt" count="14"/>
-        <line num="89" type="stmt" count="14"/>
-        <line num="97" type="method" name="getDefaultInputDefinition" visibility="protected" complexity="1" crap="1" count="6"/>
-        <line num="100" type="stmt" count="6"/>
-        <line num="102" type="stmt" count="6"/>
-        <line num="103" type="stmt" count="6"/>
-        <line num="104" type="stmt" count="6"/>
-        <line num="105" type="stmt" count="6"/>
-        <line num="106" type="stmt" count="6"/>
-        <line num="107" type="stmt" count="6"/>
-        <line num="109" type="stmt" count="6"/>
-        <line num="110" type="stmt" count="6"/>
-        <line num="111" type="stmt" count="6"/>
-        <line num="112" type="stmt" count="6"/>
-        <line num="113" type="stmt" count="6"/>
-        <line num="115" type="stmt" count="6"/>
-        <line num="116" type="stmt" count="6"/>
-        <line num="117" type="stmt" count="6"/>
-        <line num="118" type="stmt" count="6"/>
-        <line num="119" type="stmt" count="6"/>
-        <line num="120" type="stmt" count="6"/>
-        <line num="122" type="stmt" count="6"/>
-        <line num="123" type="stmt" count="6"/>
-        <line num="124" type="stmt" count="6"/>
-        <line num="125" type="stmt" count="6"/>
-        <line num="126" type="stmt" count="6"/>
-        <line num="128" type="stmt" count="6"/>
-        <line num="139" type="method" name="doRun" visibility="public" complexity="5" crap="5.51" count="5"/>
-        <line num="142" type="stmt" count="5"/>
+        <line num="76" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="22"/>
+        <line num="86" type="stmt" count="22"/>
+        <line num="88" type="stmt" count="22"/>
+        <line num="89" type="stmt" count="22"/>
+        <line num="97" type="method" name="getDefaultInputDefinition" visibility="protected" complexity="1" crap="1" count="14"/>
+        <line num="100" type="stmt" count="14"/>
+        <line num="102" type="stmt" count="14"/>
+        <line num="103" type="stmt" count="14"/>
+        <line num="104" type="stmt" count="14"/>
+        <line num="105" type="stmt" count="14"/>
+        <line num="106" type="stmt" count="14"/>
+        <line num="107" type="stmt" count="14"/>
+        <line num="109" type="stmt" count="14"/>
+        <line num="110" type="stmt" count="14"/>
+        <line num="111" type="stmt" count="14"/>
+        <line num="112" type="stmt" count="14"/>
+        <line num="113" type="stmt" count="14"/>
+        <line num="115" type="stmt" count="14"/>
+        <line num="116" type="stmt" count="14"/>
+        <line num="117" type="stmt" count="14"/>
+        <line num="118" type="stmt" count="14"/>
+        <line num="119" type="stmt" count="14"/>
+        <line num="120" type="stmt" count="14"/>
+        <line num="122" type="stmt" count="14"/>
+        <line num="123" type="stmt" count="14"/>
+        <line num="124" type="stmt" count="14"/>
+        <line num="125" type="stmt" count="14"/>
+        <line num="126" type="stmt" count="14"/>
+        <line num="128" type="stmt" count="14"/>
+        <line num="139" type="method" name="doRun" visibility="public" complexity="5" crap="5.51" count="13"/>
+        <line num="142" type="stmt" count="13"/>
         <line num="143" type="stmt" count="1"/>
-        <line num="147" type="stmt" count="5"/>
-        <line num="148" type="stmt" count="5"/>
+        <line num="147" type="stmt" count="13"/>
+        <line num="148" type="stmt" count="13"/>
         <line num="149" type="stmt" count="0"/>
         <line num="150" type="stmt" count="0"/>
         <line num="152" type="stmt" count="0"/>
-        <line num="155" type="stmt" count="5"/>
+        <line num="155" type="stmt" count="13"/>
         <line num="156" type="stmt" count="1"/>
         <line num="157" type="stmt" count="1"/>
-        <line num="160" type="stmt" count="5"/>
-        <line num="168" type="method" name="getWorkingDirectoryOption" visibility="private" complexity="2" crap="2" count="5"/>
-        <line num="170" type="stmt" count="5"/>
-        <line num="172" type="stmt" count="5"/>
-        <line num="180" type="method" name="configureWorkspaceDirectory" visibility="private" complexity="3" crap="3" count="6"/>
-        <line num="182" type="stmt" count="6"/>
-        <line num="184" type="stmt" count="6"/>
-        <line num="185" type="stmt" count="5"/>
-        <line num="188" type="stmt" count="1"/>
+        <line num="160" type="stmt" count="13"/>
+        <line num="168" type="method" name="getWorkingDirectoryOption" visibility="private" complexity="2" crap="2" count="13"/>
+        <line num="170" type="stmt" count="13"/>
+        <line num="172" type="stmt" count="13"/>
+        <line num="180" type="method" name="configureWorkspaceDirectory" visibility="private" complexity="3" crap="3" count="14"/>
+        <line num="182" type="stmt" count="14"/>
+        <line num="184" type="stmt" count="14"/>
+        <line num="185" type="stmt" count="6"/>
+        <line num="188" type="stmt" count="8"/>
         <line num="197" type="method" name="runAutoUpdateWhenRequested" visibility="private" complexity="5" crap="6.60" count="2"/>
         <line num="199" type="stmt" count="2"/>
         <line num="201" type="stmt" count="2"/>
@@ -3482,12 +3484,12 @@
         <line num="211" type="stmt" count="0"/>
         <line num="214" type="stmt" count="1"/>
         <line num="215" type="stmt" count="0"/>
-        <line num="224" type="method" name="shouldRenderLogo" visibility="private" complexity="4" crap="4" count="5"/>
-        <line num="226" type="stmt" count="5"/>
+        <line num="224" type="method" name="shouldRenderLogo" visibility="private" complexity="4" crap="4" count="13"/>
+        <line num="226" type="stmt" count="13"/>
         <line num="227" type="stmt" count="1"/>
-        <line num="230" type="stmt" count="4"/>
+        <line num="230" type="stmt" count="12"/>
         <line num="231" type="stmt" count="1"/>
-        <line num="234" type="stmt" count="3"/>
+        <line num="234" type="stmt" count="11"/>
         <line num="242" type="method" name="isSelfUpdateCommand" visibility="private" complexity="1" crap="1" count="3"/>
         <line num="244" type="stmt" count="3"/>
         <line num="252" type="method" name="isTruthyAutoUpdateMode" visibility="private" complexity="2" crap="2" count="1"/>
@@ -3520,25 +3522,25 @@
         <class name="FastForward\DevTools\Console\Input\HasCacheOption" namespace="FastForward\DevTools\Console\Input">
           <metrics complexity="20" methods="7" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="37" coveredstatements="26" elements="44" coveredelements="27"/>
         </class>
-        <line num="38" type="method" name="addCacheOption" visibility="protected" complexity="2" crap="2.15" count="71"/>
-        <line num="40" type="stmt" count="71"/>
+        <line num="38" type="method" name="addCacheOption" visibility="protected" complexity="2" crap="2.15" count="78"/>
+        <line num="40" type="stmt" count="78"/>
         <line num="41" type="stmt" count="0"/>
-        <line num="44" type="stmt" count="71"/>
-        <line num="53" type="method" name="addCacheDirOption" visibility="protected" complexity="2" crap="2.01" count="71"/>
-        <line num="55" type="stmt" count="71"/>
+        <line num="44" type="stmt" count="78"/>
+        <line num="53" type="method" name="addCacheDirOption" visibility="protected" complexity="2" crap="2.01" count="78"/>
+        <line num="55" type="stmt" count="78"/>
         <line num="56" type="stmt" count="0"/>
-        <line num="59" type="stmt" count="71"/>
-        <line num="60" type="stmt" count="71"/>
-        <line num="61" type="stmt" count="71"/>
-        <line num="62" type="stmt" count="71"/>
-        <line num="63" type="stmt" count="71"/>
-        <line num="64" type="stmt" count="71"/>
-        <line num="73" type="method" name="isCacheEnabled" visibility="protected" complexity="3" crap="3.07" count="51"/>
-        <line num="75" type="stmt" count="51"/>
+        <line num="59" type="stmt" count="78"/>
+        <line num="60" type="stmt" count="78"/>
+        <line num="61" type="stmt" count="78"/>
+        <line num="62" type="stmt" count="78"/>
+        <line num="63" type="stmt" count="78"/>
+        <line num="64" type="stmt" count="78"/>
+        <line num="73" type="method" name="isCacheEnabled" visibility="protected" complexity="3" crap="3.07" count="58"/>
+        <line num="75" type="stmt" count="58"/>
         <line num="76" type="stmt" count="0"/>
-        <line num="79" type="stmt" count="51"/>
+        <line num="79" type="stmt" count="58"/>
         <line num="80" type="stmt" count="4"/>
-        <line num="83" type="stmt" count="47"/>
+        <line num="83" type="stmt" count="54"/>
         <line num="91" type="method" name="resolveCacheArgument" visibility="protected" complexity="3" crap="3" count="20"/>
         <line num="93" type="stmt" count="20"/>
         <line num="94" type="stmt" count="2"/>
@@ -3560,8 +3562,8 @@
         <line num="139" type="stmt" count="18"/>
         <line num="140" type="stmt" count="0"/>
         <line num="141" type="stmt" count="0"/>
-        <line num="153" type="method" name="isNoCacheRequested" visibility="private" complexity="2" crap="3.19" count="69"/>
-        <line num="156" type="stmt" count="69"/>
+        <line num="153" type="method" name="isNoCacheRequested" visibility="private" complexity="2" crap="3.19" count="76"/>
+        <line num="156" type="stmt" count="76"/>
         <line num="157" type="stmt" count="0"/>
         <line num="158" type="stmt" count="0"/>
         <metrics loc="162" ncloc="104" classes="1" methods="7" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="37" coveredstatements="26" elements="44" coveredelements="27"/>
@@ -3570,37 +3572,37 @@
         <class name="FastForward\DevTools\Console\Input\HasJsonOption" namespace="FastForward\DevTools\Console\Input">
           <metrics complexity="14" methods="6" coveredmethods="3" conditionals="0" coveredconditionals="0" statements="27" coveredstatements="23" elements="33" coveredelements="26"/>
         </class>
-        <line num="36" type="method" name="addJsonOption" visibility="protected" complexity="1" crap="1" count="217"/>
-        <line num="38" type="stmt" count="217"/>
-        <line num="39" type="stmt" count="217"/>
-        <line num="40" type="stmt" count="217"/>
-        <line num="41" type="stmt" count="217"/>
-        <line num="42" type="stmt" count="217"/>
-        <line num="43" type="stmt" count="217"/>
-        <line num="44" type="stmt" count="217"/>
-        <line num="54" type="method" name="isJsonOutput" visibility="protected" complexity="3" crap="3" count="183"/>
-        <line num="56" type="stmt" count="183"/>
+        <line num="36" type="method" name="addJsonOption" visibility="protected" complexity="1" crap="1" count="224"/>
+        <line num="38" type="stmt" count="224"/>
+        <line num="39" type="stmt" count="224"/>
+        <line num="40" type="stmt" count="224"/>
+        <line num="41" type="stmt" count="224"/>
+        <line num="42" type="stmt" count="224"/>
+        <line num="43" type="stmt" count="224"/>
+        <line num="44" type="stmt" count="224"/>
+        <line num="54" type="method" name="isJsonOutput" visibility="protected" complexity="3" crap="3" count="190"/>
+        <line num="56" type="stmt" count="190"/>
         <line num="57" type="stmt" count="1"/>
-        <line num="60" type="stmt" count="182"/>
+        <line num="60" type="stmt" count="189"/>
         <line num="61" type="stmt" count="18"/>
-        <line num="64" type="stmt" count="164"/>
-        <line num="72" type="method" name="isPrettyJsonOutput" visibility="protected" complexity="1" crap="1" count="183"/>
-        <line num="74" type="stmt" count="183"/>
-        <line num="84" type="method" name="isImplicitJsonOutputEnabled" visibility="private" complexity="4" crap="4.07" count="164"/>
-        <line num="86" type="stmt" count="164"/>
-        <line num="88" type="stmt" count="164"/>
-        <line num="89" type="stmt" count="162"/>
-        <line num="92" type="stmt" count="164"/>
+        <line num="64" type="stmt" count="171"/>
+        <line num="72" type="method" name="isPrettyJsonOutput" visibility="protected" complexity="1" crap="1" count="190"/>
+        <line num="74" type="stmt" count="190"/>
+        <line num="84" type="method" name="isImplicitJsonOutputEnabled" visibility="private" complexity="4" crap="4.07" count="171"/>
+        <line num="86" type="stmt" count="171"/>
+        <line num="88" type="stmt" count="171"/>
+        <line num="89" type="stmt" count="169"/>
+        <line num="92" type="stmt" count="171"/>
         <line num="93" type="stmt" count="0"/>
-        <line num="96" type="stmt" count="164"/>
-        <line num="102" type="method" name="resolveRuntimeEnvironment" visibility="private" complexity="3" crap="3.07" count="164"/>
-        <line num="104" type="stmt" count="164"/>
-        <line num="105" type="stmt" count="162"/>
+        <line num="96" type="stmt" count="171"/>
+        <line num="102" type="method" name="resolveRuntimeEnvironment" visibility="private" complexity="3" crap="3.07" count="171"/>
+        <line num="104" type="stmt" count="171"/>
+        <line num="105" type="stmt" count="169"/>
         <line num="108" type="stmt" count="2"/>
         <line num="109" type="stmt" count="0"/>
         <line num="112" type="stmt" count="2"/>
-        <line num="121" type="method" name="isOptionEnabled" visibility="private" complexity="2" crap="3.19" count="183"/>
-        <line num="124" type="stmt" count="183"/>
+        <line num="121" type="method" name="isOptionEnabled" visibility="private" complexity="2" crap="3.19" count="190"/>
+        <line num="124" type="stmt" count="190"/>
         <line num="125" type="stmt" count="0"/>
         <line num="126" type="stmt" count="0"/>
         <metrics loc="130" ncloc="82" classes="1" methods="6" coveredmethods="3" conditionals="0" coveredconditionals="0" statements="27" coveredstatements="23" elements="33" coveredelements="26"/>
@@ -6169,6 +6171,6 @@
         <metrics loc="148" ncloc="58" classes="1" methods="8" coveredmethods="8" conditionals="0" coveredconditionals="0" statements="8" coveredstatements="8" elements="16" coveredelements="16"/>
       </file>
     </package>
-    <metrics files="143" loc="20266" ncloc="12335" classes="104" methods="531" coveredmethods="408" conditionals="0" coveredconditionals="0" statements="4806" coveredstatements="4385" elements="5337" coveredelements="4793"/>
+    <metrics files="143" loc="20270" ncloc="12339" classes="104" methods="531" coveredmethods="409" conditionals="0" coveredconditionals="0" statements="4808" coveredstatements="4405" elements="5339" coveredelements="4814"/>
   </project>
 </coverage>

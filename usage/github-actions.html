@@ -3438,34 +3438,35 @@ and bot-authored commit flow.</p>
 
 <em>   **Main Branch**: Runs all checks and deploys the final reports to the root of the ``gh-pages`` branch.
     </em>
-   Runs a post-deploy health check against the published reports index and coverage URLs with retry/backoff to account for Pages propagation. The legacy health-check action defaults to 12 attempts at 10-second intervals, with a shared 180-second budget across URLs and a 10-second transfer limit (5-second connection limit). Attempts and delay accept integers from 1 to 30; exhaustion remains a failing check, not successful deployment.
-    <em>   Resolves the workflow PHP version from ``composer.lock`` or ``composer.json`` before installing dependencies.
+   Publishes <code>deployment-revision.txt</code>
+ with the commit SHA, run ID and attempt, and waits up to 900 seconds for that exact marker before checking report URLs. Verification uses the publisher&#039;s retained job output, so rerunning only failed verification jobs still checks the revision that was published. A full rerun publishes and expects its new attempt. This rejects an older publication and lets a later Pages build include several previews. A missing marker, different revision or transport failure is reported as publication not yet observed. The check cannot identify a failed Pages build from the public marker alone, so its timeout points to the report writer and Pages build for inspection.
+    <em>   After the marker matches, checks the published reports index and coverage URLs. HTTP checks default to 12 attempts at 10-second intervals, sharing a separate 180-second budget across URLs and a 10-second transfer limit (5-second connection limit). Attempts and delay accept integers from 1 to 30. A missing index after publication remains a failure. Callers that omit ``expected-revision`` retain the original health check without the publication wait. Both paths remain bounded, and a failed report writer prevents verification through the job dependency.
     </em>
-   Removes <code>.dev-tools/cache</code>
- from the publish directory before deployment so repository-local tool caches never leak into GitHub Pages output.
-    <em>   Appends a run summary with the published docs, coverage, and metrics URLs plus deployment verification status.
-</em>
-   <strong>Pull Requests</strong>
-:
-    <em>   Generates a **Preview** of the documentation, coverage, and metrics.
+   Resolves the workflow PHP version from <code>composer.lock</code>
+ or <code>composer.json</code>
+ before installing dependencies.
+    <em>   Removes ``.dev-tools/cache`` from the publish directory before deployment so repository-local tool caches never leak into GitHub Pages output.
     </em>
-   For PRs from branches in the same repository, deploys the preview to
-        <code>gh-pages</code>
- under <code>previews/pr-{number}/</code>
-, verifies the published URLs,
+   Appends a run summary with the published docs, coverage, and metrics URLs plus deployment verification status.
+<em>   **Pull Requests**:
+    </em>
+   Generates a <strong>Preview</strong>
+ of the documentation, coverage, and metrics.
+    <em>   For PRs from branches in the same repository, deploys the preview to
+        ``gh-pages`` under ``previews/pr-{number}/``, verifies the published URLs,
         and adds the links to the run summary and a sticky PR comment. When the
-        PR closes, the workflow removes its preview from <code>gh-pages</code>
-.
-    <em>   For PRs from forks, attaches the generated reports to the Actions run
-        as a ``reports-pr-&lt;number&gt;`` artifact. Download it from the run summary.
+        PR closes, the workflow removes its preview from ``gh-pages``.
     </em>
-   Groups nested command output into collapsible GitHub Actions log sections so docs, tests, and metrics are easier to inspect independently.
-    <em>   **Concurrency**: New pushes to the same PR cancel older in-progress preview runs without affecting other PRs.
+   For PRs from forks, attaches the generated reports to the Actions run
+        as a <code>reports-pr-&lt;number&gt;</code>
+ artifact. Download it from the run summary.
+    <em>   Groups nested command output into collapsible GitHub Actions log sections so docs, tests, and metrics are easier to inspect independently.
+    </em>
+   <strong>Concurrency</strong>
+: New pushes to the same PR cancel older in-progress preview runs without affecting other PRs.
+<em>   **Scheduled Cleanup**: A scheduled/manual cleanup removes stale ``previews/pr-{number}/`` directories for already closed pull requests.
 </em>
-   <strong>Scheduled Cleanup</strong>
-: A scheduled/manual cleanup removes stale <code>previews/pr-{number}/</code>
- directories for already closed pull requests.
-*   <strong>Run Summary</strong>
+   <strong>Run Summary</strong>
 : Closed-preview cleanup and orphan cleanup runs append a deterministic summary of the path or counts that were removed.</p>
 
     </section>
