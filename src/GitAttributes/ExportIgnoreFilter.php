@@ -65,7 +65,11 @@ final class ExportIgnoreFilter implements ExportIgnoreFilterInterface
     private function isKeptPath(string $candidate, array $keptPaths): bool
     {
         foreach ($keptPaths as $keptPath) {
-            if ($candidate === $keptPath || str_starts_with($candidate . '/', $keptPath . '/')) {
+            if (
+                $candidate === $keptPath
+                || str_starts_with($candidate . '/', $keptPath . '/')
+                || str_starts_with($keptPath . '/', $candidate . '/')
+            ) {
                 return true;
             }
         }

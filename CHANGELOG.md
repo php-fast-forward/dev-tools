@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - 2026-12-22
+## [2.0.0] - 2026-12-23
 
 ### Changed
 
@@ -30,14 +30,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Align the packaged project automation and label sync callers with their reusable workflows. Label sync reads linked issues and writes labels on pull requests. ([#436](https://github.com/php-fast-forward/dev-tools/pull/436))
 - Detect PHP sources declared in Composer `autoload.files` so function-only packages run tests and coverage reporting instead of silently skipping them, without changing API documentation discovery. ([#391](https://github.com/php-fast-forward/dev-tools/pull/391))
 - Keep the default Rector and ECS rules working with current toolchain releases, and use the agent-detector 2.x process-environment API. Existing supported tool versions retain their legacy lint rules. ([#402](https://github.com/php-fast-forward/dev-tools/pull/402))
 - Honor explicit Rector configuration and forward PHPDoc file/directory selections to both underlying tools. Preserve configured scope when no paths are given and reject missing explicit PHPDoc paths before writing or running fixers. ([#393](https://github.com/php-fast-forward/dev-tools/pull/393))
 - Attach documentation, coverage, and metrics reports to GitHub Actions runs for pull requests from forks. ([#404](https://github.com/php-fast-forward/dev-tools/pull/404))
+- Forward explicit pull request numbers to the nested review renderer for manual and reusable workflow calls. ([#429](https://github.com/php-fast-forward/dev-tools/pull/429), [#417](https://github.com/php-fast-forward/dev-tools/issues/417))
 - Preserve consumer rule ordering and overrides when synchronizing `.gitignore` and `.gitattributes`, including repeated patterns, export exceptions, and significant ignore-pattern whitespace. Add generated defaults before existing rules without reordering consumer exceptions. ([#392](https://github.com/php-fast-forward/dev-tools/pull/392))
+- Keep ancestor directories exportable when a nested file is explicitly retained, while preserving unrelated exclusions and attribute overrides. ([#423](https://github.com/php-fast-forward/dev-tools/pull/423), [#412](https://github.com/php-fast-forward/dev-tools/issues/412))
 - Allow Pages health checks to tolerate delayed propagation while bounding all URL checks to 180 seconds, limiting transfers and preserving failures for missing or broken deployments. ([#397](https://github.com/php-fast-forward/dev-tools/pull/397))
 - Distinguish pending test-status publisher identity, attempt and lifecycle validation failures without exposing response values or weakening fail-closed checks. ([#395](https://github.com/php-fast-forward/dev-tools/pull/395))
+- Normalize explicit null output before executing queued blocking or detached processes. ([#421](https://github.com/php-fast-forward/dev-tools/pull/421), [#410](https://github.com/php-fast-forward/dev-tools/issues/410))
+- Generate a separate coverage filter for every directory in mixed string and array PSR-4 mappings. ([#420](https://github.com/php-fast-forward/dev-tools/pull/420), [#409](https://github.com/php-fast-forward/dev-tools/issues/409))
+- Queue report deployments and preview cleanups on the same Pages branch so concurrent pull requests retain each other's previews. ([#435](https://github.com/php-fast-forward/dev-tools/pull/435))
 - Keep resource and Git hook synchronization dry-run/check modes read-only when destinations are missing, reporting planned creations and failing checks without creating directories, copying files, rendering installed hooks or changing permissions. ([#389](https://github.com/php-fast-forward/dev-tools/pull/389))
+- Resolve explicitly numbered projects through their actual repository owner type without querying both user and organization roots. ([#430](https://github.com/php-fast-forward/dev-tools/pull/430), [#418](https://github.com/php-fast-forward/dev-tools/issues/418))
+- Detect missing Unix executable permissions on unchanged regular Git hooks in check mode and restore them during synchronization, preserving preview and no-overwrite behavior. ([#428](https://github.com/php-fast-forward/dev-tools/pull/428), [#413](https://github.com/php-fast-forward/dev-tools/issues/413))
 - Fail standards checks for every nonzero subprocess queue status, retaining the original exit code in failure diagnostics instead of reporting invalid invocations or missing executables as successful. ([#390](https://github.com/php-fast-forward/dev-tools/pull/390))
 - Allow bounded retries for GitHub Actions metadata lag before mirroring required PHP matrix statuses, using only verified results from the current attempt. Use a full rerun or a fresh dispatch to refresh required statuses. ([#401](https://github.com/php-fast-forward/dev-tools/pull/401))
 
