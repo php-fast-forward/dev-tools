@@ -31,6 +31,26 @@ final class ReportsWorkflowTest extends TestCase
      * @return void
      */
     #[Test]
+    public function allPagesWritersWillWaitForTheSameBranch(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
+
+        foreach (['reports', 'cleanup_preview', 'cleanup_orphaned_previews'] as $job) {
+            self::assertSame(
+                [
+                    'group' => 'reports-pages-writer',
+                    'queue' => 'max',
+                ],
+                $workflow['jobs'][$job]['concurrency'] ?? null,
+                $job,
+            );
+        }
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function reportsWorkflowWillDetectGeneratedReportSurfaces(): void
     {
         $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
