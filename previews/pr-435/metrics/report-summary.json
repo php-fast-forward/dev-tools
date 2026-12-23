@@ -1,9 +1,9 @@
 {
     "LOC": {
-        "linesOfCode": 23328,
-        "logicalLinesOfCode": 14540,
+        "linesOfCode": 23329,
+        "logicalLinesOfCode": 14541,
         "commentLinesOfCode": 8813,
-        "avgVolume": 646.2,
+        "avgVolume": 646.33,
         "avgCommentWeight": 39.34,
         "avgIntelligentContent": 39.34,
         "logicalLinesByClass": 63,
@@ -34,7 +34,7 @@
     "Complexity": {
         "avgCyclomaticComplexityByClass": 6.65,
         "avgWeightedMethodCountByClass": 11.42,
-        "avgRelativeSystemComplexity": 460.25,
+        "avgRelativeSystemComplexity": 460.33,
         "avgDifficulty": 6.55
     },
     "Bugs": {
