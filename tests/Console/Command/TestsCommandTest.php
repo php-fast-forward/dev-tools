@@ -41,6 +41,7 @@ use FastForward\DevTools\Path\WorkingProjectPathResolver;
 use FastForward\DevTools\Environment\Environment as DevToolsEnvironment;
 use FastForward\DevTools\Environment\RuntimeEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\UsesTrait;
@@ -235,6 +236,72 @@ final class TestsCommandTest extends TestCase
             Argument::that(static fn(array $context): bool => $context['input'] instanceof InputInterface
                 && $context['output'] instanceof OutputInterface),
         )->shouldBeCalled();
+
+        self::assertSame(TestsCommand::SUCCESS, $this->invokeExecute());
+    }
+
+    /**
+     * @return iterable<string, array{string|null, string|null, bool}>
+     */
+    public static function mixedAutoloadCoverageOptions(): iterable
+    {
+        yield 'coverage' => ['.dev-tools/coverage', null, false];
+        yield 'minimum coverage' => [null, '80', false];
+        yield 'reports' => ['.dev-tools/coverage', null, true];
+        yield 'reports with minimum coverage' => ['.dev-tools/coverage', '80', true];
+    }
+
+    /**
+     * @param string|null $coverage
+     * @param string|null $minimumCoverage
+     * @param bool $coverageSummary
+     *
+     * @return void
+     */
+    #[Test]
+    #[DataProvider('mixedAutoloadCoverageOptions')]
+    public function executeWithMixedAutoloadMappingsWillCoverEachDirectoryOnce(
+        ?string $coverage,
+        ?string $minimumCoverage,
+        bool $coverageSummary,
+    ): void {
+        $this->composerJson->getAutoload('psr-4')
+            ->willReturn([
+                'App\\' => ['src/', 'generated/'],
+                'Library\\' => 'lib/',
+            ]);
+        $this->filesystem->getAbsolutePath(['src/', 'generated/'])
+            ->willReturn([getcwd() . '/src', getcwd() . '/generated']);
+        $this->filesystem->getAbsolutePath('generated/')
+            ->willReturn(getcwd() . '/generated');
+        $this->filesystem->getAbsolutePath('lib/')
+            ->willReturn(getcwd() . '/lib');
+        $this->input->getOption('coverage')
+            ->willReturn($coverage);
+        $this->input->getOption('min-coverage')
+            ->willReturn($minimumCoverage);
+        $this->input->getOption('coverage-summary')
+            ->willReturn($coverageSummary);
+        $this->processQueue->add(
+            Argument::that(static function (Process $process): bool {
+                $commandLine = $process->getCommandLine();
+                self::assertSame(3, substr_count($commandLine, '--coverage-filter='));
+
+                foreach (['src', 'generated', 'lib'] as $directory) {
+                    self::assertSame(1, substr_count($commandLine, '--coverage-filter=' . getcwd() . '/' . $directory));
+                }
+
+                return true;
+            }),
+            false,
+            false,
+            'Running PHPUnit Tests',
+        )->shouldBeCalledOnce();
+        $this->processQueue->run($this->output->reveal())
+            ->willReturn(TestsCommand::SUCCESS);
+        $coverageReportPath = getcwd() . (null === $coverage ? '/.dev-tools/cache/phpunit' : '/' . $coverage) . '/coverage.php';
+        $this->coverageSummaryLoader->load($coverageReportPath)
+            ->willReturn(new CoverageSummary(90, 100));
 
         self::assertSame(TestsCommand::SUCCESS, $this->invokeExecute());
     }
