@@ -197,7 +197,8 @@ final class ProcessQueueTest extends TestCase
         $process->isStarted()
             ->willReturn(false);
         $process->wait()
-            ->shouldBeCalled();
+            ->willReturn(ProcessQueueInterface::SUCCESS)
+            ->shouldBeCalledOnce();
 
         return $process;
     }
@@ -408,6 +409,23 @@ final class ProcessQueueTest extends TestCase
      * @return void
      */
     #[Test]
+    public function runIgnoresDetachedFailureOnlyWhenRequested(): void
+    {
+        foreach ([false, true] as $ignoreFailure) {
+            $process = $this->createDetachedProcessMock(false);
+            $process->wait()
+                ->willReturn(7);
+            $this->queue->add(process: $process->reveal(), ignoreFailure: $ignoreFailure, detached: true);
+            $this->queue->add($this->createBlockingProcessMock()->reveal());
+
+            self::assertSame($ignoreFailure ? 0 : 7, $this->queue->run($this->output->reveal()));
+        }
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function runDetachedProcessStartFailureReturnsFailure(): void
     {
         $process = $this->prophesize(Process::class);
@@ -509,8 +527,8 @@ final class ProcessQueueTest extends TestCase
             ->will(static function () use (&$capturedFirstCallback): int {
                 $capturedFirstCallback(Process::OUT, 'first output');
 
-                return ProcessQueueInterface::SUCCESS;
-            })->shouldBeCalled();
+                return 7;
+            })->shouldBeCalledOnce();
 
         $secondProcess = $this->prophesize(Process::class);
         $secondProcess->getCommandLine()
@@ -529,7 +547,7 @@ final class ProcessQueueTest extends TestCase
                 $capturedSecondCallback(Process::OUT, 'second output');
 
                 return ProcessQueueInterface::SUCCESS;
-            })->shouldBeCalled();
+            })->shouldBeCalledOnce();
 
         $this->output->write('first output')
             ->shouldBeCalled();
@@ -551,7 +569,7 @@ final class ProcessQueueTest extends TestCase
         $this->queue->add(process: $firstProcess->reveal(), detached: true, label: 'Running first-command');
         $this->queue->add(process: $secondProcess->reveal(), detached: true, label: 'Running second-command');
 
-        self::assertSame(ProcessQueueInterface::SUCCESS, $this->queue->run($this->output->reveal()));
+        self::assertSame(7, $this->queue->run($this->output->reveal()));
     }
 
     /**

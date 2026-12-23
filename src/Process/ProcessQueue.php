@@ -40,12 +40,8 @@ use Symfony\Component\Process\Process;
  * queue until completion. Detached processes are started in the order they were
  * added but do not block subsequent entries.
  *
- * A detached process that starts successfully is considered dispatched. Because
- * this implementation does not wait for detached processes to finish during `run()`,
- * their eventual runtime exit status cannot be incorporated into the final queue
- * result. However, a detached process that cannot be started at all is treated
- * as a startup failure and MAY affect the final status code unless its failure
- * is explicitly configured to be ignored.
+ * The queue waits for detached processes before returning. Their startup and
+ * runtime failures affect the result unless explicitly ignored.
  *
  * Buffered detached output is flushed only after the blocking portion of the
  * queue has finished, which keeps later process output from interleaving with
@@ -66,9 +62,11 @@ final class ProcessQueue implements ProcessQueueInterface
      * Stores detached processes that have already been started and whose output
      * SHALL be emitted only after blocking processes finish.
      *
-     * @var list<object{process: Process, label: string, standardOutput: string, errorOutput: string}>
+     * @var list<object{process: Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}>
      */
     private array $runningDetachedProcesses = [];
+
+    private int $detachedStatusCode = self::SUCCESS;
 
     /**
      * @param GithubActionOutput $githubActionOutput wraps grouped queue output in GitHub Actions logs when supported
@@ -108,11 +106,8 @@ final class ProcessQueue implements ProcessQueueInterface
     /**
      * Runs the queued processes and returns the resulting status code.
      *
-     * The returned status code represents the first non-zero exit code observed
-     * among non-ignored blocking processes, or among non-ignored detached
-     * processes that fail to start. Detached processes that start successfully
-     * are not awaited iteratively inside run() and therefore do not contribute
-     * their eventual runtime exit code to the returned result.
+     * Returns the first non-ignored failure observed during execution or
+     * while flushing detached output.
      *
      * @param OutputInterface $output the output used during execution
      *
@@ -132,7 +127,7 @@ final class ProcessQueue implements ProcessQueueInterface
             $label = $entry['label'];
 
             if ($detached) {
-                $startupStatusCode = $this->startDetachedProcess($process, $output, $label);
+                $startupStatusCode = $this->startDetachedProcess($process, $output, $label, $ignoreFailure);
 
                 if (
                     ! $ignoreFailure
@@ -156,10 +151,11 @@ final class ProcessQueue implements ProcessQueueInterface
             }
         }
 
+        $this->detachedStatusCode = self::SUCCESS;
         $this->wait($output);
         $this->entries = [];
 
-        return $statusCode;
+        return self::SUCCESS === $statusCode ? $this->detachedStatusCode : $statusCode;
     }
 
     /**
@@ -189,14 +185,20 @@ final class ProcessQueue implements ProcessQueueInterface
      * @param Process $process the process to start
      * @param OutputInterface $output the parent output used to infer process environment
      * @param string $label the label used when presenting the buffered output
+     * @param bool $ignoreFailure whether to ignore the final exit status
      *
      * @return int returns 0 when the process starts successfully, or a non-zero
      *             value when startup fails
      */
-    private function startDetachedProcess(Process $process, OutputInterface $output, string $label): int
-    {
+    private function startDetachedProcess(
+        Process $process,
+        OutputInterface $output,
+        string $label,
+        bool $ignoreFailure,
+    ): int {
         $entry = (object) [
             'process' => $process,
+            'ignoreFailure' => $ignoreFailure,
             'label' => $label,
             'standardOutput' => '',
             'errorOutput' => '',
@@ -285,7 +287,7 @@ final class ProcessQueue implements ProcessQueueInterface
     /**
      * Creates a callback that buffers detached process output until flushing.
      *
-     * @param object{process: Process, label: string, standardOutput: string, errorOutput: string} $entry
+     * @param object{process: Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string} $entry
      *
      * @return Closure(string, string):void
      */
@@ -322,7 +324,11 @@ final class ProcessQueue implements ProcessQueueInterface
             }
 
             $hasFlushedDetachedProcess = true;
-            $entry->process->wait();
+            $exitCode = $entry->process->wait();
+            if (! $entry->ignoreFailure && self::SUCCESS === $this->detachedStatusCode) {
+                $this->detachedStatusCode = $exitCode;
+            }
+
             $writeDetachedOutput = fn(): bool => $this->writeDetachedOutput(
                 $entry->standardOutput,
                 $entry->errorOutput,
