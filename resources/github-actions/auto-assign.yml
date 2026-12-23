@@ -9,6 +9,7 @@ on:
 jobs:
   auto-assign:
     permissions:
+      contents: read
       issues: write
       repository-projects: write
       pull-requests: write

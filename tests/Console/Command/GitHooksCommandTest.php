@@ -21,13 +21,16 @@ namespace FastForward\DevTools\Tests\Console\Command;
 
 use FastForward\DevTools\Console\Command\GitHooksCommand;
 use FastForward\DevTools\Console\Command\Traits\LogsCommandResults;
+use FastForward\DevTools\Filesystem\FinderFactory;
 use FastForward\DevTools\Filesystem\FinderFactoryInterface;
+use FastForward\DevTools\Filesystem\Filesystem;
 use FastForward\DevTools\Filesystem\FilesystemInterface;
 use FastForward\DevTools\GitHooks\HookContentRenderer;
 use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Path\WorkingProjectPathResolver;
 use FastForward\DevTools\Resource\FileDiff;
 use FastForward\DevTools\Resource\FileDiffer;
+use FastForward\DevTools\Resource\UnifiedDiffer;
 use FastForward\DevTools\Container\ContainerFactory;
 use FastForward\DevTools\Container\ServiceProvider\DevToolsServiceProvider;
 use FastForward\DevTools\Environment\Environment as DevToolsEnvironment;
@@ -44,11 +47,15 @@ use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 use ReflectionMethod;
+use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\FileLocatorInterface;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Console\Tester\CommandTester;
+use SebastianBergmann\Diff\Differ;
+use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use Symfony\Component\Filesystem\Exception\IOException;
 use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
 use Symfony\Component\Finder\Finder;
@@ -70,6 +77,10 @@ use function Safe\rmdir;
 #[UsesClass(DevToolsPathResolver::class)]
 #[UsesClass(WorkingProjectPathResolver::class)]
 #[UsesClass(FileDiff::class)]
+#[UsesClass(FileDiffer::class)]
+#[UsesClass(Filesystem::class)]
+#[UsesClass(FinderFactory::class)]
+#[UsesClass(UnifiedDiffer::class)]
 #[UsesClass(HookContentRenderer::class)]
 #[UsesTrait(LogsCommandResults::class)]
 final class GitHooksCommandTest extends TestCase
@@ -543,6 +554,92 @@ final class GitHooksCommandTest extends TestCase
             ->shouldBeCalledOnce();
 
         self::assertSame(GitHooksCommand::SUCCESS, $this->executeCommand());
+    }
+
+    /**
+     * @return iterable<string, array{int, string, string, int, bool}>
+     */
+    public static function executableModeCases(): iterable
+    {
+        yield 'nonexecutable check' => [0o644, 'regular', 'check', 1, false];
+        yield 'nonexecutable dry run' => [0o644, 'regular', 'dry-run', 0, false];
+        yield 'nonexecutable sync' => [0o644, 'regular', 'sync', 0, true];
+        yield 'nonexecutable no overwrite' => [0o644, 'regular', 'no-overwrite', 0, false];
+        yield 'executable check' => [0o755, 'regular', 'check', 0, false];
+        yield 'executable dry run' => [0o755, 'regular', 'dry-run', 0, false];
+        yield 'executable sync' => [0o755, 'regular', 'sync', 0, false];
+        yield 'changed content check' => [0o644, 'changed', 'check', 1, false];
+        yield 'changed content dry run' => [0o644, 'changed', 'dry-run', 0, false];
+        yield 'user content no overwrite' => [0o644, 'changed', 'no-overwrite', 0, false];
+        yield 'symlink check' => [0o644, 'symlink', 'check', 0, false];
+        yield 'symlink dry run' => [0o644, 'symlink', 'dry-run', 0, false];
+        yield 'symlink sync' => [0o644, 'symlink', 'sync', 0, false];
+    }
+
+    /**
+     * @param int $mode
+     * @param string $kind
+     * @param string $operation
+     * @param int $expectedStatus
+     * @param bool $updated
+     *
+     * @return void
+     */
+    #[Test]
+    #[DataProvider('executableModeCases')]
+    public function executeWillDetectAndRepairOnlyRegularHookModeDrift(
+        int $mode,
+        string $kind,
+        string $operation,
+        int $expectedStatus,
+        bool $updated
+    ): void {
+        if ('\\' === \DIRECTORY_SEPARATOR) {
+            self::markTestSkipped('Unix executable mode checks require a Unix filesystem.');
+        }
+
+        $filesystem = new Filesystem();
+        $target = $this->sourceDirectory . '-target';
+        $filesystem->mkdir($target);
+        $hookPath = $target . '/post-merge';
+        $contents = 'changed' === $kind ? "#!/bin/sh\n# User-owned hook\n" : '#!/bin/sh';
+        $filePath = 'symlink' === $kind ? $target . '/user-owned-file' : $hookPath;
+
+        try {
+            $filesystem->dumpFile($filePath, $contents);
+            $filesystem->chmod($filePath, $mode);
+            if ('symlink' === $kind) {
+                $filesystem->symlink($filePath, $hookPath);
+            }
+            clearstatcache();
+
+            $command = new GitHooksCommand(
+                $filesystem,
+                new FileLocator(),
+                new FinderFactory(),
+                new HookContentRenderer(),
+                new FileDiffer($filesystem, new UnifiedDiffer(new Differ(new UnifiedDiffOutputBuilder()))),
+                $this->io->reveal(),
+            );
+            $tester = new CommandTester($command);
+            $status = $tester->execute([
+                '--source' => $this->sourceDirectory,
+                '--target' => $target,
+                ...('sync' === $operation ? [] : [
+                    '--' . $operation => true,
+                ]),
+            ], [
+                'interactive' => false,
+            ]);
+            clearstatcache();
+
+            self::assertSame($expectedStatus, $status);
+            self::assertSame($updated ? 0o755 : $mode, fileperms($filePath) & 0o777);
+            self::assertSame($contents, file_get_contents($filePath));
+            self::assertSame('symlink' === $kind, is_link($hookPath));
+        } finally {
+            $filesystem->remove($target);
+        }
     }
 
     /**

@@ -225,6 +225,7 @@ final class GitIgnoreCommandTest extends TestCase
 
         self::assertTrue($definition->hasOption('source'));
         self::assertTrue($definition->hasOption('target'));
+        self::assertSame('.gitignore', $definition->getOption('target')->getDefault());
     }
 
     /**

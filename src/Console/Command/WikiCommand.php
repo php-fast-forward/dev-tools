@@ -262,8 +262,12 @@ final class WikiCommand extends Command
             );
         }
 
-        $repositoryUrl = $this->getGitRepositoryUrl();
-        $wikiRepoUrl = str_replace('.git', '.wiki.git', $repositoryUrl);
+        $repositoryUrl = rtrim($this->getGitRepositoryUrl(), '/');
+        if (str_ends_with($repositoryUrl, '.git')) {
+            $repositoryUrl = substr($repositoryUrl, 0, -4);
+        }
+
+        $wikiRepoUrl = $repositoryUrl . '.wiki.git';
 
         $this->processQueue->add(
             $this->processBuilder

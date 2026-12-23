@@ -23,6 +23,8 @@ runs:
   steps:
     - id: render
       uses: actions/github-script@v8
+      env:
+        INPUT_PULL-REQUEST-NUMBER: ${{ inputs.pull-request-number }}
       with:
         github-token: ${{ github.token }}
         script: |

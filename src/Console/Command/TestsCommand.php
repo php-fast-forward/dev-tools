@@ -575,11 +575,13 @@ final class TestsCommand extends Command
                     : ManagedWorkspace::getOutputDirectory(ManagedWorkspace::COVERAGE)
             );
 
-        foreach ($this->composer->getAutoload('psr-4') as $path) {
-            $processBuilder = $processBuilder->withArgument(
-                '--coverage-filter',
-                $this->filesystem->getAbsolutePath($path)
-            );
+        foreach ($this->composer->getAutoload('psr-4') as $paths) {
+            foreach ((array) $paths as $path) {
+                $processBuilder = $processBuilder->withArgument(
+                    '--coverage-filter',
+                    $this->filesystem->getAbsolutePath($path)
+                );
+            }
         }
 
         if (null !== $coverageOption) {

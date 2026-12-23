@@ -46,7 +46,10 @@ permissions:
     contents: read
 
 concurrency:
-    group: ${{ github.event_name == 'pull_request' && format('reports-preview-pr-{0}', github.event.pull_request.number) || 'reports-pages' }}
+    group: >-
+        ${{ github.event_name == 'pull_request' && format('reports-preview-pr-{0}', github.event.pull_request.number)
+            || (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.cleanup-previews)) && 'reports-cleanup'
+            || 'reports-pages' }}
     cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' }}
 
 env:
@@ -76,6 +79,10 @@ jobs:
               uses: ./.dev-tools-actions/.github/actions/php/resolve-version
 
     reports:
+        # Read gh-pages only after the previous publisher or cleanup has finished.
+        concurrency:
+            group: reports-pages-writer
+            queue: max
         needs: resolve_php
         if: github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.cleanup-previews) && (github.event_name != 'pull_request' || github.event.action != 'closed')
         name: Generate Reports
@@ -86,6 +93,7 @@ jobs:
             docs_generated: ${{ steps.detect_reports.outputs.docs_generated }}
             metrics_generated: ${{ steps.detect_reports.outputs.metrics_generated }}
             preview_artifact_url: ${{ steps.upload_fork_reports.outputs.artifact-url }}
+            publication_revision: ${{ steps.publication.outputs.revision }}
         permissions:
             contents: write
 
@@ -127,6 +135,13 @@ jobs:
 
             - name: Add .nojekyll
               run: touch "${REPORTS_TARGET}/.nojekyll"
+
+            - name: Mark report publication
+              id: publication
+              run: |
+                revision="${GITHUB_SHA}:${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}"
+                printf '%s' "$revision" > "${REPORTS_TARGET}/deployment-revision.txt"
+                printf 'revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
 
             - name: Remove repository-local caches from published output
               run: rm -rf "${REPORTS_TARGET}/cache"
@@ -264,6 +279,7 @@ jobs:
                 base-url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
                 title: Reports health check failed
                 checks: ${{ steps.build_checks.outputs.checks }}
+                expected-revision: ${{ needs.reports.outputs.publication_revision }}
 
     verify_preview_reports:
         if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
@@ -319,6 +335,7 @@ jobs:
                 base-url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/previews/pr-${{ github.event.pull_request.number }}
                 title: Preview health check failed
                 checks: ${{ steps.build_checks.outputs.checks }}
+                expected-revision: ${{ needs.reports.outputs.publication_revision }}
 
     comment_preview:
         if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
@@ -372,6 +389,9 @@ jobs:
                 message: ${{ steps.build_comment.outputs.message }}
 
     cleanup_preview:
+        concurrency:
+            group: reports-pages-writer
+            queue: max
         if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
         name: Cleanup Pull Request Preview
         runs-on: ubuntu-latest
@@ -408,6 +428,9 @@ jobs:
                 git push
 
     cleanup_orphaned_previews:
+        concurrency:
+            group: reports-pages-writer
+            queue: max
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.cleanup-previews)
         name: Cleanup Orphaned Pull Request Previews
         runs-on: ubuntu-latest

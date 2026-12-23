@@ -68,4 +68,18 @@ final class ExportIgnoreFilterTest extends TestCase
 
         self::assertSame(['/tests/'], $result);
     }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function filterWillRemoveAncestorsOfNestedKeptFiles(): void
+    {
+        $result = (new ExportIgnoreFilter())->filter(
+            ['/docs/', '/docs/api/', '/docs/api/generated/', '/docs/api2/', '/docs-other/'],
+            ['/docs/api/schema.json'],
+        );
+
+        self::assertSame(['/docs/api/generated/', '/docs/api2/', '/docs-other/'], $result);
+    }
 }
