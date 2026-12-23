@@ -12,11 +12,11 @@ Runtime and Composer Integration
 
    * - Package
      - Why it matters
-   * - ``composer/composer`` and ``composer-plugin-api``
-     - Provide the Composer plugin API, command integration, and script hooks.
+   * - ``symfony/console``
+     - Provides the standalone command runtime; no Composer plugin is registered.
    * - ``phpro/grumphp-shim``
-     - Supplies the default GrumPHP executable and configuration referenced by
-       ``dev-tools:sync``.
+     - The PHAR bundles a GrumPHP runner. Project-local GrumPHP takes precedence.
+       Explicit sync supplies durable local configuration.
 
 QA and Refactoring
 ------------------

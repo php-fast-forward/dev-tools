@@ -167,6 +167,12 @@ final class RuntimeEnvironmentTest extends TestCase
         self::assertTrue($this->runtimeEnvironment->isComposerTestRun());
     }
 
+    /**
+     * @param string $disableAssignment
+     * @param bool $expected
+     *
+     * @return void
+     */
     #[Test]
     #[TestWith(['AGENT_DETECTOR_DISABLE', true], 'disable flag unset')]
     #[TestWith(['AGENT_DETECTOR_DISABLE=', true], 'disable flag empty')]

@@ -30,9 +30,17 @@ inputs:
     required: false
     default: ''
   dev-tools-source-directory:
-    description: Checked-out DevTools workflow source used to resolve the fallback runtime when the consumer does not install DevTools locally.
+    description: Checked-out DevTools release directory (actions and PHAR).
     required: false
     default: .dev-tools-actions
+  dev-tools-version:
+    description: Exact published DevTools version selected by the consumer.
+    required: false
+    default: ''
+  dev-tools-sha256:
+    description: Trusted SHA-256 of dist/dev-tools from the selected release.
+    required: false
+    default: ''
 
 outputs:
   dev-tools-binary:
@@ -42,7 +50,7 @@ outputs:
     description: Absolute path to the runtime autoload file used by packaged workflow helpers.
     value: ${{ steps.expose-dev-tools.outputs.autoload }}
   dev-tools-source:
-    description: Runtime source selected for this job, either `local` or `workflow`.
+    description: Runtime source selected for this job, either `local` (DevTools self checkout) or `phar`.
     value: ${{ steps.expose-dev-tools.outputs.source }}
 
 runs:
@@ -52,7 +60,7 @@ runs:
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ inputs.php-version }}
-        extensions: ${{ inputs.extensions }}
+        extensions: ${{ inputs.extensions != '' && format('{0}, dom, mbstring, phar, xmlwriter, zlib', inputs.extensions) || 'dom, mbstring, phar, xmlwriter, zlib' }}
         coverage: ${{ inputs.coverage }}
 
     - name: Mark workspace as safe for git
@@ -97,21 +105,11 @@ runs:
         INPUT_DEV_TOOLS_SOURCE_DIRECTORY: ${{ inputs.dev-tools-source-directory }}
       run: ${{ github.action_path }}/detect-dev-tools-runtime.sh
 
-    - name: Install fallback DevTools runtime
-      if: steps.resolve-dev-tools.outputs.needs-fallback == 'true'
-      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-      env:
-        COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"} }'
-        COMPOSER_CACHE_DIR: ${{ inputs.cache-dir }}
-      with:
-        working-directory: ${{ inputs.dev-tools-source-directory }}
-        composer-options: --prefer-dist --no-plugins --no-scripts
-        require-lock-file: 'false'
-        custom-cache-suffix: dev-tools-runtime
-
     - name: Expose DevTools runtime
       id: expose-dev-tools
       shell: bash
       env:
         INPUT_DEV_TOOLS_SOURCE_DIRECTORY: ${{ inputs.dev-tools-source-directory }}
+        INPUT_DEV_TOOLS_VERSION: ${{ inputs.dev-tools-version }}
+        INPUT_DEV_TOOLS_SHA256: ${{ inputs.dev-tools-sha256 }}
       run: ${{ github.action_path }}/expose-dev-tools-runtime.sh

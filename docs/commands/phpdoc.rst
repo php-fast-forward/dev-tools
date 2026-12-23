@@ -19,9 +19,9 @@ Usage
 
 .. code-block:: bash
 
-   composer phpdoc
-   composer phpdoc [options]
-   composer dev-tools phpdoc -- [options]
+   vendor/bin/dev-tools phpdoc
+   vendor/bin/dev-tools phpdoc [options]
+   vendor/bin/dev-tools phpdoc [options]
    vendor/bin/dev-tools phpdoc [options]
 
 Arguments
@@ -67,25 +67,25 @@ Check PHPDocs (dry-run):
 
 .. code-block:: bash
 
-   composer phpdoc
+   vendor/bin/dev-tools phpdoc
 
 Fix PHPDocs automatically:
 
 .. code-block:: bash
 
-   composer phpdoc --fix
+   vendor/bin/dev-tools phpdoc --fix
 
 Check specific directory:
 
 .. code-block:: bash
 
-   composer phpdoc ./src
+   vendor/bin/dev-tools phpdoc ./src
 
 Check without cache:
 
 .. code-block:: bash
 
-   composer phpdoc --no-cache
+   vendor/bin/dev-tools phpdoc --no-cache
 
 Exit Codes
 ---------

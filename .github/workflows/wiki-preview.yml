@@ -2,6 +2,17 @@ name: Update Wiki Preview
 
 on:
   workflow_call:
+    inputs:
+      dev-tools-version:
+        description: Published isolated DevTools runtime version for consumer repositories.
+        required: false
+        type: string
+        default: ''
+      dev-tools-sha256:
+        description: Trusted SHA-256 of dist/dev-tools from the selected release.
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -23,7 +34,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: php-fast-forward/dev-tools
-          ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || 'main' }}
+          ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
           path: .dev-tools-actions
           sparse-checkout: |
             .github/actions
@@ -58,7 +69,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: php-fast-forward/dev-tools
-          ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || 'main' }}
+          ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
           path: .dev-tools-actions
 
       - name: Detect wiki repository
@@ -74,6 +85,8 @@ jobs:
         if: steps.detect_wiki.outputs.exists == 'true'
         uses: ./.dev-tools-actions/.github/actions/php/setup-composer
         with:
+          dev-tools-version: ${{ inputs.dev-tools-version }}
+          dev-tools-sha256: ${{ inputs.dev-tools-sha256 }}
           php-version: ${{ needs.resolve_php.outputs.php-version }}
           root-version: dev-${{ github.event.pull_request.head.ref }}
           safe-directories: |

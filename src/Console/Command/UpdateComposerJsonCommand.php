@@ -35,6 +35,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Style\SymfonyStyle;
+
 use function Safe\json_decode;
 use function Safe\json_encode;
 
@@ -220,7 +221,7 @@ final class UpdateComposerJsonCommand extends Command
             $scripts = [];
         }
 
-        foreach ($this->getScripts() as $name => $command) {
+        foreach ($this->getScripts($composerJsonData) as $name => $command) {
             $scripts[$name] = $command;
         }
 
@@ -253,12 +254,22 @@ final class UpdateComposerJsonCommand extends Command
     /**
      * Returns the Composer scripts managed by this command.
      *
-     * @return array<string, string> the script name to command map
+     * @param array<string, mixed> $manifest
+     *
+     * @return array<string, string>
      */
-    private function getScripts(): array
+    private function getScripts(array $manifest): array
     {
+        $package = 'fast-forward/dev-tools';
+        $binary = 'bin/dev-tools';
+        if ($package !== ($manifest['name'] ?? '')) {
+            $binary = isset($manifest['require-dev'][$package]) || isset($manifest['require'][$package])
+                ? 'vendor/bin/dev-tools'
+                : '.dev-tools/bin/dev-tools';
+        }
+
         return [
-            'dev-tools' => 'dev-tools',
+            'dev-tools' => '@php ' . $binary,
             'dev-tools:fix' => '@dev-tools --fix',
         ];
     }

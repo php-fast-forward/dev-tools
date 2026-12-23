@@ -7,15 +7,14 @@ Use the standalone commands when you want one tool instead of the full
 External Changelog CLI
 ----------------------
 
-Run the latest published independent Fast Forward Changelog CLI through
-``cpx --skip-local``. CPX and PHP 8.5 must be available on its execution path;
-the consumer's PHP 8.3 requirement stays unchanged.
+Run the independently versioned Fast Forward Changelog CLI from a verified
+release. See :doc:`../commands/changelog` for selection and platform requirements.
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog add "Fixes release-note rendering." --category=fixed --no-interaction
-   cpx --skip-local fast-forward/changelog check --no-interaction
-   cpx --skip-local fast-forward/changelog status --source=tags --no-interaction
+   changelog add "Fixes release-note rendering." --category=fixed --no-interaction
+   changelog check --no-interaction
+   changelog status --source=tags --no-interaction
 
 Contributions use independent ``.changelog/*.md`` files. Inspect external command
 help for its options and output contracts. See :doc:`../commands/changelog` for
@@ -28,8 +27,8 @@ Runs PHPUnit with the resolved ``phpunit.xml``.
 
 .. code-block:: bash
 
-   composer tests
-   composer tests -- --filter=EventTracerTest
+   vendor/bin/dev-tools tests
+   vendor/bin/dev-tools tests --filter=EventTracerTest
 
 Important details:
 
@@ -59,13 +58,13 @@ Analyzes missing, unused, misplaced, and outdated Composer dependencies.
 
 .. code-block:: bash
 
-   composer dependencies
-   composer dependencies --max-outdated=10
-   composer dependencies --max-outdated=-1
-   composer dependencies --dev
-   composer dependencies --dump-usage=symfony/console
-   composer dependencies --show-shadow-dependencies
-   composer dependencies --upgrade --dev
+   vendor/bin/dev-tools dependencies
+   vendor/bin/dev-tools dependencies --max-outdated=10
+   vendor/bin/dev-tools dependencies --max-outdated=-1
+   vendor/bin/dev-tools dependencies --dev
+   vendor/bin/dev-tools dependencies --dump-usage=symfony/console
+   vendor/bin/dev-tools dependencies --show-shadow-dependencies
+   vendor/bin/dev-tools dependencies --upgrade --dev
 
 Important details:
 
@@ -101,10 +100,10 @@ Analyzes code metrics with PhpMetrics.
 
 .. code-block:: bash
 
-   composer metrics
-   composer metrics --target=.dev-tools/metrics
-   FAST_FORWARD_WORKSPACE_DIR=.artifacts composer metrics
-   composer --working-dir=packages/example metrics
+   vendor/bin/dev-tools metrics
+   vendor/bin/dev-tools metrics --target=.dev-tools/metrics
+   FAST_FORWARD_WORKSPACE_DIR=.artifacts vendor/bin/dev-tools metrics
+   vendor/bin/dev-tools --working-dir=packages/example metrics
 
 Important details:
 
@@ -136,12 +135,12 @@ Runs Composer Normalize and ECS.
 
 .. code-block:: bash
 
-   composer code-style
-   composer code-style --fix
+   vendor/bin/dev-tools code-style
+   vendor/bin/dev-tools code-style --fix
 
 Important details:
 
-- it always executes ``composer update --lock --quiet`` first;
+- it does not refresh the lockfile or run dependency updates first;
 - without ``--fix``, Composer Normalize runs in ``--dry-run`` mode;
 - ECS uses local ``ecs.php`` when present, otherwise the packaged fallback;
 - progress output is disabled by default; ``--progress`` re-enables it for text
@@ -156,7 +155,7 @@ Runs Rector against the current project.
 
 .. code-block:: bash
 
-   composer refactor --fix
+   vendor/bin/dev-tools refactor --fix
 
 Important details:
 
@@ -176,8 +175,8 @@ Coordinates PHP-CS-Fixer and a focused Rector pass for missing method PHPDoc.
 
 .. code-block:: bash
 
-   composer phpdoc
-   composer phpdoc --fix
+   vendor/bin/dev-tools phpdoc
+   vendor/bin/dev-tools phpdoc --fix
 
 Important details:
 
@@ -204,7 +203,7 @@ Builds the HTML documentation site with phpDocumentor.
 
 .. code-block:: bash
 
-   composer docs --source=docs --target=.dev-tools
+   vendor/bin/dev-tools docs --source=docs --target=.dev-tools
 
 Important details:
 
@@ -228,7 +227,7 @@ Builds Markdown API pages for a GitHub wiki.
 
 .. code-block:: bash
 
-   composer wiki
+   vendor/bin/dev-tools wiki
 
 Important details:
 
@@ -251,7 +250,7 @@ Runs the documentation and test-report pipeline used by GitHub Pages.
 
 .. code-block:: bash
 
-   composer reports
+   vendor/bin/dev-tools reports
 
 Important details:
 
@@ -278,39 +277,11 @@ Important details:
   coverage instead;
 - it is the reporting stage used by ``standards``.
 
-``skills``
-----------
+Skill installation
+------------------
 
-Synchronizes packaged agent skills into the consumer repository.
-
-.. code-block:: bash
-
-   composer skills
-
-Important details:
-
-- it verifies the packaged ``.agents/skills`` directory before doing any work;
-- it creates the consumer ``.agents/skills`` directory when missing;
-- it creates missing symlinks and repairs broken ones;
-- it preserves an existing non-symlink directory instead of overwriting it.
-
-``agents``
-----------
-
-Synchronizes packaged project-agent prompts into the consumer repository.
-
-.. code-block:: bash
-
-   composer agents
-
-Important details:
-
-- it verifies the packaged ``.agents/agents`` directory before doing any work;
-- it creates the consumer ``.agents/agents`` directory when missing;
-- it creates missing symlinks and repairs broken ones;
-- it preserves an existing non-symlink directory instead of overwriting it;
-- it uses the same generic synchronization rules as ``skills`` through
-  ``FastForward\\DevTools\\Sync\\PackagedDirectorySynchronizer``.
+Use LLM Skills; see :doc:`../usage/syncing-packaged-skills`.
+DevTools no longer installs skill or agent links.
 
 ``funding``
 -----------
@@ -319,9 +290,9 @@ Synchronizes supported funding metadata between Composer and GitHub formats.
 
 .. code-block:: bash
 
-   composer funding
-   composer funding --dry-run
-   composer funding --check
+   vendor/bin/dev-tools funding
+   vendor/bin/dev-tools funding --dry-run
+   vendor/bin/dev-tools funding --check
 
 Important details:
 
@@ -341,9 +312,9 @@ Generates managed CODEOWNERS files from repository metadata.
 
 .. code-block:: bash
 
-   composer codeowners
-   composer codeowners --dry-run
-   composer codeowners --interactive
+   vendor/bin/dev-tools codeowners
+   vendor/bin/dev-tools codeowners --dry-run
+   vendor/bin/dev-tools codeowners --interactive
 
 Important details:
 
@@ -363,7 +334,7 @@ Synchronizes consumer-facing automation and defaults.
 
 .. code-block:: bash
 
-   composer dev-tools:sync
+   vendor/bin/dev-tools dev-tools:sync
 
 Important details:
 
@@ -379,13 +350,9 @@ Important details:
 - it calls ``gitignore`` to merge the canonical .gitignore with the project's
   .gitignore;
 - it calls ``gitattributes`` to manage export-ignore rules in .gitattributes;
-- it refreshes packaged Git hooks that prefer a local ``grumphp.yml``
-  override and otherwise use a project-relative reference to the active
-  packaged DevTools ``grumphp.yml`` path resolved when sync installs them;
-- it calls ``skills`` so ``.agents/skills`` contains links to the packaged
-  skill set;
-- it calls ``agents`` so ``.agents/agents`` contains links to the packaged
-  project-agent set.
+- it copies a missing local ``grumphp.yml`` and refreshes hooks that prefer
+  local GrumPHP, otherwise the explicitly selected standalone PHAR. Temporary
+  runtime/cache paths are not stored in hooks;
 
 ``gitattributes``
 ----------------
@@ -394,7 +361,7 @@ Manages .gitattributes export-ignore rules for leaner Composer package archives.
 
 .. code-block:: bash
 
-   composer gitattributes
+   vendor/bin/dev-tools gitattributes
 
 Important details:
 
@@ -415,7 +382,7 @@ Merges and synchronizes .gitignore files.
 
 .. code-block:: bash
 
-   composer gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore
+   vendor/bin/dev-tools gitignore --source=/path/to/source/.gitignore --target=/path/to/target/.gitignore
 
 Important details:
 
@@ -434,7 +401,7 @@ Generates a LICENSE file from composer.json license information.
 
 .. code-block:: bash
 
-   composer license
+   vendor/bin/dev-tools license
 
 Important details:
 
@@ -453,7 +420,7 @@ Copies packaged or local resources into the consumer repository.
 
 .. code-block:: bash
 
-   composer copy-resource --source <path> --target <path> --overwrite
+   vendor/bin/dev-tools copy-resource --source <path> --target <path> --overwrite
 
 Important details:
 
@@ -470,7 +437,7 @@ Installs packaged Fast Forward Git hooks.
 
 .. code-block:: bash
 
-   composer git-hooks
+   vendor/bin/dev-tools git-hooks
 
 Important details:
 
@@ -489,7 +456,7 @@ Updates composer.json with Fast Forward dev-tools scripts and metadata.
 
 .. code-block:: bash
 
-   composer update-composer-json --file=composer.json
+   vendor/bin/dev-tools update-composer-json --file=composer.json
 
 Important details:
 
@@ -500,3 +467,11 @@ Important details:
 - if the target file does not exist, exits silently with code 0;
 - existing scripts with the same name are overwritten;
 - preserves consumer-owned GrumPHP settings.
+
+Normalization runtime
+---------------------
+
+Composer Normalize executes as a plugin from the isolated runtime root against
+the consumer's absolute manifest path with ``--no-update-lock``. The consumer
+does not need that plugin installed. An explicitly requested dependency upgrade
+may still update its Composer lockfile; normalization itself does not.

@@ -1,7 +1,8 @@
 Command Reference
 =================
 
-Detailed documentation for each dev-tools command.
+Examples use the Composer-installed executable. For standalone setup,
+substitute ``.dev-tools/bin/dev-tools``. See :doc:`../getting-started/installation`.
 
 .. toctree::
    :maxdepth: 1

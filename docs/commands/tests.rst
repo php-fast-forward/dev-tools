@@ -21,9 +21,9 @@ Usage
 
 .. code-block:: bash
 
-   composer tests
-   composer tests [path] [options]
-   composer dev-tools tests -- [path] [options]
+   vendor/bin/dev-tools tests
+   vendor/bin/dev-tools tests [path] [options]
+   vendor/bin/dev-tools tests [path] [options]
    vendor/bin/dev-tools tests [path] [options]
 
 Arguments
@@ -81,62 +81,62 @@ Run all tests:
 
 .. code-block:: bash
 
-   composer tests
+   vendor/bin/dev-tools tests
 
 Run tests in a specific directory:
 
 .. code-block:: bash
 
-   composer tests ./tests/unit
+   vendor/bin/dev-tools tests ./tests/unit
 
 Run with coverage report:
 
 .. code-block:: bash
 
-   composer tests --coverage=.dev-tools/coverage
+   vendor/bin/dev-tools tests --coverage=.dev-tools/coverage
 
 Run with concise coverage text output:
 
 .. code-block:: bash
 
-   composer tests --coverage=.dev-tools/coverage --coverage-summary
+   vendor/bin/dev-tools tests --coverage=.dev-tools/coverage --coverage-summary
 
 Run tests matching a pattern:
 
 .. code-block:: bash
 
-   composer tests -- --filter=EventTracerTest
+   vendor/bin/dev-tools tests --filter=EventTracerTest
 
 Run with minimum coverage enforcement:
 
 .. code-block:: bash
 
-   composer tests --min-coverage=80
+   vendor/bin/dev-tools tests --min-coverage=80
 
 Run with structured JSON output:
 
 .. code-block:: bash
 
-   composer tests --json
-   composer tests --pretty-json
+   vendor/bin/dev-tools tests --json
+   vendor/bin/dev-tools tests --pretty-json
 
 Run without cache:
 
 .. code-block:: bash
 
-   composer tests --no-cache
+   vendor/bin/dev-tools tests --no-cache
 
 Force cache on explicitly:
 
 .. code-block:: bash
 
-   composer tests --cache
+   vendor/bin/dev-tools tests --cache
 
 Run with PHPUnit progress output enabled:
 
 .. code-block:: bash
 
-   composer tests --progress
+   vendor/bin/dev-tools tests --progress
 
 Exit Codes
 ---------

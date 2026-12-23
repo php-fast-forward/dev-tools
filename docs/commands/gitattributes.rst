@@ -14,8 +14,8 @@ Usage
 
 .. code-block:: bash
 
-   composer gitattributes
-   composer dev-tools gitattributes
+   vendor/bin/dev-tools gitattributes
+   vendor/bin/dev-tools gitattributes
    vendor/bin/dev-tools gitattributes
 
 Options
@@ -44,7 +44,7 @@ Manage export-ignore rules:
 
 .. code-block:: bash
 
-   composer gitattributes
+   vendor/bin/dev-tools gitattributes
 
 Exit Codes
 ---------

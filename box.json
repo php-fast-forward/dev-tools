@@ -1,0 +1,25 @@
+{
+    "main": false,
+    "stub": "stub.php",
+    "output": "dist/dev-tools",
+    "directories": ["bin", "resources", "src", "vendor"],
+    "files": [
+        "LICENSE",
+        "composer.json",
+        "composer.lock",
+        ".editorconfig",
+        ".gitignore",
+        ".php-cs-fixer.dist.php",
+        "composer-dependency-analyser.php",
+        "ecs.php",
+        "grumphp.yml",
+        "phpunit.xml",
+        "rector.php"
+    ],
+    "dump-autoload": false,
+    "exclude-composer-files": false,
+    "check-requirements": false,
+    "compression": "GZ",
+    "algorithm": "SHA256",
+    "timestamp": "2020-01-01T00:00:00+00:00"
+}

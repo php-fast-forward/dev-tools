@@ -41,6 +41,7 @@ use Rector\CodeQuality\Rector\FuncCall\InlineIsAInstanceOfRector;
 use Rector\EarlyReturn\Rector\If_\ChangeIfElseValueAssignToEarlyReturnRector;
 use Rector\Config\RectorConfig as RectorConfigInterface;
 use Rector\Php54\Rector\Array_\LongArrayToShortArrayRector;
+
 use function Safe\getcwd;
 
 #[CoversClass(RectorConfig::class)]

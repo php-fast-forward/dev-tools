@@ -45,6 +45,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Style\SymfonyStyle;
+
 use function Safe\json_decode;
 
 #[UsesClass(ContainerFactory::class)]
@@ -130,6 +131,36 @@ final class UpdateComposerJsonCommandTest extends TestCase
      * @return void
      */
     #[Test]
+    public function managedScriptsWillSelectAnInstalledPharOrTheSourceCheckout(): void
+    {
+        $scripts = new ReflectionMethod($this->command, 'getScripts');
+
+        self::assertSame(
+            '@php vendor/bin/dev-tools',
+            $scripts->invoke($this->command, [
+                'require-dev' => [
+                    'fast-forward/dev-tools' => '2.4.1',
+                ],
+            ])['dev-tools'],
+        );
+        self::assertSame(
+            '@php bin/dev-tools',
+            $scripts->invoke($this->command, [
+                'name' => 'fast-forward/dev-tools',
+            ])['dev-tools'],
+        );
+        self::assertSame(
+            '@php .dev-tools/bin/dev-tools',
+            $scripts->invoke($this->command, [
+                'name' => 'example/package',
+            ])['dev-tools'],
+        );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function commandWillSetExpectedNameDescriptionAndHelp(): void
     {
         self::assertSame('dev-tools:sync:composer', $this->command->getName());
@@ -175,7 +206,7 @@ final class UpdateComposerJsonCommandTest extends TestCase
             Argument::that(static function (string $contents): bool {
                 $composerJson = json_decode($contents, true);
 
-                return 'dev-tools' === $composerJson['scripts']['dev-tools']
+                return '@php .dev-tools/bin/dev-tools' === $composerJson['scripts']['dev-tools']
                     && '@dev-tools --fix' === $composerJson['scripts']['dev-tools:fix']
                     && ! isset($composerJson['extra']['grumphp']['config-default-path']);
             }),

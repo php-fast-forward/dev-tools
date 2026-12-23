@@ -22,6 +22,7 @@ namespace FastForward\DevTools\Config;
 use FastForward\DevTools\Environment\Environment;
 use FastForward\DevTools\Environment\EnvironmentInterface;
 use FastForward\DevTools\Path\DevToolsPathResolver;
+use FastForward\DevTools\Path\WorkingProjectPathResolver;
 use ShipMonk\ComposerDependencyAnalyser\Config\Configuration;
 use ShipMonk\ComposerDependencyAnalyser\Config\ErrorType;
 
@@ -46,45 +47,6 @@ final class ComposerDependencyAnalyserConfig
     public const string ENV_SHOW_SHADOW_DEPENDENCIES = 'FAST_FORWARD_DEV_TOOLS_SHOW_SHADOW_DEPENDENCIES';
 
     /**
-     * Dependencies that are only required by the packaged DevTools distribution itself.
-     *
-     * These packages MUST only be ignored when the analyser runs against the
-     * DevTools repository, because consumer repositories do not inherit them as
-     * direct requirements automatically.
-     *
-     * @var array<int, string>
-     */
-    public const array DEFAULT_PACKAGED_UNUSED_DEPENDENCIES = [
-        'ergebnis/phpunit-agent-reporter',
-        'ergebnis/composer-normalize',
-        'fakerphp/faker',
-        'fast-forward/phpdoc-bootstrap-template',
-        'php-parallel-lint/php-parallel-lint',
-        'phpdocumentor/shim',
-        'phpmetrics/phpmetrics',
-        'phpro/grumphp-shim',
-        'pyrech/composer-changelogs',
-        'rector/swiss-knife',
-        'saggre/phpdocumentor-markdown',
-        'symfony/var-dumper',
-    ];
-
-    /**
-     * Production dependencies intentionally kept in require for the packaged toolchain.
-     *
-     * These dependencies are only exercised in test and development paths inside
-     * this repository, but they MUST remain available to the packaged DevTools
-     * runtime for consumer projects that choose to use those capabilities.
-     *
-     * @var array<int, string>
-     */
-    public const array DEFAULT_PACKAGED_PROD_ONLY_IN_DEV_DEPENDENCIES = [
-        'phpspec/prophecy',
-        'phpspec/prophecy-phpunit',
-        'symfony/var-exporter',
-    ];
-
-    /**
      * Creates the default Composer Dependency Analyser configuration.
      *
      * @param callable|null $customize optional callback to customize the configuration
@@ -103,7 +65,8 @@ final class ComposerDependencyAnalyserConfig
             self::applyIgnoresShadowDependencies($configuration);
         }
 
-        if (DevToolsPathResolver::isRepositoryCheckout()) {
+        if (DevToolsPathResolver::isRepositoryCheckout()
+            && DevToolsPathResolver::getPackagePath() === WorkingProjectPathResolver::getProjectPath()) {
             self::applyPackagedRepositoryIgnores($configuration);
         }
 
@@ -154,16 +117,8 @@ final class ComposerDependencyAnalyserConfig
      */
     public static function applyPackagedRepositoryIgnores(Configuration $configuration): Configuration
     {
-        $configuration->ignoreErrorsOnExtension('ext-pcntl', [ErrorType::SHADOW_DEPENDENCY]);
-        $configuration->ignoreErrorsOnPackages(
-            self::DEFAULT_PACKAGED_UNUSED_DEPENDENCIES,
-            [ErrorType::UNUSED_DEPENDENCY]
-        );
-        $configuration->ignoreErrorsOnPackages(
-            self::DEFAULT_PACKAGED_PROD_ONLY_IN_DEV_DEPENDENCIES,
-            [ErrorType::PROD_DEPENDENCY_ONLY_IN_DEV],
-        );
-        $configuration->ignoreErrorsOnPackage('composer/composer', [ErrorType::DEV_DEPENDENCY_IN_PROD]);
+        // The compiled PHAR uses zlib internally to read its compressed entries.
+        $configuration->ignoreErrorsOnExtension('ext-zlib', [ErrorType::UNUSED_DEPENDENCY]);
 
         return $configuration;
     }

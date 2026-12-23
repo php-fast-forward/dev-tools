@@ -25,10 +25,9 @@ The automation model separates shared implementations from consumer triggers:
 *   **Workflow action source checkout** inside the reusable workflows when they
     need local action implementations from ``.github/actions/``. The reusable
     workflow checks out the upstream ``php-fast-forward/dev-tools`` source into
-    a dedicated ``.dev-tools-actions`` workspace path. Jobs that use the shared
-    PHP bootstrap can then prefer the consumer-local ``vendor/bin/dev-tools``
-    when it exists and otherwise install a deterministic fallback runtime from
-    that workflow-source checkout.
+    a dedicated ``.dev-tools-actions`` workspace path. Jobs using shared PHP bootstrap select a verified DevTools PHAR for consumers.
+    DevTools itself executes its checked-out source binary. The action-source
+    checkout is not a consumer runtime dependency installation.
 
 Wrapper Workflows
 -----------------
@@ -42,19 +41,15 @@ Example of an inherited workflow:
 .. code-block:: yaml
 
     name: "Fast Forward Reports"
-    uses: php-fast-forward/dev-tools/.github/workflows/reports.yml@main
+    uses: php-fast-forward/dev-tools/.github/workflows/reports.yml@v2.0.0
     secrets: inherit
 
-This approach ensures that all libraries in the ecosystem benefit from infrastructure updates without requiring manual changes to every repository.
-
-DevTools-owned wrappers intentionally follow the reviewed ``@main`` workflow
-contract so centrally deployed fixes reach consumers. This is an explicit
-shared-infrastructure update policy, distinct from pinning third-party
-actions. A workflow SHA alone would not freeze the existing action-source
-checkout, which also follows DevTools ``main``; a fully immutable migration
-would need to version both surfaces together. The external Changelog caller
-instead selects its published ``@v0`` channel; its update contract is documented
-below.
+Consumer wrappers select the full DevTools release tag ``@v2.0.0`` and a
+compatible exact runtime version. Adopt those refs only after verifying the
+published tag, workflow contents and Packagist package. Upgrades are reviewed
+caller-ref and runtime-pin changes. Verify nested action-source checkout refs
+too: freezing a caller alone does not freeze a moving nested checkout. The
+external Changelog caller retains its independently selected ``@v0`` channel.
 
 The packaged wrappers currently include:
 
@@ -76,13 +71,21 @@ For the protected-branch-safe preview and publish model, see
 
 The standard reusable workflows support workflow-only consumers without a
 local ``fast-forward/dev-tools`` Composer dependency. The shared
-``setup-composer`` action prefers the
-consumer ``vendor/bin/dev-tools`` when it exists and otherwise exposes a
-``dev-tools`` wrapper backed by the checked-out ``.dev-tools-actions`` source.
+``setup-composer`` action selects the versioned PHAR and verifies its SHA-256
+digest. Consumer dependencies remain in their own Composer installation.
+The DevTools producer uses checked-out source.
+
+The packaged callers use an exact release in ``dev-tools-version`` and read
+``dev-tools-sha256`` from the consumer repository variable
+``DEV_TOOLS_SHA256``. Set that variable to the trusted digest of
+``dist/dev-tools`` from the selected qualified release before enabling a
+caller. Keep the workflow ref, executable version and digest in agreement.
+Custom callers using these reusables must supply both inputs.
 
 For Pages configured to use GitHub Actions, the optional
-``reports-native.yml`` workflow requires consumer-local DevTools and a template
-version of at least 2.1.0. Follow the `native Pages operator guide
+``reports-native.yml`` workflow has its own adoption contract, including a
+template version of at least 2.1.0. Review its current runtime requirements
+separately when migrating an existing caller. Follow the `native Pages operator guide
 <https://github.com/php-fast-forward/dev-tools/blob/main/resources/github-actions-optional/reports-native.md>`_
 before adopting it. The legacy ``reports.yml`` workflow remains unchanged.
 
@@ -238,7 +241,7 @@ Migration from the pointer-based workflows requires updating the consumer's
 ``wiki.yml`` and removing its automatic maintenance triggers. The packaged
 ``wiki-maintenance.yml`` is now a manual-only compatibility stub. Normal sync
 preserves existing files: replace the wrappers explicitly or review
-``composer dev-tools:sync --overwrite``. Sync does not delete files missing
+``vendor/bin/dev-tools dev-tools:sync --overwrite``. Sync does not delete files missing
 from its packaged source directory.
 
 Remove only the ``.github/wiki`` gitlink and its matching ``.gitmodules``
@@ -276,17 +279,14 @@ The repository and packaged consumer callers delegate to
 The repository's ``changelog.yml`` is an event-driven caller, with no
 ``workflow_call`` interface.
 This explicitly selected channel tracks published 0.x releases, including
-potentially breaking minor updates. Local CPX examples select the latest
-published CLI without a version constraint. Inspect its help, resolve the
-workflow channel and review compatibility when performing release operations.
+potentially breaking minor updates. Resolve the channel and verify the exact
+local Changelog release when performing release operations.
 The external workflow owns fragment checks, feedback, Dependabot notes,
 managed version PRs and optional publication.
 
 The caller handles ``pull_request`` and ``pull_request_target`` lifecycle
 events, pushes to ``main`` and manual dispatch. Untrusted PR checks run without
-write credentials; privileged jobs read their trusted base. The selected Linux
-runner needs Docker, Bash and Git. It does not install the consumer Composer
-dependencies or require the consumer to run PHP 8.5.
+write credentials; privileged jobs read their trusted base. The external workflow runs with its own tooling on the selected Linux runner.
 
 Both callers use the official README YAML with the owner-approved
 ``name: Fast Forward Changelog``, ``publish: true`` and ``version-pr-title`` overrides and one ``changelog``

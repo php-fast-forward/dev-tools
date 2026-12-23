@@ -27,12 +27,12 @@ Useful Examples
 
 .. code-block:: bash
 
-   composer tests
-   composer tests -- --filter=PluginTest
-   composer tests --coverage=.dev-tools/coverage
-   composer tests --no-cache --bootstrap=tests/bootstrap.php
-   composer tests --json
-   composer tests --pretty-json
+   vendor/bin/dev-tools tests
+   vendor/bin/dev-tools tests --filter=PluginTest
+   vendor/bin/dev-tools tests --coverage=.dev-tools/coverage
+   vendor/bin/dev-tools tests --no-cache --bootstrap=tests/bootstrap.php
+   vendor/bin/dev-tools tests --json
+   vendor/bin/dev-tools tests --pretty-json
 
 Coverage Outputs
 ----------------

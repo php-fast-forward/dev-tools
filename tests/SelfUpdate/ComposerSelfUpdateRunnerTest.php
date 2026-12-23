@@ -78,7 +78,7 @@ final class ComposerSelfUpdateRunnerTest extends TestCase
      * @return void
      */
     #[Test]
-    public function updateWillRunProjectComposerUpdate(): void
+    public function updateWillRunCpxUpdate(): void
     {
         $this->processBuilder->build('composer update')
             ->willReturn($this->process->reveal());
