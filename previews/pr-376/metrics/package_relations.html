@@ -49,7 +49,7 @@
 <div class="page">
     <div class="content content-first">
         <div class="report-details">
-            Created at 2026-12-22 14:17:44        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
+            Created at 2026-12-23 22:11:19        , with PHPMetrics 2.12.0 (<a href="https://twitter.com/Halleck45">Jean-François Lépine</a>).
         </div>
 
         
@@ -93,7 +93,7 @@
                             <path d="M0 0h24v24H0z" fill="none">
                             <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z">
                         </svg>
-                        Violations (110)
+                        Violations (116)
                     </a>
                 </li>
                                     <li>
@@ -610,7 +610,9 @@
         "size": 3000,
         "relations": [
             "PHPUnit\\Framework",
-            "FastForward\\DevTools\\GitAttributes"
+            "FastForward\\DevTools\\GitAttributes",
+            "Symfony\\Component\\Filesystem",
+            "Symfony\\Component\\Process"
         ]
     },
     {
@@ -803,6 +805,8 @@
             "Symfony\\Component\\Console\\Input",
             "Symfony\\Component\\Console\\Output",
             "FastForward\\DevTools\\Path",
+            "FastForward\\DevTools\\Filesystem",
+            "FastForward\\DevTools\\SelfUpdate",
             "FastForward\\DevTools\\Console",
             "global"
         ]
@@ -811,6 +815,27 @@
         "name": "Symfony\\Component\\Console\\Input",
         "size": 3000,
         "relations": []
+    },
+    {
+        "name": "FastForward\\DevTools\\Filesystem",
+        "size": 3000,
+        "relations": [
+            "Symfony\\Component\\Filesystem",
+            "Symfony\\Component\\Finder"
+        ]
+    },
+    {
+        "name": "FastForward\\DevTools\\SelfUpdate",
+        "size": 3000,
+        "relations": [
+            "global",
+            "Symfony\\Component\\Console\\Output",
+            "FastForward\\DevTools\\Environment",
+            "FastForward\\DevTools\\Path",
+            "Symfony\\Component\\Filesystem",
+            "FastForward\\DevTools\\Process",
+            "Composer"
+        ]
     },
     {
         "name": "FastForward\\DevTools\\Console",
@@ -876,8 +901,12 @@
             "Symfony\\Component\\Yaml",
             "FastForward\\DevTools\\GitHooks",
             "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Filesystem\\Exception",
+            "FastForward\\DevTools\\Filesystem",
+            "Symfony\\Component\\Config",
+            "SebastianBergmann\\Diff\\Output",
+            "SebastianBergmann\\Diff",
             "Symfony\\Component\\Console\\Tester",
+            "Symfony\\Component\\Filesystem\\Exception",
             "FastForward\\DevTools\\Composer\\Json\\Schema",
             "Twig\\Loader",
             "Twig"
@@ -934,12 +963,17 @@
         "relations": []
     },
     {
-        "name": "Symfony\\Component\\Filesystem\\Exception",
+        "name": "Symfony\\Component\\Config",
         "size": 3000,
         "relations": []
     },
     {
         "name": "Symfony\\Component\\Console\\Tester",
+        "size": 3000,
+        "relations": []
+    },
+    {
+        "name": "Symfony\\Component\\Filesystem\\Exception",
         "size": 3000,
         "relations": []
     },
@@ -1068,19 +1102,6 @@
         ]
     },
     {
-        "name": "FastForward\\DevTools\\SelfUpdate",
-        "size": 3000,
-        "relations": [
-            "global",
-            "Symfony\\Component\\Console\\Output",
-            "FastForward\\DevTools\\Environment",
-            "FastForward\\DevTools\\Path",
-            "Symfony\\Component\\Filesystem",
-            "FastForward\\DevTools\\Process",
-            "Composer"
-        ]
-    },
-    {
         "name": "FastForward\\DevTools\\Tests\\GitHooks",
         "size": 3000,
         "relations": [
@@ -1098,14 +1119,6 @@
             "Symfony\\Component\\Filesystem",
             "FastForward\\DevTools\\Filesystem",
             "FastForward\\DevTools\\Project"
-        ]
-    },
-    {
-        "name": "FastForward\\DevTools\\Filesystem",
-        "size": 3000,
-        "relations": [
-            "Symfony\\Component\\Filesystem",
-            "Symfony\\Component\\Finder"
         ]
     },
     {
@@ -1236,11 +1249,6 @@
     },
     {
         "name": "DI",
-        "size": 3000,
-        "relations": []
-    },
-    {
-        "name": "Symfony\\Component\\Config",
         "size": 3000,
         "relations": []
     },

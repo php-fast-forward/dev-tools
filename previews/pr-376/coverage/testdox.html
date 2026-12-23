@@ -91,6 +91,11 @@
         <ul>
             <li class="success">Notify will enable bypass finals</li>
         </ul>
+        <h2>Caller Permissions (FastForward\DevTools\Tests\GitHubActions\CallerPermissions)</h2>
+        <ul>
+            <li class="success">Packaged caller will match reusable permissions with data set #0</li>
+            <li class="success">Packaged caller will match reusable permissions with data set #1</li>
+        </ul>
         <h2>Candidate Provider (FastForward\DevTools\Tests\GitAttributes\CandidateProvider)</h2>
         <ul>
             <li class="success">Folders will return non empty array</li>
@@ -352,6 +357,14 @@
             <li class="success">Is self update command will reject other commands</li>
             <li class="success">Run auto update when requested will update global installation when current binary is global</li>
             <li class="success">Configure workspace directory will expose workspace directory to managed workspace</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;long&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;long equals&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;short&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;short attached&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;unset&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;short with working directory&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;attached with short working directory&quot;</li>
+            <li class="success">Do run with argv will configure workspace before loading artifact command with data set &quot;short with pretty JSON&quot;</li>
         </ul>
         <h2>Dev Tools Command Loader (FastForward\DevTools\Tests\Console\CommandLoader\DevToolsCommandLoader)</h2>
         <ul>
@@ -451,6 +464,7 @@
             <li class="success">Filter will remove configured paths even with slash variants</li>
             <li class="success">Filter will preserve original candidate order</li>
             <li class="success">Filter will keep nested candidates when parent path is configured</li>
+            <li class="success">Filter will remove ancestors of nested kept files</li>
         </ul>
         <h2>Extension (FastForward\DevTools\Tests\Php\Extension)</h2>
         <ul>
@@ -576,6 +590,19 @@
             <li class="success">Execute will return failure in check mode when hook would change</li>
             <li class="success">Execute will skip replacing hook when interactive confirmation is declined</li>
             <li class="success">Execute will remove drifted hook before replacing it</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;nonexecutable check&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;nonexecutable dry run&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;nonexecutable sync&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;nonexecutable no overwrite&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;executable check&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;executable dry run&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;executable sync&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;changed content check&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;changed content dry run&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;user content no overwrite&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;symlink check&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;symlink dry run&quot;</li>
+            <li class="success">Execute will detect and repair only regular hook mode drift with data set &quot;symlink sync&quot;</li>
             <li class="success">Execute will report install failure when replacement still cannot be written</li>
             <li class="success">Execute will not install missing hooks in preview modes with data set #0</li>
             <li class="success">Execute will not install missing hooks in preview modes with data set #1</li>
@@ -666,6 +693,8 @@
             <li class="success">Merge keeps attribute overrides for explicitly kept paths</li>
             <li class="success">Merge does not conflate root anchored and unanchored globs</li>
             <li class="success">Merge ignores blank generated and keep entries</li>
+            <li class="success">Merge will remove ancestor exclusions and preserve other rules</li>
+            <li class="success">Merged rules will keep nested file in real git archive</li>
         </ul>
         <h2>Merger (FastForward\DevTools\Tests\GitIgnore\Merger)</h2>
         <ul>
@@ -741,6 +770,17 @@
             <li class="success">Deployment check will verify every configured path</li>
             <li class="success">Deployment checks will share one budget across paths</li>
             <li class="success">Final transfer will be limited to the remaining budget</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;build completes after the old retry limit&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;earlier attempt of the same run&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;earlier run of the same commit&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;superseding build eventually includes this preview&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;publication never completes&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;old publication remains served&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;publication responds with server errors&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;publication transport fails&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;invalid publication response&quot;</li>
+            <li class="success">Deployment check will await the current publication with data set &quot;published revision has a missing index&quot;</li>
+            <li class="success">Deployment check will reject an invalid publication revision</li>
         </ul>
         <h2>Pending Test Status Workflow (FastForward\DevTools\Tests\GitHubActions\PendingTestStatusWorkflow)</h2>
         <ul>
@@ -797,6 +837,14 @@ TOKEN_MARKER&quot;</li>
         <ul>
             <li class="success">Add will not enable pty for queued processes</li>
             <li class="success">Run with empty queue returns success</li>
+            <li class="success">Run without output preserves queue status with data set &quot;empty queue with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;empty queue with null output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking success with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking success with null output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking failure with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;blocking failure with null output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;detached process with default output&quot;</li>
+            <li class="success">Run without output preserves queue status with data set &quot;detached process with null output&quot;</li>
             <li class="success">Run with successful blocking process returns success</li>
             <li class="success">Run configures blocking process environment before execution</li>
             <li class="success">Run wraps blocking process output in local section</li>
@@ -881,7 +929,9 @@ TOKEN_MARKER&quot;</li>
         <ul>
             <li class="success">Native reports will resolve one selected template for version and asset verification</li>
             <li class="success">Consumer wrappers will pin workflow and runtime to the same release</li>
+            <li class="success">Reports will retain the publisher revision when verification is rerun</li>
             <li class="success">Reports workflow will detect generated report surfaces</li>
+            <li class="success">All pages writers will wait for the same branch</li>
             <li class="success">Reports workflow will only verify generated artifacts</li>
             <li class="success">Reports workflow will only comment and summarize generated artifacts</li>
             <li class="success">Reports workflow will upload fork reports and publish same repository previews</li>
@@ -1005,6 +1055,10 @@ TOKEN_MARKER&quot;</li>
         <h2>Tests Command (FastForward\DevTools\Tests\Console\Command\TestsCommand)</h2>
         <ul>
             <li class="success">Execute will run php unit process with config file</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;coverage&quot;</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;minimum coverage&quot;</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;reports&quot;</li>
+            <li class="success">Execute with mixed autoload mappings will cover each directory once with data set &quot;reports with minimum coverage&quot;</li>
             <li class="success">Execute with no cache will disable php unit result cache</li>
             <li class="success">Execute will disable php unit progress when json is requested</li>
             <li class="success">Execute will capture structured php unit summary when agent environment is detected</li>
@@ -1067,6 +1121,13 @@ TOKEN_MARKER&quot;</li>
             <li class="success">Execute will treat equivalent default wiki targets as default with data set #1</li>
             <li class="success">Execute will generate when custom wiki target does not exist</li>
             <li class="success">Execute will skip when no api directories are detected</li>
+            <li class="success">Execute with init will add wiki remote with data set #0</li>
+            <li class="success">Execute with init will add wiki remote with data set #1</li>
+            <li class="success">Execute with init will add wiki remote with data set #2</li>
+            <li class="success">Execute with init will add wiki remote with data set #3</li>
+            <li class="success">Execute with init will add wiki remote with data set #4</li>
+            <li class="success">Execute with init will add wiki remote with data set #5</li>
+            <li class="success">Execute with init will add wiki remote with data set #6</li>
             <li class="success">Execute with init will skip existing wiki submodule</li>
         </ul>
         <h2>Wiki Workflows (FastForward\DevTools\Tests\GitHubActions\WikiWorkflows)</h2>
