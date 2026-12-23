@@ -4466,6 +4466,11 @@ Search.appendIndex(
             "summary": "Stores\u0020detached\u0020processes\u0020that\u0020have\u0020already\u0020been\u0020started\u0020and\u0020whose\u0020output\nSHALL\u0020be\u0020emitted\u0020only\u0020after\u0020blocking\u0020processes\u0020finish.",
             "url": "classes/FastForward-DevTools-Process-ProcessQueue.html#property_runningDetachedProcesses"
         },                {
+            "fqsen": "\\FastForward\\DevTools\\Process\\ProcessQueue\u003A\u003A\u0024detachedStatusCode",
+            "name": "detachedStatusCode",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Process-ProcessQueue.html#property_detachedStatusCode"
+        },                {
             "fqsen": "\\FastForward\\DevTools\\Process\\ProcessQueue\u003A\u003A\u0024githubActionOutput",
             "name": "githubActionOutput",
             "summary": "",

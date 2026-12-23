@@ -3212,7 +3212,7 @@
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">54</span>
+    <span class="badge text-bg-light border">50</span>
 
     </aside>
         </div>
@@ -3237,12 +3237,8 @@ optional failure suppression.</p>
                         <p>Regular processes are executed in the order they were added and block the
 queue until completion. Detached processes are started in the order they were
 added but do not block subsequent entries.</p>
-<p>A detached process that starts successfully is considered dispatched. Because
-this implementation does not wait for detached processes to finish during <code class="prettyprint">run()</code>,
-their eventual runtime exit status cannot be incorporated into the final queue
-result. However, a detached process that cannot be started at all is treated
-as a startup failure and MAY affect the final status code unless its failure
-is explicitly configured to be ignored.</p>
+<p>The queue waits for detached processes before returning. Their startup and
+runtime failures affect the result unless explicitly ignored.</p>
 <p>Buffered detached output is flushed only after the blocking portion of the
 queue has finished, which keeps later process output from interleaving with
 currently running blocking commands.</p>
@@ -3315,6 +3311,22 @@ currently running blocking commands.</p>
 
     <span class="text-body-secondary small text-end">
                         &nbsp;: <abbr title="\ReflectionProperty">ReflectionProperty</abbr>|null            </span>
+</div>
+                        </div>
+                                            <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+    <div class="flex-grow-1">
+        <a
+            class="text-decoration-none fw-semibold text-primary"
+            href="classes/FastForward-DevTools-Process-ProcessQueue.html#property_detachedStatusCode"
+        >
+            $detachedStatusCode
+        </a>
+
+            </div>
+
+    <span class="text-body-secondary small text-end">
+                        &nbsp;: int            </span>
 </div>
                         </div>
                                             <div class="list-group-item">
@@ -3417,7 +3429,7 @@ SHALL be emitted only after blocking processes finish.
             </div>
 
     <span class="text-body-secondary small text-end">
-                        &nbsp;: array&lt;int, <abbr title="object{process: \Symfony\Component\Process\Process, label: string, standardOutput: string, errorOutput: string}">Process, label: string, standardOutput: string, errorOutput: string}</abbr>&gt;            </span>
+                        &nbsp;: array&lt;int, <abbr title="object{process: \Symfony\Component\Process\Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}">Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}</abbr>&gt;            </span>
 </div>
                         </div>
                                     </div>
@@ -3799,7 +3811,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">56</span>
+    <span class="badge text-bg-light border">52</span>
 
     </aside>
     
@@ -3824,6 +3836,79 @@ SHALL be emitted only after blocking processes finish.
             <span class="text-body-secondary">=</span>
         <span class="text-success-emphasis">
             null
+        </span>
+    </code>
+    </div>
+
+    
+
+    
+
+    
+
+        
+        
+</article>                            <article class="border rounded-4 p-4 bg-body shadow-sm">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+        <div>
+            <h4 class="h5 mb-2" id="property_detachedStatusCode">
+                <span class="text-primary">$detachedStatusCode</span>
+                <a
+    href="classes/FastForward-DevTools-Process-ProcessQueue.html#property_detachedStatusCode"
+    class="ms-2 text-decoration-none text-body-secondary"
+    aria-label="Permalink"
+    title="Permalink"
+>
+    <i class="fas fa-link small"></i>
+</a>
+            </h4>
+
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border text-dark">Private</span>
+
+                
+                
+                
+                
+                            </div>
+        </div>
+    </div>
+
+    <aside class="d-flex flex-wrap align-items-center gap-2 mb-4 text-body-secondary small">
+    <i class="fas fa-map-marker-alt text-danger"></i>
+
+    <span>Defined in</span>
+
+    <abbr title="src/Process/ProcessQueue.php" class="text-decoration-none mb-0">
+        <a href="files/src-process-processqueue.html"><abbr title="src/Process/ProcessQueue.php">ProcessQueue.php</abbr></a>
+    </abbr>
+
+    <span class="text-body-tertiary">:</span>
+
+    <span class="badge text-bg-light border">69</span>
+
+    </aside>
+    
+    
+
+    <div class="mt-4">
+        <code class="d-inline-flex flex-wrap align-items-center gap-2 px-3 py-2 rounded-3 bg-body-tertiary border">
+            <span class="badge text-bg-light border text-dark">
+            private
+        </span>
+    
+    
+    <span class="text-info-emphasis">
+        int
+    </span>
+
+    <span class="text-primary fw-semibold">
+        $detachedStatusCode
+    </span>
+
+            <span class="text-body-secondary">=</span>
+        <span class="text-success-emphasis">
+            self::SUCCESS
         </span>
     </code>
     </div>
@@ -3873,7 +3958,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">63</span>
+    <span class="badge text-bg-light border">59</span>
 
     </aside>
         <div class="mb-4">
@@ -3950,7 +4035,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">82</span>
+    <span class="badge text-bg-light border">80</span>
 
     </aside>
     
@@ -4020,7 +4105,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">81</span>
+    <span class="badge text-bg-light border">79</span>
 
     </aside>
     
@@ -4090,7 +4175,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">80</span>
+    <span class="badge text-bg-light border">78</span>
 
     </aside>
     
@@ -4160,7 +4245,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">83</span>
+    <span class="badge text-bg-light border">81</span>
 
     </aside>
     
@@ -4229,7 +4314,7 @@ SHALL be emitted only after blocking processes finish.
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">71</span>
+    <span class="badge text-bg-light border">67</span>
 
     </aside>
         <div class="mb-4">
@@ -4247,7 +4332,7 @@ SHALL be emitted only after blocking processes finish.</p>
     
     
     <span class="text-info-emphasis">
-        array&lt;int, <abbr title="object{process: \Symfony\Component\Process\Process, label: string, standardOutput: string, errorOutput: string}">Process, label: string, standardOutput: string, errorOutput: string}</abbr>&gt;
+        array&lt;int, <abbr title="object{process: \Symfony\Component\Process\Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}">Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}</abbr>&gt;
     </span>
 
     <span class="text-primary fw-semibold">
@@ -4330,7 +4415,7 @@ SHALL be emitted only after blocking processes finish.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">79</span>
+    <span class="badge text-bg-light border">77</span>
 
     </aside>
     
@@ -4522,7 +4607,7 @@ SHALL be emitted only after blocking processes finish.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">94</span>
+    <span class="badge text-bg-light border">92</span>
 
     </aside>
         <div class="mb-4">
@@ -4739,7 +4824,7 @@ SHALL be emitted only after blocking processes finish.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">121</span>
+    <span class="badge text-bg-light border">116</span>
 
     </aside>
         <div class="mb-4">
@@ -4773,11 +4858,8 @@ SHALL be emitted only after blocking processes finish.</p>
                     </div>
 
                     <div>
-                        <p>The returned status code represents the first non-zero exit code observed
-among non-ignored blocking processes, or among non-ignored detached
-processes that fail to start. Detached processes that start successfully
-are not awaited iteratively inside run() and therefore do not contribute
-their eventual runtime exit code to the returned result.</p>
+                        <p>Returns the first non-ignored failure observed during execution or
+while flushing detached output.</p>
 
                     </div>
                 </div>
@@ -4903,7 +4985,7 @@ their eventual runtime exit code to the returned result.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">170</span>
+    <span class="badge text-bg-light border">166</span>
 
     </aside>
         <div class="mb-4">
@@ -5014,7 +5096,7 @@ their eventual runtime exit code to the returned result.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">292</span>
+    <span class="badge text-bg-light border">294</span>
 
     </aside>
         <div class="mb-4">
@@ -5030,7 +5112,7 @@ their eventual runtime exit code to the returned result.</p>
     
     
     
-    <span class="text-primary fw-semibold">createBufferedOutputCallback</span><span class="text-body-secondary">(</span><span><span class="text-info-emphasis"><abbr title="object{process: \Symfony\Component\Process\Process, label: string, standardOutput: string, errorOutput: string}">Process, label: string, standardOutput: string, errorOutput: string}</abbr>&nbsp;
+    <span class="text-primary fw-semibold">createBufferedOutputCallback</span><span class="text-body-secondary">(</span><span><span class="text-info-emphasis"><abbr title="object{process: \Symfony\Component\Process\Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}">Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}</abbr>&nbsp;
                 </span><span class="text-primary">$entry</span></span><span class="text-body-secondary">)</span><span class="text-body-secondary"> : </span><span class="text-info-emphasis">callable(string, string): void</span></code>
     </div>
 
@@ -5055,7 +5137,7 @@ their eventual runtime exit code to the returned result.</p>
                             <span class="text-body-secondary">:</span>
 
                             <span class="badge text-bg-light border text-dark">
-                                <abbr title="object{process: \Symfony\Component\Process\Process, label: string, standardOutput: string, errorOutput: string}">Process, label: string, standardOutput: string, errorOutput: string}</abbr>
+                                <abbr title="object{process: \Symfony\Component\Process\Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}">Process, ignoreFailure: bool, label: string, standardOutput: string, errorOutput: string}</abbr>
                             </span>
 
                                                     </div>
@@ -5127,7 +5209,7 @@ their eventual runtime exit code to the returned result.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">268</span>
+    <span class="badge text-bg-light border">270</span>
 
     </aside>
         <div class="mb-4">
@@ -5270,7 +5352,7 @@ emits them.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">312</span>
+    <span class="badge text-bg-light border">314</span>
 
     </aside>
         <div class="mb-4">
@@ -5413,7 +5495,7 @@ emits them.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">435</span>
+    <span class="badge text-bg-light border">441</span>
 
     </aside>
         <div class="mb-4">
@@ -5556,7 +5638,7 @@ emits them.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">457</span>
+    <span class="badge text-bg-light border">463</span>
 
     </aside>
         <div class="mb-4">
@@ -5699,7 +5781,7 @@ shell-escaped output returned by <code class="prettyprint">Process::getCommandLi
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">419</span>
+    <span class="badge text-bg-light border">425</span>
 
     </aside>
         <div class="mb-4">
@@ -5878,7 +5960,7 @@ shell-escaped output returned by <code class="prettyprint">Process::getCommandLi
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">225</span>
+    <span class="badge text-bg-light border">227</span>
 
     </aside>
         <div class="mb-4">
@@ -6055,7 +6137,7 @@ normalized to a non-zero exit code.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">387</span>
+    <span class="badge text-bg-light border">393</span>
 
     </aside>
         <div class="mb-4">
@@ -6301,7 +6383,7 @@ and JSON buffers should remain free of extra presentation chrome.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">246</span>
+    <span class="badge text-bg-light border">248</span>
 
     </aside>
         <div class="mb-4">
@@ -6511,7 +6593,7 @@ and JSON buffers should remain free of extra presentation chrome.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">405</span>
+    <span class="badge text-bg-light border">411</span>
 
     </aside>
         <div class="mb-4">
@@ -6654,7 +6736,7 @@ and JSON buffers should remain free of extra presentation chrome.</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">196</span>
+    <span class="badge text-bg-light border">193</span>
 
     </aside>
         <div class="mb-4">
@@ -6674,7 +6756,9 @@ and JSON buffers should remain free of extra presentation chrome.</p>
                 </span><span class="text-primary">$process</span></span><span><span class="text-body-secondary">, </span><span class="text-info-emphasis"><abbr title="\Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr>&nbsp;
                 </span><span class="text-primary">$output</span></span><span><span class="text-body-secondary">, </span><span class="text-info-emphasis">
                     string&nbsp;
-                </span><span class="text-primary">$label</span></span><span class="text-body-secondary">)</span><span class="text-body-secondary"> : </span><span class="text-info-emphasis">int</span></code>
+                </span><span class="text-primary">$label</span></span><span><span class="text-body-secondary">, </span><span class="text-info-emphasis">
+                    bool&nbsp;
+                </span><span class="text-primary">$ignoreFailure</span></span><span class="text-body-secondary">)</span><span class="text-body-secondary"> : </span><span class="text-info-emphasis">int</span></code>
     </div>
 
     <div class="mt-3 d-flex flex-wrap gap-2">
@@ -6802,6 +6886,38 @@ sequence completes without throwing an exception.</p>
                         </div>
                     </div>
                 </div>
+                            <div class="card border-0 bg-body-tertiary shadow-sm">
+                    <div class="card-body p-3">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <code class="text-primary fw-semibold mb-0">$ignoreFailure</code>
+
+                            <span class="text-body-secondary">:</span>
+
+                            <span class="badge text-bg-light border text-dark">
+                                bool
+                            </span>
+
+                                                    </div>
+
+                        <div>
+                            
+    <section class="mt-2">
+                    <div>
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="fas fa-align-left text-primary"></i>
+                    <h3 class="h6 text-uppercase text-body-secondary fw-semibold mb-0">Description</h3>
+                </div>
+
+                <div>
+                    <p>whether to ignore the final exit status</p>
+
+                </div>
+            </div>
+            </section>
+
+                        </div>
+                    </div>
+                </div>
                     </div>
     </section>
 
@@ -6881,7 +6997,7 @@ value when startup fails</p>
 
     <span class="text-body-tertiary">:</span>
 
-    <span class="badge text-bg-light border">354</span>
+    <span class="badge text-bg-light border">360</span>
 
     </aside>
         <div class="mb-4">
@@ -7186,6 +7302,12 @@ value when startup fails</p>
                                 href="classes/FastForward-DevTools-Process-ProcessQueue.html#property_commandLineProperty"
                             >
                                 <span class="text-truncate">$commandLineProperty</span>
+                                                            </a>
+                                                    <a
+                                class="list-group-item list-group-item-action px-0 py-2 border-0 bg-transparent d-flex align-items-center justify-content-between gap-2"
+                                href="classes/FastForward-DevTools-Process-ProcessQueue.html#property_detachedStatusCode"
+                            >
+                                <span class="text-truncate">$detachedStatusCode</span>
                                                             </a>
                                                     <a
                                 class="list-group-item list-group-item-action px-0 py-2 border-0 bg-transparent d-flex align-items-center justify-content-between gap-2"
