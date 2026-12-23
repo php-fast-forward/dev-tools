@@ -280,7 +280,9 @@ final class PagesDeploymentActionTest extends TestCase
             file_put_contents($directory . '/calls', '');
             file_put_contents($directory . '/publication-count', '0');
             $script = __DIR__ . '/../../.github/actions/github-pages/verify-deployment/run.sh';
-            $command = 'sleep() { SECONDS=$((SECONDS + $1)); }; source ' . escapeshellarg($script);
+            $command = 'unset SECONDS; SECONDS=0; sleep() { SECONDS=$((SECONDS + $1)); }; source ' . escapeshellarg(
+                $script
+            );
             $process = proc_open(
                 'bash -c ' . escapeshellarg($command),
                 [['pipe', 'r'], ['pipe', 'w'], ['redirect', 1]],
