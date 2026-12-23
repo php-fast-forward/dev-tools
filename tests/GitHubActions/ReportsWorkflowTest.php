@@ -31,28 +31,6 @@ final class ReportsWorkflowTest extends TestCase
      * @return void
      */
     #[Test]
-    public function allPagesWritersWillWaitForTheSameBranch(): void
-    {
-        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
-
-        self::assertStringEndsWith("|| 'reports-pages' }}", $workflow['concurrency']['group']);
-
-        foreach (['reports', 'cleanup_preview', 'cleanup_orphaned_previews'] as $job) {
-            self::assertSame(
-                [
-                    'group' => 'reports-pages-writer',
-                    'queue' => 'max',
-                ],
-                $workflow['jobs'][$job]['concurrency'] ?? null,
-                $job,
-            );
-        }
-    }
-
-    /**
-     * @return void
-     */
-    #[Test]
     public function reportsWorkflowWillDetectGeneratedReportSurfaces(): void
     {
         $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
@@ -79,6 +57,28 @@ final class ReportsWorkflowTest extends TestCase
             '${{ steps.detect_reports.outputs.any_generated }}',
             $workflow['jobs']['reports']['outputs']['any_generated'] ?? null,
         );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function allPagesWritersWillWaitForTheSameBranch(): void
+    {
+        $workflow = Yaml::parseFile(__DIR__ . '/../../.github/workflows/reports.yml');
+
+        self::assertStringEndsWith("|| 'reports-pages' }}", $workflow['concurrency']['group']);
+
+        foreach (['reports', 'cleanup_preview', 'cleanup_orphaned_previews'] as $job) {
+            self::assertSame(
+                [
+                    'group' => 'reports-pages-writer',
+                    'queue' => 'max',
+                ],
+                $workflow['jobs'][$job]['concurrency'] ?? null,
+                $job,
+            );
+        }
     }
 
     /**
