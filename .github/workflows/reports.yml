@@ -361,7 +361,7 @@ jobs:
 
             - name: Comment preview URLs on pull request
               if: steps.build_comment.outputs.has_links == 'true'
-              uses: marocchino/sticky-pull-request-comment@v3
+              uses: marocchino/sticky-pull-request-comment@v4
               with:
                 header: pr-preview
                 message: ${{ steps.build_comment.outputs.message }}
