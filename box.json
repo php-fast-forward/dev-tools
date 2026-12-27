@@ -14,7 +14,8 @@
         "ecs.php",
         "grumphp.yml",
         "phpunit.xml",
-        "rector.php"
+        "rector.php",
+        "resources/docblock/.docheader"
     ],
     "dump-autoload": false,
     "exclude-composer-files": false,

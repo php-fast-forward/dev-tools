@@ -21,6 +21,10 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPromotedPropertyRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use FastForward\DevTools\Config\RectorConfig;
 
+if (! class_exists(RectorConfig::class)) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 return RectorConfig::configure(static function (Rector\Config\RectorConfig $rectorConfig): void {
     // Keep the legacy classifier constructor contract retained by the Git rule precedence fix.
     $rectorConfig->skip([

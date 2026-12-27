@@ -14,6 +14,9 @@ cp "$source_root/composer.json" "$fixture/package/composer.json"
 cd "$fixture/consumer"
 cat > composer.json <<'JSON'
 {
+  "name": "fixture/consumer",
+  "require": {"php": "^8.3"},
+  "autoload": {"psr-4": {"Example\\": "src/"}},
   "repositories": [
     {"type": "path", "url": "../package", "options": {"symlink": false, "versions": {"fast-forward/dev-tools": "2.0.0"}}},
     {"packagist.org": false}
@@ -62,6 +65,28 @@ for launcher in "$fixture/extracted/bin/dev-tools" "$fixture"/extracted/vendor/b
 done
 "$fixture/extracted/vendor/bin/rector" --version
 "$fixture/extracted/vendor/bin/phpdoc" --version
+cmp "$source_root/resources/docblock/.docheader" "$fixture/extracted/resources/docblock/.docheader"
+
+mkdir src
+printf '<?php\n\ndeclare(strict_types=1);\n\nnamespace Example;\n\nfinal class Demo\n{\n}\n' > src/Demo.php
+git init --quiet
+git add src/Demo.php
+cp "$fixture/extracted/grumphp.yml" grumphp.yml
+# Git rejects an inherited key whose empty value is dropped by a subprocess.
+config_count="${GIT_CONFIG_COUNT:-0}"
+env "GIT_CONFIG_COUNT=$((config_count + 1))" "GIT_CONFIG_KEY_$config_count=devtools.fixture" \
+    "GIT_CONFIG_VALUE_$config_count=" vendor/bin/dev-tools hook:grumphp run --tasks=phplint
+php .dev-tools/bin/dev-tools phpdoc --fix src/Demo.php
+test -s .docheader
+
+# Exercise a local Rector whose consumer autoloader has no DevTools namespace.
+cp -R "$fixture/extracted/vendor/rector" "$fixture/extracted/vendor/phpstan" vendor/
+cp "$fixture/extracted/vendor/bin/rector" vendor/bin/rector
+vendor/bin/dev-tools refactor
+for config in ecs.php composer-dependency-analyser.php; do
+    php -r 'require "vendor/autoload.php"; require $argv[1];' "$fixture/extracted/$config"
+done
+
 php <<'PHP'
 <?php
 $manifest = json_decode(file_get_contents('../package/composer.json'), true, flags: JSON_THROW_ON_ERROR);

@@ -53,6 +53,13 @@ if ($extract) {
 define('FAST_FORWARD_DEV_TOOLS_PHAR', __FILE__);
 
 if (($argv[1] ?? '') === 'hook:grumphp') {
+    // Preserve inherited empty Git variables, which proc_open drops from explicit environments.
+    $path = (string) getenv('PATH');
+    $path = ('' === $path ? '' : $path . \PATH_SEPARATOR) . $runtime . '/vendor/bin';
+    if (! putenv('PATH=' . $path)) {
+        throw new RuntimeException('Could not expose the bundled GrumPHP task executables.');
+    }
+
     $process = proc_open(
         [\PHP_BINARY, $runtime . '/vendor/bin/grumphp', ...array_slice($argv, 2)],
         [\STDIN, \STDOUT, \STDERR],
