@@ -261,7 +261,10 @@ preserves existing non-symlink directories. The `dev-tools:sync` command calls
 `skills` automatically after refreshing the rest of the consumer-facing
 automation assets. The packaged skills include reusable flows for GitHub issue
 authoring, issue implementation, changelog maintenance, and rigorous pull
-request review.
+request review. When a project's `skills.json` selects `fast-forward-changelog`
+from `php-fast-forward/changelog` on GitHub for this directory, DevTools leaves
+that entry to `llm/skills`. Review [existing links](docs/commands/skills.rst)
+before migrating older installations.
 
 The `agents` command keeps `.agents/agents` aligned with the packaged Fast
 Forward project-agent prompt set. It follows the same symlink-preservation and
