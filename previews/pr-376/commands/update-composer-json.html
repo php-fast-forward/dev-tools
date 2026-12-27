@@ -3109,6 +3109,14 @@ preserving consumer-owned settings</li>
 
 </ol>
 
+            
+    <p>When a Composer consumer sets <code>config.bin-dir</code>
+ or <code>config.vendor-dir</code>
+, the
+managed script uses Composer&#039;s binary lookup. Synchronization omits empty
+<code>extra</code>
+ metadata to keep the lock file consistent with Composer Normalize.</p>
+
     </section>
 
             <section class="section " id="usage">

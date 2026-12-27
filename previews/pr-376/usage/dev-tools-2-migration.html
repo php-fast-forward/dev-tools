@@ -3165,8 +3165,10 @@ the absolute consumer manifest with <code>--no-update-lock</code>
 .</li>
 
     <li>Hooks prefer local GrumPHP, then the selected standalone PHAR, then
-<code>vendor/bin/dev-tools</code>
-. Explicit sync upgrades unmodified legacy Composer
+the Composer binary. For a custom binary directory the hooks query
+<code>composer config bin-dir</code>
+ with plugins and scripts disabled.
+Explicit sync upgrades unmodified legacy Composer
 hooks, preserves local edits and copies missing local <code>grumphp.yml</code>
 .</li>
 
