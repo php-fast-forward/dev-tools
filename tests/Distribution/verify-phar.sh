@@ -68,7 +68,21 @@ done
 cmp "$source_root/resources/docblock/.docheader" "$fixture/extracted/resources/docblock/.docheader"
 
 mkdir src
-printf '<?php\n\ndeclare(strict_types=1);\n\nnamespace Example;\n\nfinal class Demo\n{\n}\n' > src/Demo.php
+cat > src/Demo.php <<'PHP'
+<?php
+
+declare(strict_types=1);
+
+namespace Example;
+
+final class Demo
+{
+    public function contents(): string
+    {
+        return file_get_contents(__FILE__);
+    }
+}
+PHP
 git init --quiet
 git add src/Demo.php
 cp "$fixture/extracted/grumphp.yml" grumphp.yml
@@ -78,6 +92,14 @@ env "GIT_CONFIG_COUNT=$((config_count + 1))" "GIT_CONFIG_KEY_$config_count=devto
     "GIT_CONFIG_VALUE_$config_count=" vendor/bin/dev-tools hook:grumphp run --tasks=phplint
 php .dev-tools/bin/dev-tools phpdoc --fix src/Demo.php
 test -s .docheader
+# The PHAR's private Safe dependency must not leak into refactored consumer code.
+php .dev-tools/bin/dev-tools refactor --fix
+php -r '
+    require "vendor/autoload.php";
+    if ((new Example\Demo())->contents() !== file_get_contents("src/Demo.php")) {
+        throw new RuntimeException("Refactored consumer code failed outside DevTools.");
+    }
+'
 
 # Exercise a local Rector whose consumer autoloader has no DevTools namespace.
 cp -R "$fixture/extracted/vendor/rector" "$fixture/extracted/vendor/phpstan" vendor/

@@ -42,7 +42,7 @@ QA and Refactoring
      - Previews or applies dependency version updates and enforces the
        outdated dependency threshold.
    * - ``thecodingmachine/safe``
-     - Enables optional Safe migration rules when present.
+     - Enables Safe migration rules when installed as a production dependency in the consumer.
 
 Documentation and Reporting
 ---------------------------
