@@ -3126,8 +3126,9 @@ from the consumer root:</p>
 .dev-tools/bin/dev-tools tests</code></pre>
 
             
-    <p>The trusted digest identifies the exact release bytes. Setup checks that digest
-and verifies PHP runtime compatibility before replacing the selected executable. Execution uses the installed copy offline.
+    <p>The trusted digest identifies the exact release bytes. Setup checks the digest,
+the embedded version and PHP runtime compatibility before replacing the selected
+executable. Execution uses the installed copy offline.
 For rollback, run the same installer with the previous verified artifact,
 version and digest. Keep that artifact and provenance when upgrading.</p>
 

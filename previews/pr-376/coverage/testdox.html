@@ -417,6 +417,9 @@
             <li class="success">Execute will suppress progress log when json is requested</li>
             <li class="success">Execute with no cache will skip php documentor cache folder</li>
             <li class="success">Execute will generate guide only documentation when no api source is detected</li>
+            <li class="success">Overlapping no cache invocations will keep their own configuration with data set #0</li>
+            <li class="success">Overlapping no cache invocations will keep their own configuration with data set #1</li>
+            <li class="success">Overlapping no cache invocations will keep their own configuration with data set #2</li>
         </ul>
         <h2>ECSConfig (FastForward\DevTools\Tests\Config\ECSConfig)</h2>
         <ul>
@@ -735,10 +738,12 @@
         </ul>
         <h2>Packaged Hooks (FastForward\DevTools\Tests\GitHooks\PackagedHooks)</h2>
         <ul>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit via Composer&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit with config 0&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit with config 23&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit without config 0&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;pre-commit without config 23&quot;</li>
+            <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg via Composer&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg with config 0&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg with config 23&quot;</li>
             <li class="success">Packaged hook will invoke selected phar once with arguments diff and original exit status with data set &quot;commit-msg without config 0&quot;</li>
@@ -751,6 +756,7 @@
             <li class="success">Fixture processes will ignore inherited repository and index paths</li>
             <li class="success">Git will reject commits at either installed hook without changing head</li>
             <li class="success">Synchronization will preserve an effective custom hooks path</li>
+            <li class="success">Synchronization will upgrade only exact composer hooks</li>
             <li class="success">Synchronization will preserve an unknown hook and install the missing hook</li>
         </ul>
         <h2>Pages Deployment Action (FastForward\DevTools\Tests\GitHubActions\PagesDeploymentAction)</h2>
@@ -853,6 +859,7 @@ TOKEN_MARKER&quot;</li>
             <li class="success">Run with null exit code returns failure</li>
             <li class="success">Run blocking process exception returns failure</li>
             <li class="success">Run detached process starts without blocking and waits at the end</li>
+            <li class="success">Run ignores detached failure only when requested</li>
             <li class="success">Run detached process start failure returns failure</li>
             <li class="success">Run detached process start failure with ignore failure returns success</li>
             <li class="success">Run will write blocking process output to standard and error outputs</li>

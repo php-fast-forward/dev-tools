@@ -1,50 +1,50 @@
 {
     "LOC": {
-        "linesOfCode": 23506,
-        "logicalLinesOfCode": 14768,
-        "commentLinesOfCode": 8763,
-        "avgVolume": 725.82,
-        "avgCommentWeight": 39.33,
-        "avgIntelligentContent": 39.33,
+        "linesOfCode": 23636,
+        "logicalLinesOfCode": 14885,
+        "commentLinesOfCode": 8776,
+        "avgVolume": 737.71,
+        "avgCommentWeight": 39.32,
+        "avgIntelligentContent": 39.32,
         "logicalLinesByClass": 66,
         "logicalLinesByMethod": 11
     },
     "OOP": {
         "classes": 225,
         "interface": 36,
-        "methods": 1321,
-        "methodsByClass": 5.87,
+        "methods": 1324,
+        "methodsByClass": 5.88,
         "lackCohesionOfMethods": 2.18
     },
     "Coupling": {
         "avgAfferentCoupling": 1.2,
-        "avgEfferentCoupling": 4.34,
-        "avgInstability": 0.82,
+        "avgEfferentCoupling": 4.37,
+        "avgInstability": 0.81,
         "inheritanceTreeDepth": 1.08
     },
     "Package": {
         "packages": 77,
         "acgClassesPerPackage": 3.39,
         "avgDistance": 0.15,
-        "avgIncomingClassDependencies": 3.49,
-        "avgOutgoingClassDependencies": 6.61,
+        "avgIncomingClassDependencies": 3.51,
+        "avgOutgoingClassDependencies": 6.66,
         "avgIncomingPackageDependencies": 1.61,
-        "avgOutgoingPackageDependencies": 4.53
+        "avgOutgoingPackageDependencies": 4.56
     },
     "Complexity": {
-        "avgCyclomaticComplexityByClass": 7.22,
-        "avgWeightedMethodCountByClass": 12.09,
-        "avgRelativeSystemComplexity": 481.68,
-        "avgDifficulty": 6.54
+        "avgCyclomaticComplexityByClass": 7.3,
+        "avgWeightedMethodCountByClass": 12.18,
+        "avgRelativeSystemComplexity": 502.45,
+        "avgDifficulty": 6.57
     },
     "Bugs": {
-        "avgBugsByClass": 0.24,
-        "avgDefectsByClass": 0.48
+        "avgBugsByClass": 0.25,
+        "avgDefectsByClass": 0.49
     },
     "Violations": {
         "critical": 0,
         "error": 35,
         "warning": 67,
-        "information": 14
+        "information": 15
     }
 }

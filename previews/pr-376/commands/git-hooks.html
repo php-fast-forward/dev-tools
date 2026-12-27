@@ -3237,9 +3237,10 @@ targets are compared without replacement or permission changes.</p>
             
     <p>Hooks prefer <code>vendor/bin/grumphp</code>
  or <code>vendor/bin/grumphp.phar</code>
-; otherwise
-they use bundled GrumPHP from the verified standalone executable at
-<code>.dev-tools/bin/dev-tools</code>
+. They next
+try bundled GrumPHP from the selected standalone <code>.dev-tools/bin/dev-tools</code>
+,
+then the Composer binary <code>vendor/bin/dev-tools</code>
 . Install one of those executors before activating
 the hooks. A missing executor fails with a diagnostic. Hooks run offline.
 Explicit <code>dev-tools:sync</code>

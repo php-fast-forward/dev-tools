@@ -3164,9 +3164,11 @@ installations, select verified bytes through explicit setup.</li>
 the absolute consumer manifest with <code>--no-update-lock</code>
 .</li>
 
-    <li>Hooks prefer local GrumPHP, then the selected standalone PHAR; explicit sync copies
-local <code>grumphp.yml</code>
- without persisting temporary runtime/cache paths.</li>
+    <li>Hooks prefer local GrumPHP, then the selected standalone PHAR, then
+<code>vendor/bin/dev-tools</code>
+. Explicit sync upgrades unmodified legacy Composer
+hooks, preserves local edits and copies missing local <code>grumphp.yml</code>
+.</li>
 
     <li>LLM Skills replaces DevTools skill installation. <code>skills</code>
  and <code>agents</code>
