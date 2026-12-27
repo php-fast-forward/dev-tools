@@ -703,7 +703,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\RectorConfig\u003A\u003AapplySafeMigrationSet\u0028\u0029",
             "name": "applySafeMigrationSet",
-            "summary": "Applies\u0020the\u0020optional\u0020Safe\u0020migration\u0020callback\u0020when\u0020the\u0020package\u0020is\u0020installed.",
+            "summary": "Applies\u0020the\u0020consumer\u0027s\u0020Safe\u0020migration\u0020only\u0020for\u0020a\u0020production\u0020dependency.",
             "url": "classes/FastForward-DevTools-Config-RectorConfig.html#method_applySafeMigrationSet"
         },                {
             "fqsen": "\\FastForward\\DevTools\\Config\\RectorConfig\u003A\u003ADEFAULT_SETS",

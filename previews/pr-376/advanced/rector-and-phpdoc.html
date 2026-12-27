@@ -3160,9 +3160,11 @@ inferred.</td>
             
     <p>The default <code>rector.php</code>
  also loads shared Rector sets, imports names,
-removes unused imports, skips generated directories, and enables Safe migration
-rules when <code>thecodingmachine/safe</code>
- is installed.</p>
+removes unused imports, and skips generated directories. Safe migration rules
+run only when the consumer&#039;s Composer installation includes
+<code>thecodingmachine/safe</code>
+ as a production dependency. This keeps refactored
+code runnable without DevTools or development dependencies.</p>
 
     </section>
 

@@ -1,11 +1,11 @@
 {
     "LOC": {
-        "linesOfCode": 23636,
-        "logicalLinesOfCode": 14885,
-        "commentLinesOfCode": 8776,
-        "avgVolume": 737.71,
-        "avgCommentWeight": 39.32,
-        "avgIntelligentContent": 39.32,
+        "linesOfCode": 23642,
+        "logicalLinesOfCode": 14890,
+        "commentLinesOfCode": 8777,
+        "avgVolume": 738.3,
+        "avgCommentWeight": 39.31,
+        "avgIntelligentContent": 39.31,
         "logicalLinesByClass": 66,
         "logicalLinesByMethod": 11
     },
@@ -18,7 +18,7 @@
     },
     "Coupling": {
         "avgAfferentCoupling": 1.2,
-        "avgEfferentCoupling": 4.37,
+        "avgEfferentCoupling": 4.36,
         "avgInstability": 0.81,
         "inheritanceTreeDepth": 1.08
     },
@@ -27,14 +27,14 @@
         "acgClassesPerPackage": 3.39,
         "avgDistance": 0.15,
         "avgIncomingClassDependencies": 3.51,
-        "avgOutgoingClassDependencies": 6.66,
+        "avgOutgoingClassDependencies": 6.65,
         "avgIncomingPackageDependencies": 1.61,
-        "avgOutgoingPackageDependencies": 4.56
+        "avgOutgoingPackageDependencies": 4.55
     },
     "Complexity": {
-        "avgCyclomaticComplexityByClass": 7.3,
-        "avgWeightedMethodCountByClass": 12.18,
-        "avgRelativeSystemComplexity": 502.45,
+        "avgCyclomaticComplexityByClass": 7.32,
+        "avgWeightedMethodCountByClass": 12.2,
+        "avgRelativeSystemComplexity": 502.3,
         "avgDifficulty": 6.57
     },
     "Bugs": {

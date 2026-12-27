@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1798387642">
-  <project timestamp="1798387642" name="Clover Coverage">
+<coverage generated="1798388204">
+  <project timestamp="1798388204" name="Clover Coverage">
     <package name="FastForward\DevTools\CodeOwners">
       <file name="/home/runner/work/dev-tools/dev-tools/src/CodeOwners/CodeOwnersGenerator.php">
         <class name="FastForward\DevTools\CodeOwners\CodeOwnersGenerator" namespace="FastForward\DevTools\CodeOwners">
@@ -427,21 +427,22 @@
       </file>
       <file name="/home/runner/work/dev-tools/dev-tools/src/Config/RectorConfig.php">
         <class name="FastForward\DevTools\Config\RectorConfig" namespace="FastForward\DevTools\Config">
-          <metrics complexity="9" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="38" coveredstatements="28" elements="40" coveredelements="28"/>
+          <metrics complexity="11" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="42" coveredstatements="32" elements="44" coveredelements="32"/>
         </class>
-        <line num="89" type="method" name="configure" visibility="public" complexity="5" crap="5.03" count="3"/>
-        <line num="91" type="stmt" count="3"/>
+        <line num="88" type="method" name="configure" visibility="public" complexity="5" crap="5.03" count="3"/>
+        <line num="90" type="stmt" count="3"/>
+        <line num="91" type="stmt" count="1"/>
         <line num="92" type="stmt" count="1"/>
         <line num="93" type="stmt" count="1"/>
         <line num="94" type="stmt" count="1"/>
-        <line num="95" type="stmt" count="1"/>
-        <line num="97" type="stmt" count="1"/>
+        <line num="96" type="stmt" count="1"/>
+        <line num="100" type="stmt" count="1"/>
         <line num="101" type="stmt" count="1"/>
         <line num="102" type="stmt" count="1"/>
-        <line num="103" type="stmt" count="1"/>
+        <line num="103" type="stmt" count="0"/>
         <line num="104" type="stmt" count="0"/>
         <line num="105" type="stmt" count="0"/>
-        <line num="106" type="stmt" count="0"/>
+        <line num="110" type="stmt" count="1"/>
         <line num="111" type="stmt" count="1"/>
         <line num="112" type="stmt" count="1"/>
         <line num="113" type="stmt" count="1"/>
@@ -452,24 +453,27 @@
         <line num="118" type="stmt" count="1"/>
         <line num="119" type="stmt" count="1"/>
         <line num="120" type="stmt" count="1"/>
-        <line num="121" type="stmt" count="1"/>
+        <line num="122" type="stmt" count="1"/>
         <line num="123" type="stmt" count="1"/>
-        <line num="124" type="stmt" count="1"/>
-        <line num="126" type="stmt" count="1"/>
+        <line num="125" type="stmt" count="1"/>
+        <line num="127" type="stmt" count="1"/>
         <line num="128" type="stmt" count="1"/>
-        <line num="129" type="stmt" count="1"/>
-        <line num="131" type="stmt" count="3"/>
-        <line num="139" type="method" name="applySafeMigrationSet" visibility="public" complexity="4" crap="11.53" count="2"/>
+        <line num="130" type="stmt" count="3"/>
+        <line num="138" type="method" name="applySafeMigrationSet" visibility="public" complexity="6" crap="11.62" count="2"/>
         <line num="141" type="stmt" count="2"/>
         <line num="142" type="stmt" count="2"/>
-        <line num="145" type="stmt" count="0"/>
-        <line num="146" type="stmt" count="0"/>
-        <line num="148" type="stmt" count="0"/>
-        <line num="149" type="stmt" count="0"/>
+        <line num="143" type="stmt" count="0"/>
+        <line num="146" type="stmt" count="2"/>
+        <line num="147" type="stmt" count="2"/>
+        <line num="148" type="stmt" count="2"/>
+        <line num="149" type="stmt" count="2"/>
         <line num="152" type="stmt" count="0"/>
+        <line num="153" type="stmt" count="0"/>
         <line num="154" type="stmt" count="0"/>
-        <line num="155" type="stmt" count="0"/>
-        <metrics loc="159" ncloc="107" classes="1" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="38" coveredstatements="28" elements="40" coveredelements="28"/>
+        <line num="157" type="stmt" count="0"/>
+        <line num="159" type="stmt" count="0"/>
+        <line num="160" type="stmt" count="0"/>
+        <metrics loc="164" ncloc="111" classes="1" methods="2" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="42" coveredstatements="32" elements="44" coveredelements="32"/>
       </file>
     </package>
     <package name="FastForward\DevTools\Console\Command">
@@ -6057,6 +6061,6 @@
     <file name="/home/runner/work/dev-tools/dev-tools/src/SelfUpdate/WorkingDirectorySwitcherInterface.php">
       <metrics loc="34" ncloc="12" classes="0" methods="0" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="0" coveredelements="0"/>
     </file>
-    <metrics files="136" loc="19509" ncloc="12004" classes="98" methods="499" coveredmethods="373" conditionals="0" coveredconditionals="0" statements="4773" coveredstatements="4324" elements="5272" coveredelements="4697"/>
+    <metrics files="136" loc="19514" ncloc="12008" classes="98" methods="499" coveredmethods="373" conditionals="0" coveredconditionals="0" statements="4777" coveredstatements="4328" elements="5276" coveredelements="4701"/>
   </project>
 </coverage>
