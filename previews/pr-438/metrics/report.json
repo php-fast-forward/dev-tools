@@ -30683,7 +30683,7 @@
             },
             "Felipe Say\u00e3o Lobato Abreu": {
                 "nbFiles": 779,
-                "commits": 205,
+                "commits": 206,
                 "additions": 27140,
                 "removes": 8610
             },
@@ -33485,7 +33485,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/CodeOwners\/CodeOwnersGeneratorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\CodeOwners\\CodeOwnersGeneratorTest",
                 "assertions": "15",
-                "time": "0.478976"
+                "time": "0.903391"
             },
             "FastForward\\DevTools\\Tests\\Composer\\Capability\\DevToolsCommandProviderTest": {
                 "nbExternals": 4,
@@ -33498,7 +33498,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Composer\/Capability\/DevToolsCommandProviderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Composer\\Capability\\DevToolsCommandProviderTest",
                 "assertions": "17",
-                "time": "0.046556"
+                "time": "0.080926"
             },
             "FastForward\\DevTools\\Tests\\Composer\\Json\\ComposerJsonTest": {
                 "nbExternals": 2,
@@ -33509,7 +33509,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Composer\/Json\/ComposerJsonTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Composer\\Json\\ComposerJsonTest",
                 "assertions": "83",
-                "time": "0.070312"
+                "time": "0.103527"
             },
             "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema\\AuthorTest": {
                 "nbExternals": 2,
@@ -33520,7 +33520,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Composer\/Json\/Schema\/AuthorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema\\AuthorTest",
                 "assertions": "8",
-                "time": "0.000868"
+                "time": "0.001569"
             },
             "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema\\FundingTest": {
                 "nbExternals": 2,
@@ -33531,7 +33531,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Composer\/Json\/Schema\/FundingTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema\\FundingTest",
                 "assertions": "2",
-                "time": "0.000184"
+                "time": "0.000312"
             },
             "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema\\SupportTest": {
                 "nbExternals": 2,
@@ -33542,7 +33542,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Composer\/Json\/Schema\/SupportTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Composer\\Json\\Schema\\SupportTest",
                 "assertions": "20",
-                "time": "0.000337"
+                "time": "0.000638"
             },
             "FastForward\\DevTools\\Tests\\Composer\\PluginTest": {
                 "nbExternals": 2,
@@ -33553,7 +33553,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Composer\/PluginTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Composer\\PluginTest",
                 "assertions": "15",
-                "time": "0.014605"
+                "time": "0.023824"
             },
             "FastForward\\DevTools\\Tests\\Config\\ComposerDependencyAnalyserConfigTest": {
                 "nbExternals": 4,
@@ -33566,7 +33566,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Config\/ComposerDependencyAnalyserConfigTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Config\\ComposerDependencyAnalyserConfigTest",
                 "assertions": "13",
-                "time": "0.005249"
+                "time": "0.007608"
             },
             "FastForward\\DevTools\\Tests\\Config\\ECSConfigTest": {
                 "nbExternals": 6,
@@ -33581,7 +33581,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Config\/ECSConfigTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Config\\ECSConfigTest",
                 "assertions": "26",
-                "time": "0.313708"
+                "time": "0.561235"
             },
             "FastForward\\DevTools\\Tests\\Config\\RectorConfigTest": {
                 "nbExternals": 7,
@@ -33597,7 +33597,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Config\/RectorConfigTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Config\\RectorConfigTest",
                 "assertions": "21",
-                "time": "0.206541"
+                "time": "0.364165"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\AgentsCommandTest": {
                 "nbExternals": 5,
@@ -33611,7 +33611,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/AgentsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\AgentsCommandTest",
                 "assertions": "14",
-                "time": "0.015006"
+                "time": "0.020132"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\CodeOwnersCommandTest": {
                 "nbExternals": 5,
@@ -33625,7 +33625,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/CodeOwnersCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\CodeOwnersCommandTest",
                 "assertions": "29",
-                "time": "0.035430"
+                "time": "0.063467"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\CodeStyleCommandTest": {
                 "nbExternals": 6,
@@ -33640,7 +33640,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/CodeStyleCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\CodeStyleCommandTest",
                 "assertions": "20",
-                "time": "0.027514"
+                "time": "0.041651"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\CommandAttributeCompatibilityTest": {
                 "nbExternals": 1,
@@ -33650,7 +33650,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/CommandAttributeCompatibilityTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\CommandAttributeCompatibilityTest",
                 "assertions": "44",
-                "time": "0.006909"
+                "time": "0.012701"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\CopyResourceCommandTest": {
                 "nbExternals": 6,
@@ -33665,7 +33665,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/CopyResourceCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\CopyResourceCommandTest",
                 "assertions": "42",
-                "time": "0.038133"
+                "time": "0.068064"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\DependenciesCommandTest": {
                 "nbExternals": 7,
@@ -33681,7 +33681,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/DependenciesCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\DependenciesCommandTest",
                 "assertions": "16",
-                "time": "0.028644"
+                "time": "0.050075"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\DocsCommandTest": {
                 "nbExternals": 14,
@@ -33704,7 +33704,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/DocsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\DocsCommandTest",
                 "assertions": "14",
-                "time": "0.025564"
+                "time": "0.039064"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\FundingCommandTest": {
                 "nbExternals": 9,
@@ -33722,7 +33722,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/FundingCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\FundingCommandTest",
                 "assertions": "80",
-                "time": "0.113344"
+                "time": "0.165810"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\GitAttributesCommandTest": {
                 "nbExternals": 5,
@@ -33736,7 +33736,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/GitAttributesCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\GitAttributesCommandTest",
                 "assertions": "36",
-                "time": "0.065310"
+                "time": "0.074706"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\GitHooksCommandTest": {
                 "nbExternals": 17,
@@ -33762,7 +33762,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/GitHooksCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\GitHooksCommandTest",
                 "assertions": "52",
-                "time": "0.054716"
+                "time": "0.083578"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\GitIgnoreCommandTest": {
                 "nbExternals": 5,
@@ -33776,7 +33776,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/GitIgnoreCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\GitIgnoreCommandTest",
                 "assertions": "20",
-                "time": "0.032381"
+                "time": "0.060834"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\LicenseCommandTest": {
                 "nbExternals": 5,
@@ -33790,7 +33790,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/LicenseCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\LicenseCommandTest",
                 "assertions": "28",
-                "time": "0.031661"
+                "time": "0.058163"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\MetricsCommandTest": {
                 "nbExternals": 7,
@@ -33806,7 +33806,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/MetricsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\MetricsCommandTest",
                 "assertions": "25",
-                "time": "0.018899"
+                "time": "0.033974"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\PhpDocCommandTest": {
                 "nbExternals": 13,
@@ -33828,7 +33828,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/PhpDocCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\PhpDocCommandTest",
                 "assertions": "32",
-                "time": "0.022830"
+                "time": "0.041344"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\RefactorCommandTest": {
                 "nbExternals": 9,
@@ -33846,7 +33846,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/RefactorCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\RefactorCommandTest",
                 "assertions": "34",
-                "time": "0.020291"
+                "time": "0.033319"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\ReportsCommandTest": {
                 "nbExternals": 9,
@@ -33864,7 +33864,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/ReportsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\ReportsCommandTest",
                 "assertions": "41",
-                "time": "0.045164"
+                "time": "0.086155"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\SelfUpdateCommandTest": {
                 "nbExternals": 4,
@@ -33877,7 +33877,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/SelfUpdateCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\SelfUpdateCommandTest",
                 "assertions": "7",
-                "time": "0.006851"
+                "time": "0.011120"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\SkillsCommandTest": {
                 "nbExternals": 5,
@@ -33891,7 +33891,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/SkillsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\SkillsCommandTest",
                 "assertions": "14",
-                "time": "0.004478"
+                "time": "0.007772"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\StandardsCommandTest": {
                 "nbExternals": 7,
@@ -33907,7 +33907,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/StandardsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\StandardsCommandTest",
                 "assertions": "36",
-                "time": "0.033744"
+                "time": "0.059793"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\SyncCommandTest": {
                 "nbExternals": 5,
@@ -33921,7 +33921,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/SyncCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\SyncCommandTest",
                 "assertions": "90",
-                "time": "0.006393"
+                "time": "0.011341"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\TestsCommandTest": {
                 "nbExternals": 14,
@@ -33944,7 +33944,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/TestsCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\TestsCommandTest",
                 "assertions": "24",
-                "time": "0.044747"
+                "time": "0.086135"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\UpdateComposerJsonCommandTest": {
                 "nbExternals": 6,
@@ -33959,7 +33959,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/UpdateComposerJsonCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\UpdateComposerJsonCommandTest",
                 "assertions": "41",
-                "time": "0.041449"
+                "time": "0.075785"
             },
             "FastForward\\DevTools\\Tests\\Console\\Command\\WikiCommandTest": {
                 "nbExternals": 7,
@@ -33975,7 +33975,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Command\/WikiCommandTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Command\\WikiCommandTest",
                 "assertions": "8",
-                "time": "0.011229"
+                "time": "0.016730"
             },
             "FastForward\\DevTools\\Tests\\Console\\CommandLoader\\DevToolsCommandLoaderTest": {
                 "nbExternals": 5,
@@ -33989,7 +33989,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/CommandLoader\/DevToolsCommandLoaderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\CommandLoader\\DevToolsCommandLoaderTest",
                 "assertions": "51",
-                "time": "0.010239"
+                "time": "0.015697"
             },
             "FastForward\\DevTools\\Tests\\Console\\DevToolsTest": {
                 "nbExternals": 20,
@@ -34018,7 +34018,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/DevToolsTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\DevToolsTest",
                 "assertions": "48",
-                "time": "0.268859"
+                "time": "0.410359"
             },
             "FastForward\\DevTools\\Tests\\Console\\Formatter\\LogLevelOutputFormatterTest": {
                 "nbExternals": 3,
@@ -34030,7 +34030,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Formatter\/LogLevelOutputFormatterTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Formatter\\LogLevelOutputFormatterTest",
                 "assertions": "11",
-                "time": "0.000663"
+                "time": "0.001177"
             },
             "FastForward\\DevTools\\Tests\\Console\\Input\\HasJsonOptionTest": {
                 "nbExternals": 2,
@@ -34041,7 +34041,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Input\/HasJsonOptionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Input\\HasJsonOptionTest",
                 "assertions": "2",
-                "time": "0.001058"
+                "time": "0.001784"
             },
             "FastForward\\DevTools\\Tests\\Console\\Logger\\OutputFormatLoggerTest": {
                 "nbExternals": 12,
@@ -34062,7 +34062,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Logger\/OutputFormatLoggerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Logger\\OutputFormatLoggerTest",
                 "assertions": "15",
-                "time": "0.011782"
+                "time": "0.017774"
             },
             "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor\\CommandInputProcessorTest": {
                 "nbExternals": 6,
@@ -34077,7 +34077,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Logger\/Processor\/CommandInputProcessorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor\\CommandInputProcessorTest",
                 "assertions": "5",
-                "time": "0.000531"
+                "time": "0.000946"
             },
             "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor\\CommandOutputProcessorTest": {
                 "nbExternals": 3,
@@ -34089,7 +34089,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Logger\/Processor\/CommandOutputProcessorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor\\CommandOutputProcessorTest",
                 "assertions": "9",
-                "time": "0.002377"
+                "time": "0.004596"
             },
             "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor\\CompositeContextProcessorTest": {
                 "nbExternals": 2,
@@ -34100,7 +34100,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Logger\/Processor\/CompositeContextProcessorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Logger\\Processor\\CompositeContextProcessorTest",
                 "assertions": "3",
-                "time": "0.000669"
+                "time": "0.000981"
             },
             "FastForward\\DevTools\\Tests\\Console\\Output\\OutputCapabilityDetectorTest": {
                 "nbExternals": 3,
@@ -34112,7 +34112,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Console\/Output\/OutputCapabilityDetectorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Console\\Output\\OutputCapabilityDetectorTest",
                 "assertions": "4",
-                "time": "0.000968"
+                "time": "0.001733"
             },
             "FastForward\\DevTools\\Tests\\Container\\ContainerFactoryTest": {
                 "nbExternals": 3,
@@ -34124,7 +34124,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Container\/ContainerFactoryTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Container\\ContainerFactoryTest",
                 "assertions": "6",
-                "time": "0.002764"
+                "time": "0.004017"
             },
             "FastForward\\DevTools\\Tests\\Environment\\EnvironmentTest": {
                 "nbExternals": 2,
@@ -34135,7 +34135,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Environment\/EnvironmentTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Environment\\EnvironmentTest",
                 "assertions": "5",
-                "time": "0.000870"
+                "time": "0.001674"
             },
             "FastForward\\DevTools\\Tests\\Environment\\RuntimeEnvironmentTest": {
                 "nbExternals": 3,
@@ -34147,7 +34147,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Environment\/RuntimeEnvironmentTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Environment\\RuntimeEnvironmentTest",
                 "assertions": "8",
-                "time": "0.002774"
+                "time": "0.005151"
             },
             "FastForward\\DevTools\\Tests\\Filesystem\\FilesystemTest": {
                 "nbExternals": 3,
@@ -34159,7 +34159,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Filesystem\/FilesystemTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Filesystem\\FilesystemTest",
                 "assertions": "20",
-                "time": "0.007966"
+                "time": "0.013711"
             },
             "FastForward\\DevTools\\Tests\\Filesystem\\FinderFactoryTest": {
                 "nbExternals": 2,
@@ -34170,7 +34170,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Filesystem\/FinderFactoryTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Filesystem\\FinderFactoryTest",
                 "assertions": "3",
-                "time": "0.000204"
+                "time": "0.000350"
             },
             "FastForward\\DevTools\\Tests\\Funding\\ComposerFundingCodecTest": {
                 "nbExternals": 3,
@@ -34182,7 +34182,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Funding\/ComposerFundingCodecTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Funding\\ComposerFundingCodecTest",
                 "assertions": "14",
-                "time": "0.001516"
+                "time": "0.002874"
             },
             "FastForward\\DevTools\\Tests\\Funding\\FundingProfileMergerTest": {
                 "nbExternals": 3,
@@ -34194,7 +34194,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Funding\/FundingProfileMergerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Funding\\FundingProfileMergerTest",
                 "assertions": "4",
-                "time": "0.000198"
+                "time": "0.000442"
             },
             "FastForward\\DevTools\\Tests\\Funding\\FundingProfileTest": {
                 "nbExternals": 2,
@@ -34205,7 +34205,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Funding\/FundingProfileTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Funding\\FundingProfileTest",
                 "assertions": "8",
-                "time": "0.000369"
+                "time": "0.000683"
             },
             "FastForward\\DevTools\\Tests\\Funding\\FundingYamlCodecTest": {
                 "nbExternals": 5,
@@ -34219,7 +34219,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Funding\/FundingYamlCodecTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Funding\\FundingYamlCodecTest",
                 "assertions": "19",
-                "time": "0.002395"
+                "time": "0.004283"
             },
             "FastForward\\DevTools\\Tests\\Git\\GitClientTest": {
                 "nbExternals": 3,
@@ -34231,7 +34231,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Git\/GitClientTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Git\\GitClientTest",
                 "assertions": "36",
-                "time": "0.005020"
+                "time": "0.007084"
             },
             "FastForward\\DevTools\\Tests\\GitAttributes\\CandidateProviderTest": {
                 "nbExternals": 2,
@@ -34242,7 +34242,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitAttributes\/CandidateProviderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitAttributes\\CandidateProviderTest",
                 "assertions": "11",
-                "time": "0.003634"
+                "time": "0.005589"
             },
             "FastForward\\DevTools\\Tests\\GitAttributes\\ExistenceCheckerTest": {
                 "nbExternals": 2,
@@ -34253,7 +34253,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitAttributes\/ExistenceCheckerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitAttributes\\ExistenceCheckerTest",
                 "assertions": "12",
-                "time": "0.005767"
+                "time": "0.008072"
             },
             "FastForward\\DevTools\\Tests\\GitAttributes\\ExportIgnoreFilterTest": {
                 "nbExternals": 2,
@@ -34264,7 +34264,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitAttributes\/ExportIgnoreFilterTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitAttributes\\ExportIgnoreFilterTest",
                 "assertions": "4",
-                "time": "0.002509"
+                "time": "0.002939"
             },
             "FastForward\\DevTools\\Tests\\GitAttributes\\MergerTest": {
                 "nbExternals": 5,
@@ -34278,7 +34278,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitAttributes\/MergerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitAttributes\\MergerTest",
                 "assertions": "14",
-                "time": "0.003366"
+                "time": "0.005001"
             },
             "FastForward\\DevTools\\Tests\\GitAttributes\\ReaderTest": {
                 "nbExternals": 2,
@@ -34289,7 +34289,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitAttributes\/ReaderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitAttributes\\ReaderTest",
                 "assertions": "2",
-                "time": "0.002139"
+                "time": "0.001939"
             },
             "FastForward\\DevTools\\Tests\\GitAttributes\\WriterTest": {
                 "nbExternals": 2,
@@ -34300,7 +34300,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitAttributes\/WriterTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitAttributes\\WriterTest",
                 "assertions": "12",
-                "time": "0.005998"
+                "time": "0.009774"
             },
             "FastForward\\DevTools\\Tests\\GitHooks\\HookContentRendererTest": {
                 "nbExternals": 3,
@@ -34312,7 +34312,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHooks\/HookContentRendererTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHooks\\HookContentRendererTest",
                 "assertions": "1",
-                "time": "0.000313"
+                "time": "0.000491"
             },
             "FastForward\\DevTools\\Tests\\GitHooks\\PackagedHooksTest": {
                 "nbExternals": 1,
@@ -34322,7 +34322,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHooks\/PackagedHooksTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHooks\\PackagedHooksTest",
                 "assertions": "12",
-                "time": "0.000301"
+                "time": "0.000541"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\CallerPermissionsTest": {
                 "nbExternals": 2,
@@ -34333,7 +34333,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/CallerPermissionsTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\CallerPermissionsTest",
                 "assertions": "2",
-                "time": "0.003273"
+                "time": "0.006596"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\ChangelogWorkflowTest": {
                 "nbExternals": 2,
@@ -34344,7 +34344,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/ChangelogWorkflowTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\ChangelogWorkflowTest",
                 "assertions": "8",
-                "time": "0.002370"
+                "time": "0.005093"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\PagesDeploymentActionTest": {
                 "nbExternals": 1,
@@ -34354,7 +34354,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/PagesDeploymentActionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\PagesDeploymentActionTest",
                 "assertions": "110",
-                "time": "0.615464"
+                "time": "0.665532"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\PendingTestStatusWorkflowTest": {
                 "nbExternals": 2,
@@ -34365,7 +34365,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/PendingTestStatusWorkflowTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\PendingTestStatusWorkflowTest",
                 "assertions": "99",
-                "time": "0.484524"
+                "time": "0.596900"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\RefreshPreviewPointerActionTest": {
                 "nbExternals": 4,
@@ -34378,7 +34378,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/RefreshPreviewPointerActionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\RefreshPreviewPointerActionTest",
                 "assertions": "11",
-                "time": "0.772856"
+                "time": "0.674012"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\ReportsWorkflowTest": {
                 "nbExternals": 2,
@@ -34389,7 +34389,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/ReportsWorkflowTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\ReportsWorkflowTest",
                 "assertions": "40",
-                "time": "0.027404"
+                "time": "0.059227"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\RequiredTestStatusWorkflowTest": {
                 "nbExternals": 3,
@@ -34401,7 +34401,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/RequiredTestStatusWorkflowTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\RequiredTestStatusWorkflowTest",
                 "assertions": "12",
-                "time": "0.795467"
+                "time": "0.857411"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\RetryTransientFailuresActionTest": {
                 "nbExternals": 5,
@@ -34415,7 +34415,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/RetryTransientFailuresActionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\RetryTransientFailuresActionTest",
                 "assertions": "14",
-                "time": "0.116086"
+                "time": "0.125242"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\SetupComposerActionTest": {
                 "nbExternals": 4,
@@ -34428,7 +34428,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/SetupComposerActionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\SetupComposerActionTest",
                 "assertions": "31",
-                "time": "0.341233"
+                "time": "0.374755"
             },
             "FastForward\\DevTools\\Tests\\GitHubActions\\WikiWorkflowsTest": {
                 "nbExternals": 2,
@@ -34439,7 +34439,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitHubActions\/WikiWorkflowsTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitHubActions\\WikiWorkflowsTest",
                 "assertions": "10",
-                "time": "0.003745"
+                "time": "0.007401"
             },
             "FastForward\\DevTools\\Tests\\GitIgnore\\ClassifierTest": {
                 "nbExternals": 2,
@@ -34450,7 +34450,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitIgnore\/ClassifierTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitIgnore\\ClassifierTest",
                 "assertions": "15",
-                "time": "0.005712"
+                "time": "0.008779"
             },
             "FastForward\\DevTools\\Tests\\GitIgnore\\GitIgnoreTest": {
                 "nbExternals": 2,
@@ -34461,7 +34461,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitIgnore\/GitIgnoreTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitIgnore\\GitIgnoreTest",
                 "assertions": "12",
-                "time": "0.003102"
+                "time": "0.004733"
             },
             "FastForward\\DevTools\\Tests\\GitIgnore\\MergerTest": {
                 "nbExternals": 3,
@@ -34473,7 +34473,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitIgnore\/MergerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitIgnore\\MergerTest",
                 "assertions": "8",
-                "time": "0.001974"
+                "time": "0.002784"
             },
             "FastForward\\DevTools\\Tests\\GitIgnore\\ReaderTest": {
                 "nbExternals": 2,
@@ -34484,7 +34484,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitIgnore\/ReaderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitIgnore\\ReaderTest",
                 "assertions": "7",
-                "time": "0.001896"
+                "time": "0.002191"
             },
             "FastForward\\DevTools\\Tests\\GitIgnore\\WriterTest": {
                 "nbExternals": 4,
@@ -34497,7 +34497,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GitIgnore\/WriterTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GitIgnore\\WriterTest",
                 "assertions": "3",
-                "time": "0.001850"
+                "time": "0.002759"
             },
             "FastForward\\DevTools\\Tests\\GrumPhp\\ManagedConfigPathSynchronizerTest": {
                 "nbExternals": 2,
@@ -34508,7 +34508,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/GrumPhp\/ManagedConfigPathSynchronizerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\GrumPhp\\ManagedConfigPathSynchronizerTest",
                 "assertions": "4",
-                "time": "0.000814"
+                "time": "0.001485"
             },
             "FastForward\\DevTools\\Tests\\License\\GeneratorTest": {
                 "nbExternals": 8,
@@ -34525,7 +34525,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/License\/GeneratorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\License\\GeneratorTest",
                 "assertions": "9",
-                "time": "0.046582"
+                "time": "0.068918"
             },
             "FastForward\\DevTools\\Tests\\License\\ResolverTest": {
                 "nbExternals": 2,
@@ -34536,7 +34536,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/License\/ResolverTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\License\\ResolverTest",
                 "assertions": "5",
-                "time": "0.002511"
+                "time": "0.003504"
             },
             "FastForward\\DevTools\\Tests\\Path\\DevToolsPathResolverTest": {
                 "nbExternals": 2,
@@ -34547,7 +34547,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Path\/DevToolsPathResolverTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Path\\DevToolsPathResolverTest",
                 "assertions": "16",
-                "time": "0.001818"
+                "time": "0.003606"
             },
             "FastForward\\DevTools\\Tests\\Path\\ManagedWorkspaceTest": {
                 "nbExternals": 3,
@@ -34559,7 +34559,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Path\/ManagedWorkspaceTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Path\\ManagedWorkspaceTest",
                 "assertions": "18",
-                "time": "0.001588"
+                "time": "0.002778"
             },
             "FastForward\\DevTools\\Tests\\Path\\WorkingProjectPathResolverTest": {
                 "nbExternals": 3,
@@ -34571,7 +34571,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Path\/WorkingProjectPathResolverTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Path\\WorkingProjectPathResolverTest",
                 "assertions": "9",
-                "time": "0.004471"
+                "time": "0.007638"
             },
             "FastForward\\DevTools\\Tests\\Php\\ExtensionTest": {
                 "nbExternals": 2,
@@ -34582,7 +34582,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Php\/ExtensionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Php\\ExtensionTest",
                 "assertions": "2",
-                "time": "0.000187"
+                "time": "0.000357"
             },
             "FastForward\\DevTools\\Tests\\PhpUnit\\Bootstrap\\BootstrapShimGeneratorTest": {
                 "nbExternals": 3,
@@ -34594,7 +34594,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Bootstrap\/BootstrapShimGeneratorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\PhpUnit\\Bootstrap\\BootstrapShimGeneratorTest",
                 "assertions": "2",
-                "time": "0.000426"
+                "time": "0.000758"
             },
             "FastForward\\DevTools\\Tests\\PhpUnit\\Coverage\\CoverageSummaryLoaderTest": {
                 "nbExternals": 8,
@@ -34611,7 +34611,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Coverage\/CoverageSummaryLoaderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\PhpUnit\\Coverage\\CoverageSummaryLoaderTest",
                 "assertions": "8",
-                "time": "0.004114"
+                "time": "0.005063"
             },
             "FastForward\\DevTools\\PhpUnit\\Coverage\\CoverageSummaryTest": {
                 "nbExternals": 2,
@@ -34622,7 +34622,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Coverage\/CoverageSummaryTest.php",
                 "classname": "FastForward\\DevTools\\PhpUnit\\Coverage\\CoverageSummaryTest",
                 "assertions": "9",
-                "time": "0.000564"
+                "time": "0.001093"
             },
             "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\EventTracerTest": {
                 "nbExternals": 4,
@@ -34635,7 +34635,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Event\/EventTracerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\EventTracerTest",
                 "assertions": "5",
-                "time": "0.000926"
+                "time": "0.001792"
             },
             "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\TestSuite\\ByPassfinalsStartedSubscriberTest": {
                 "nbExternals": 3,
@@ -34647,7 +34647,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Event\/TestSuite\/ByPassfinalsStartedSubscriberTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\TestSuite\\ByPassfinalsStartedSubscriberTest",
                 "assertions": "0",
-                "time": "0.002164"
+                "time": "0.002602"
             },
             "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\TestSuite\\JoliNotifExecutionFinishedSubscriberTest": {
                 "nbExternals": 4,
@@ -34660,7 +34660,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Event\/TestSuite\/JoliNotifExecutionFinishedSubscriberTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\PhpUnit\\Event\\TestSuite\\JoliNotifExecutionFinishedSubscriberTest",
                 "assertions": "3",
-                "time": "0.003020"
+                "time": "0.004089"
             },
             "FastForward\\DevTools\\Tests\\PhpUnit\\Runner\\Extension\\DevToolsExtensionTest": {
                 "nbExternals": 2,
@@ -34671,7 +34671,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/PhpUnit\/Runner\/Extension\/DevToolsExtensionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\PhpUnit\\Runner\\Extension\\DevToolsExtensionTest",
                 "assertions": "2",
-                "time": "0.001794"
+                "time": "0.002210"
             },
             "FastForward\\DevTools\\Tests\\Process\\ColorPreservingProcessEnvironmentConfiguratorTest": {
                 "nbExternals": 3,
@@ -34683,7 +34683,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Process\/ColorPreservingProcessEnvironmentConfiguratorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Process\\ColorPreservingProcessEnvironmentConfiguratorTest",
                 "assertions": "5",
-                "time": "0.003129"
+                "time": "0.005639"
             },
             "FastForward\\DevTools\\Tests\\Process\\CompositeProcessEnvironmentConfiguratorTest": {
                 "nbExternals": 3,
@@ -34695,7 +34695,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Process\/CompositeProcessEnvironmentConfiguratorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Process\\CompositeProcessEnvironmentConfiguratorTest",
                 "assertions": "2",
-                "time": "0.000404"
+                "time": "0.000687"
             },
             "FastForward\\DevTools\\Tests\\Process\\ProcessBuilderTest": {
                 "nbExternals": 3,
@@ -34707,7 +34707,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Process\/ProcessBuilderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Process\\ProcessBuilderTest",
                 "assertions": "15",
-                "time": "0.002722"
+                "time": "0.005134"
             },
             "FastForward\\DevTools\\Tests\\Process\\ProcessQueueTest": {
                 "nbExternals": 5,
@@ -34721,7 +34721,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Process\/ProcessQueueTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Process\\ProcessQueueTest",
                 "assertions": "18",
-                "time": "0.007199"
+                "time": "0.011309"
             },
             "FastForward\\DevTools\\Tests\\Process\\XdebugDisablingProcessEnvironmentConfiguratorTest": {
                 "nbExternals": 4,
@@ -34734,7 +34734,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Process\/XdebugDisablingProcessEnvironmentConfiguratorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Process\\XdebugDisablingProcessEnvironmentConfiguratorTest",
                 "assertions": "12",
-                "time": "0.021698"
+                "time": "0.023238"
             },
             "FastForward\\DevTools\\Tests\\Project\\ProjectCapabilitiesResolverTest": {
                 "nbExternals": 4,
@@ -34747,7 +34747,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Project\/ProjectCapabilitiesResolverTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Project\\ProjectCapabilitiesResolverTest",
                 "assertions": "37",
-                "time": "0.010814"
+                "time": "0.018868"
             },
             "FastForward\\DevTools\\Tests\\Psr\\Clock\\SystemClockTest": {
                 "nbExternals": 3,
@@ -34759,7 +34759,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Psr\/Clock\/SystemClockTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Psr\\Clock\\SystemClockTest",
                 "assertions": "5",
-                "time": "0.001668"
+                "time": "0.001941"
             },
             "FastForward\\DevTools\\Tests\\Rector\\AddMissingClassPhpDocRectorTest": {
                 "nbExternals": 8,
@@ -34776,7 +34776,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Rector\/AddMissingClassPhpDocRectorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Rector\\AddMissingClassPhpDocRectorTest",
                 "assertions": "12",
-                "time": "0.004292"
+                "time": "0.006250"
             },
             "FastForward\\DevTools\\Tests\\Rector\\AddMissingMethodPhpDocRectorTest": {
                 "nbExternals": 18,
@@ -34803,7 +34803,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Rector\/AddMissingMethodPhpDocRectorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Rector\\AddMissingMethodPhpDocRectorTest",
                 "assertions": "28",
-                "time": "0.003338"
+                "time": "0.006337"
             },
             "FastForward\\DevTools\\Tests\\Rector\\RemoveEmptyDocBlockRectorTest": {
                 "nbExternals": 10,
@@ -34822,7 +34822,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Rector\/RemoveEmptyDocBlockRectorTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Rector\\RemoveEmptyDocBlockRectorTest",
                 "assertions": "15",
-                "time": "0.002104"
+                "time": "0.004073"
             },
             "FastForward\\DevTools\\Tests\\Reflection\\ClassReflectionTest": {
                 "nbExternals": 2,
@@ -34833,7 +34833,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Reflection\/ClassReflectionTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Reflection\\ClassReflectionTest",
                 "assertions": "5",
-                "time": "0.000844"
+                "time": "0.001690"
             },
             "FastForward\\DevTools\\Tests\\Resource\\FileDiffTest": {
                 "nbExternals": 2,
@@ -34844,7 +34844,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Resource\/FileDiffTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Resource\\FileDiffTest",
                 "assertions": "10",
-                "time": "0.000211"
+                "time": "0.000370"
             },
             "FastForward\\DevTools\\Tests\\Resource\\FileDifferTest": {
                 "nbExternals": 3,
@@ -34856,7 +34856,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Resource\/FileDifferTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Resource\\FileDifferTest",
                 "assertions": "37",
-                "time": "0.004576"
+                "time": "0.007350"
             },
             "FastForward\\DevTools\\Tests\\Resource\\UnifiedDifferTest": {
                 "nbExternals": 4,
@@ -34869,7 +34869,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Resource\/UnifiedDifferTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Resource\\UnifiedDifferTest",
                 "assertions": "5",
-                "time": "0.000259"
+                "time": "0.000435"
             },
             "FastForward\\DevTools\\Tests\\SelfUpdate\\ComposerSelfUpdateRunnerTest": {
                 "nbExternals": 2,
@@ -34880,7 +34880,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/SelfUpdate\/ComposerSelfUpdateRunnerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\SelfUpdate\\ComposerSelfUpdateRunnerTest",
                 "assertions": "4",
-                "time": "0.000886"
+                "time": "0.001635"
             },
             "FastForward\\DevTools\\Tests\\SelfUpdate\\ComposerSelfUpdateScopeResolverTest": {
                 "nbExternals": 2,
@@ -34891,7 +34891,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/SelfUpdate\/ComposerSelfUpdateScopeResolverTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\SelfUpdate\\ComposerSelfUpdateScopeResolverTest",
                 "assertions": "4",
-                "time": "0.004287"
+                "time": "0.008006"
             },
             "FastForward\\DevTools\\Tests\\SelfUpdate\\ComposerVersionCheckerTest": {
                 "nbExternals": 4,
@@ -34904,7 +34904,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/SelfUpdate\/ComposerVersionCheckerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\SelfUpdate\\ComposerVersionCheckerTest",
                 "assertions": "12",
-                "time": "0.088762"
+                "time": "0.093919"
             },
             "FastForward\\DevTools\\Tests\\SelfUpdate\\VersionCheckNotifierTest": {
                 "nbExternals": 5,
@@ -34918,7 +34918,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/SelfUpdate\/VersionCheckNotifierTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\SelfUpdate\\VersionCheckNotifierTest",
                 "assertions": "6",
-                "time": "0.003784"
+                "time": "0.004847"
             },
             "FastForward\\DevTools\\Tests\\SelfUpdate\\VersionCheckResultTest": {
                 "nbExternals": 2,
@@ -34929,7 +34929,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/SelfUpdate\/VersionCheckResultTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\SelfUpdate\\VersionCheckResultTest",
                 "assertions": "4",
-                "time": "0.000460"
+                "time": "0.000829"
             },
             "FastForward\\DevTools\\Tests\\ServiceProvider\\DevToolsServiceProviderTest": {
                 "nbExternals": 3,
@@ -34941,7 +34941,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/ServiceProvider\/DevToolsServiceProviderTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\ServiceProvider\\DevToolsServiceProviderTest",
                 "assertions": "8",
-                "time": "0.002374"
+                "time": "0.003933"
             },
             "FastForward\\DevTools\\Tests\\Sync\\PackagedDirectorySynchronizerTest": {
                 "nbExternals": 4,
@@ -34954,7 +34954,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Sync\/PackagedDirectorySynchronizerTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Sync\\PackagedDirectorySynchronizerTest",
                 "assertions": "49",
-                "time": "0.007204"
+                "time": "0.012506"
             },
             "FastForward\\DevTools\\Tests\\Sync\\SynchronizeResultTest": {
                 "nbExternals": 2,
@@ -34965,7 +34965,7 @@
                 "filename": "\/home\/runner\/work\/dev-tools\/dev-tools\/tests\/Sync\/SynchronizeResultTest.php",
                 "classname": "FastForward\\DevTools\\Tests\\Sync\\SynchronizeResultTest",
                 "assertions": "5",
-                "time": "0.000730"
+                "time": "0.001365"
             }
         },
         "nbSuites": 132,
@@ -35016,9 +35016,9 @@
                 "github_watchers": 20,
                 "github_forks": 10,
                 "github_open_issues": 4,
-                "download_total": 462626,
-                "download_monthly": 3418,
-                "download_daily": 228,
+                "download_total": 463391,
+                "download_monthly": 3434,
+                "download_daily": 472,
                 "favers": 71,
                 "name": "container-interop\/service-provider",
                 "installed": "0.4.1",
@@ -35042,9 +35042,9 @@
                 "github_watchers": 12,
                 "github_forks": 35,
                 "github_open_issues": 1,
-                "download_total": 38576924,
-                "download_monthly": 2415461,
-                "download_daily": 82515,
+                "download_total": 38705724,
+                "download_monthly": 2260471,
+                "download_daily": 32891,
                 "favers": 584,
                 "name": "dg\/bypass-finals",
                 "installed": "1.11.2",
@@ -35066,9 +35066,9 @@
                 "github_watchers": 1,
                 "github_forks": 2,
                 "github_open_issues": 0,
-                "download_total": 44717938,
-                "download_monthly": 10058059,
-                "download_daily": 322198,
+                "download_total": 45239273,
+                "download_monthly": 9569070,
+                "download_daily": 184303,
                 "favers": 31,
                 "name": "ergebnis\/agent-detector",
                 "installed": "3.0.0",
@@ -35090,9 +35090,9 @@
                 "github_watchers": 11,
                 "github_forks": 34,
                 "github_open_issues": 7,
-                "download_total": 52342470,
-                "download_monthly": 2375782,
-                "download_daily": 68041,
+                "download_total": 52464799,
+                "download_monthly": 2235478,
+                "download_daily": 42416,
                 "favers": 1131,
                 "name": "ergebnis\/composer-normalize",
                 "installed": "2.59.0",
@@ -35114,9 +35114,9 @@
                 "github_watchers": 1,
                 "github_forks": 0,
                 "github_open_issues": 1,
-                "download_total": 90090,
-                "download_monthly": 26845,
-                "download_daily": 889,
+                "download_total": 91493,
+                "download_monthly": 24327,
+                "download_daily": 147,
                 "favers": 8,
                 "name": "ergebnis\/phpunit-agent-reporter",
                 "installed": "1.8.0",
@@ -35138,9 +35138,9 @@
                 "github_watchers": 3,
                 "github_forks": 0,
                 "github_open_issues": 0,
-                "download_total": 799145,
-                "download_monthly": 221126,
-                "download_daily": 3371,
+                "download_total": 807046,
+                "download_monthly": 199784,
+                "download_daily": 2591,
                 "favers": 10,
                 "name": "ergebnis\/rector-rules",
                 "installed": "1.24.0",
@@ -35162,9 +35162,9 @@
                 "github_watchers": 25,
                 "github_forks": 3548,
                 "github_open_issues": 46,
-                "download_total": 501692893,
-                "download_monthly": 31085014,
-                "download_daily": 1148402,
+                "download_total": 504590705,
+                "download_monthly": 30780250,
+                "download_daily": 688297,
                 "favers": 4086,
                 "name": "fakerphp\/faker",
                 "installed": "1.24.1",
@@ -35185,10 +35185,10 @@
                 "github_stars": 0,
                 "github_watchers": 0,
                 "github_forks": 0,
-                "github_open_issues": 1,
-                "download_total": 14963,
-                "download_monthly": 1858,
-                "download_daily": 221,
+                "github_open_issues": 3,
+                "download_total": 15273,
+                "download_monthly": 1687,
+                "download_daily": 66,
                 "favers": 0,
                 "name": "fast-forward\/phpdoc-bootstrap-template",
                 "installed": "2.2.5",
@@ -35206,14 +35206,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/PHP-CS-Fixer\/PHP-CS-Fixer\/zipball\/394e006ff0e28bcd84418aa5685ca62ac94f53be",
                 "compare": true,
                 "type": "application",
-                "github_stars": 13585,
+                "github_stars": 13584,
                 "github_watchers": 197,
-                "github_forks": 1668,
-                "github_open_issues": 88,
-                "download_total": 301150547,
-                "download_monthly": 11804202,
-                "download_daily": 404989,
-                "favers": 13674,
+                "github_forks": 1671,
+                "github_open_issues": 103,
+                "download_total": 301935541,
+                "download_monthly": 11289804,
+                "download_daily": 183772,
+                "favers": 13673,
                 "name": "friendsofphp\/php-cs-fixer",
                 "installed": "3.95.33",
                 "required": "^3.95",
@@ -35234,9 +35234,9 @@
                 "github_watchers": 45,
                 "github_forks": 102,
                 "github_open_issues": 2,
-                "download_total": 15112606,
-                "download_monthly": 500131,
-                "download_daily": 16528,
+                "download_total": 15143638,
+                "download_monthly": 474078,
+                "download_daily": 12257,
                 "favers": 1446,
                 "name": "jolicode\/jolinotif",
                 "installed": "3.4.2",
@@ -35258,9 +35258,9 @@
                 "github_watchers": 206,
                 "github_forks": 1151,
                 "github_open_issues": 87,
-                "download_total": 1127842669,
-                "download_monthly": 46080094,
-                "download_daily": 1668146,
+                "download_total": 1130909813,
+                "download_monthly": 44433136,
+                "download_daily": 866893,
                 "favers": 17551,
                 "name": "nikic\/php-parser",
                 "installed": "5.10.0",
@@ -35278,14 +35278,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/PHP-DI\/PHP-DI\/zipball\/56c4000eed389b9290fb2590f6c82d9ed626c976",
                 "compare": true,
                 "type": "library",
-                "github_stars": 2770,
-                "github_watchers": 77,
-                "github_forks": 321,
+                "github_stars": 2773,
+                "github_watchers": 75,
+                "github_forks": 322,
                 "github_open_issues": 64,
-                "download_total": 78929773,
-                "download_monthly": 5775779,
-                "download_daily": 192425,
-                "favers": 2851,
+                "download_total": 79222652,
+                "download_monthly": 5455886,
+                "download_daily": 111635,
+                "favers": 2854,
                 "name": "php-di\/php-di",
                 "installed": "7.1.2",
                 "required": "^7.1",
@@ -35306,9 +35306,9 @@
                 "github_watchers": 4,
                 "github_forks": 27,
                 "github_open_issues": 29,
-                "download_total": 79568555,
-                "download_monthly": 4044050,
-                "download_daily": 153258,
+                "download_total": 79773690,
+                "download_monthly": 3746383,
+                "download_daily": 66647,
                 "favers": 367,
                 "name": "php-parallel-lint\/php-parallel-lint",
                 "installed": "1.4.0",
@@ -35330,9 +35330,9 @@
                 "github_watchers": 2,
                 "github_forks": 0,
                 "github_open_issues": 2,
-                "download_total": 492958,
-                "download_monthly": 44878,
-                "download_daily": 1480,
+                "download_total": 496540,
+                "download_monthly": 39191,
+                "download_daily": 1173,
                 "favers": 9,
                 "name": "phpdocumentor\/shim",
                 "installed": "3.10.0",
@@ -35354,9 +35354,9 @@
                 "github_watchers": 77,
                 "github_forks": 266,
                 "github_open_issues": 5,
-                "download_total": 18064752,
-                "download_monthly": 530608,
-                "download_daily": 18591,
+                "download_total": 18095748,
+                "download_monthly": 498918,
+                "download_daily": 12312,
                 "favers": 2633,
                 "name": "phpmetrics\/phpmetrics",
                 "installed": "2.12.0",
@@ -35378,9 +35378,9 @@
                 "github_watchers": 3,
                 "github_forks": 3,
                 "github_open_issues": 3,
-                "download_total": 5634591,
-                "download_monthly": 166874,
-                "download_daily": 4669,
+                "download_total": 5638107,
+                "download_monthly": 149575,
+                "download_daily": 1095,
                 "favers": 30,
                 "name": "phpro\/grumphp-shim",
                 "installed": "2.27.2",
@@ -35402,9 +35402,9 @@
                 "github_watchers": 28,
                 "github_forks": 247,
                 "github_open_issues": 105,
-                "download_total": 580402985,
-                "download_monthly": 4241478,
-                "download_daily": 119927,
+                "download_total": 580578622,
+                "download_monthly": 3968574,
+                "download_daily": 55526,
                 "favers": 8473,
                 "name": "phpspec\/prophecy",
                 "installed": "1.27.0",
@@ -35426,9 +35426,9 @@
                 "github_watchers": 14,
                 "github_forks": 39,
                 "github_open_issues": 3,
-                "download_total": 69964254,
-                "download_monthly": 2413268,
-                "download_daily": 74070,
+                "download_total": 70080017,
+                "download_monthly": 2271745,
+                "download_daily": 28654,
                 "favers": 197,
                 "name": "phpspec\/prophecy-phpunit",
                 "installed": "2.5.0",
@@ -35436,50 +35436,50 @@
                 "status": "latest"
             },
             "phpunit\/php-code-coverage": {
-                "latest": "14.7.0",
+                "latest": "14.7.2",
                 "license": [
                     "BSD-3-Clause"
                 ],
                 "homepage": "https:\/\/github.com\/sebastianbergmann\/php-code-coverage",
                 "description": "Library that provides collection, processing, and rendering functionality for PHP code coverage information.",
-                "time": "2026-12-22T12:25:22+00:00",
-                "zip": "https:\/\/api.github.com\/repos\/sebastianbergmann\/php-code-coverage\/zipball\/230cfdb723b368f9447e52d923ca5b87d5b8540e",
+                "time": "2026-12-25T11:13:58+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/sebastianbergmann\/php-code-coverage\/zipball\/022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1",
                 "compare": true,
                 "type": "library",
-                "github_stars": 8918,
+                "github_stars": 8919,
                 "github_watchers": 50,
                 "github_forks": 387,
                 "github_open_issues": 2,
-                "download_total": 1083263707,
-                "download_monthly": 39502679,
-                "download_daily": 1308426,
-                "favers": 8962,
+                "download_total": 1086599186,
+                "download_monthly": 38728770,
+                "download_daily": 741412,
+                "favers": 8963,
                 "name": "phpunit\/php-code-coverage",
-                "installed": "12.5.10",
+                "installed": "12.5.11",
                 "required": "^12.5 || ^13.0",
                 "status": "outdated"
             },
             "phpunit\/phpunit": {
-                "latest": "13.5.5",
+                "latest": "13.5.6",
                 "license": [
                     "BSD-3-Clause"
                 ],
                 "homepage": "https:\/\/phpunit.de\/",
                 "description": "The PHP Unit Testing framework.",
-                "time": "2026-12-22T13:21:38+00:00",
-                "zip": "https:\/\/api.github.com\/repos\/sebastianbergmann\/phpunit\/zipball\/a2cdcf8075540c754c30e74dfa1bb0d42713dca5",
+                "time": "2026-12-25T13:20:21+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/sebastianbergmann\/phpunit\/zipball\/cec4af361fc0d39ea676e0320d8a74806c2730f7",
                 "compare": true,
                 "type": "library",
                 "github_stars": 20070,
                 "github_watchers": 301,
                 "github_forks": 2208,
-                "github_open_issues": 16,
-                "download_total": 1105683151,
-                "download_monthly": 40803568,
-                "download_daily": 1460090,
+                "github_open_issues": 13,
+                "download_total": 1108308429,
+                "download_monthly": 39262124,
+                "download_daily": 832359,
                 "favers": 20588,
                 "name": "phpunit\/phpunit",
-                "installed": "12.5.50",
+                "installed": "12.5.51",
                 "required": "^12.5 || ^13.0",
                 "status": "outdated"
             },
@@ -35498,9 +35498,9 @@
                 "github_watchers": 11,
                 "github_forks": 7,
                 "github_open_issues": 0,
-                "download_total": 535410655,
-                "download_monthly": 42698349,
-                "download_daily": 1490039,
+                "download_total": 538253143,
+                "download_monthly": 41167601,
+                "download_daily": 925508,
                 "favers": 660,
                 "name": "psr\/clock",
                 "installed": "1.0.0",
@@ -35522,9 +35522,9 @@
                 "github_watchers": 24,
                 "github_forks": 54,
                 "github_open_issues": 6,
-                "download_total": 1240639315,
-                "download_monthly": 46813689,
-                "download_daily": 1674655,
+                "download_total": 1244066373,
+                "download_monthly": 45329755,
+                "download_daily": 1014075,
                 "favers": 10023,
                 "name": "psr\/container",
                 "installed": "2.0.2",
@@ -35546,9 +35546,9 @@
                 "github_watchers": 58,
                 "github_forks": 193,
                 "github_open_issues": 8,
-                "download_total": 1409244725,
-                "download_monthly": 47618558,
-                "download_daily": 1688858,
+                "download_total": 1412021637,
+                "download_monthly": 45474211,
+                "download_daily": 857936,
                 "favers": 10602,
                 "name": "psr\/log",
                 "installed": "3.0.2",
@@ -35570,9 +35570,9 @@
                 "github_watchers": 11,
                 "github_forks": 26,
                 "github_open_issues": 2,
-                "download_total": 4737475,
-                "download_monthly": 112247,
-                "download_daily": 2625,
+                "download_total": 4744004,
+                "download_monthly": 107833,
+                "download_daily": 2552,
                 "favers": 594,
                 "name": "pyrech\/composer-changelogs",
                 "installed": "2.3.0",
@@ -35590,14 +35590,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/rectorphp\/rector\/zipball\/f6376070f17ac83465b97651d9645b9860dbac0c",
                 "compare": true,
                 "type": "library",
-                "github_stars": 10531,
+                "github_stars": 10534,
                 "github_watchers": 89,
                 "github_forks": 746,
                 "github_open_issues": 0,
-                "download_total": 193729051,
-                "download_monthly": 13818717,
-                "download_daily": 479035,
-                "favers": 10557,
+                "download_total": 194536487,
+                "download_monthly": 13131177,
+                "download_daily": 248064,
+                "favers": 10560,
                 "name": "rector\/rector",
                 "installed": "2.9.7",
                 "required": "^2.6",
@@ -35618,9 +35618,9 @@
                 "github_watchers": 4,
                 "github_forks": 17,
                 "github_open_issues": 0,
-                "download_total": 3559757,
-                "download_monthly": 301710,
-                "download_daily": 8694,
+                "download_total": 3572051,
+                "download_monthly": 277037,
+                "download_daily": 4273,
                 "favers": 222,
                 "name": "rector\/swiss-knife",
                 "installed": "2.7.0",
@@ -35642,9 +35642,9 @@
                 "github_watchers": 3,
                 "github_forks": 9,
                 "github_open_issues": 4,
-                "download_total": 159006,
-                "download_monthly": 13269,
-                "download_daily": 363,
+                "download_total": 159156,
+                "download_monthly": 11084,
+                "download_daily": 44,
                 "favers": 23,
                 "name": "saggre\/phpdocumentor-markdown",
                 "installed": "1.0.0",
@@ -35662,14 +35662,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/sebastianbergmann\/diff\/zipball\/c5e302c86672a6b553d10100c558553583dc22de",
                 "compare": true,
                 "type": "library",
-                "github_stars": 7641,
+                "github_stars": 7642,
                 "github_watchers": 23,
                 "github_forks": 89,
-                "github_open_issues": 1,
-                "download_total": 1096577321,
-                "download_monthly": 40148334,
-                "download_daily": 1220707,
-                "favers": 7689,
+                "github_open_issues": 2,
+                "download_total": 1099847936,
+                "download_monthly": 39230648,
+                "download_daily": 744670,
+                "favers": 7690,
                 "name": "sebastian\/diff",
                 "installed": "7.0.2",
                 "required": "^7.0 || ^8.0",
@@ -35690,9 +35690,9 @@
                 "github_watchers": 4,
                 "github_forks": 15,
                 "github_open_issues": 20,
-                "download_total": 16053668,
-                "download_monthly": 1856650,
-                "download_daily": 58990,
+                "download_total": 16139159,
+                "download_monthly": 1715942,
+                "download_daily": 28919,
                 "favers": 644,
                 "name": "shipmonk\/composer-dependency-analyser",
                 "installed": "1.8.4",
@@ -35710,14 +35710,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/symfony\/config\/zipball\/cb973a5d1cd5d64f38694d019d73a1b18765ff1e",
                 "compare": true,
                 "type": "library",
-                "github_stars": 4273,
+                "github_stars": 4276,
                 "github_watchers": 9,
                 "github_forks": 44,
                 "github_open_issues": 0,
-                "download_total": 557484096,
-                "download_monthly": 19747732,
-                "download_daily": 643291,
-                "favers": 4301,
+                "download_total": 558637234,
+                "download_monthly": 18671169,
+                "download_daily": 330128,
+                "favers": 4304,
                 "name": "symfony\/config",
                 "installed": "7.4.27",
                 "required": "^7.4 || ^8.0",
@@ -35734,14 +35734,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/symfony\/console\/zipball\/a4d1531da6c392a76233dc52f6e3ab610f6dae20",
                 "compare": true,
                 "type": "library",
-                "github_stars": 9807,
+                "github_stars": 9808,
                 "github_watchers": 37,
                 "github_forks": 263,
                 "github_open_issues": 0,
-                "download_total": 1328105599,
-                "download_monthly": 47635112,
-                "download_daily": 1708608,
-                "favers": 9984,
+                "download_total": 1331242237,
+                "download_monthly": 45750439,
+                "download_daily": 973607,
+                "favers": 9985,
                 "name": "symfony\/console",
                 "installed": "7.4.27",
                 "required": "^7.4 || ^8.0",
@@ -35758,14 +35758,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/symfony\/filesystem\/zipball\/600ad97ef5c2c8eebc200f0e962b049b1a1df43a",
                 "compare": true,
                 "type": "library",
-                "github_stars": 4629,
+                "github_stars": 4630,
                 "github_watchers": 11,
                 "github_forks": 48,
                 "github_open_issues": 1,
-                "download_total": 851424607,
-                "download_monthly": 38258976,
-                "download_daily": 1288913,
-                "favers": 4685,
+                "download_total": 853796377,
+                "download_monthly": 36630706,
+                "download_daily": 703717,
+                "favers": 4686,
                 "name": "symfony\/filesystem",
                 "installed": "7.4.27",
                 "required": "^7.4 || ^8.0",
@@ -35786,9 +35786,9 @@
                 "github_watchers": 17,
                 "github_forks": 56,
                 "github_open_issues": 0,
-                "download_total": 1228661307,
-                "download_monthly": 46000843,
-                "download_daily": 1543062,
+                "download_total": 1231745288,
+                "download_monthly": 44230584,
+                "download_daily": 964037,
                 "favers": 8495,
                 "name": "symfony\/finder",
                 "installed": "7.4.27",
@@ -35806,14 +35806,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/symfony\/process\/zipball\/c21d3df8c98c303cfe0dc215979fd79a5ebda99d",
                 "compare": true,
                 "type": "library",
-                "github_stars": 7448,
+                "github_stars": 7449,
                 "github_watchers": 22,
                 "github_forks": 107,
                 "github_open_issues": 0,
-                "download_total": 1199613462,
-                "download_monthly": 45787149,
-                "download_daily": 1619459,
-                "favers": 7507,
+                "download_total": 1202317682,
+                "download_monthly": 43681292,
+                "download_daily": 920707,
+                "favers": 7508,
                 "name": "symfony\/process",
                 "installed": "7.4.27",
                 "required": "^7.4 || ^8.0",
@@ -35834,9 +35834,9 @@
                 "github_watchers": 17,
                 "github_forks": 103,
                 "github_open_issues": 0,
-                "download_total": 1069697048,
-                "download_monthly": 44085038,
-                "download_daily": 1539355,
+                "download_total": 1072749775,
+                "download_monthly": 42528266,
+                "download_daily": 932709,
                 "favers": 7556,
                 "name": "symfony\/var-dumper",
                 "installed": "7.4.26",
@@ -35858,9 +35858,9 @@
                 "github_watchers": 4,
                 "github_forks": 7,
                 "github_open_issues": 0,
-                "download_total": 504715403,
-                "download_monthly": 25181494,
-                "download_daily": 784107,
+                "download_total": 505890148,
+                "download_monthly": 23645932,
+                "download_daily": 412357,
                 "favers": 2099,
                 "name": "symfony\/var-exporter",
                 "installed": "7.4.27",
@@ -35878,14 +35878,14 @@
                 "zip": "https:\/\/api.github.com\/repos\/symfony\/yaml\/zipball\/0125834befd5ec35e087c7b4df9d4181a4837149",
                 "compare": true,
                 "type": "library",
-                "github_stars": 3834,
+                "github_stars": 3835,
                 "github_watchers": 24,
                 "github_forks": 132,
                 "github_open_issues": 0,
-                "download_total": 973246080,
-                "download_monthly": 38406979,
-                "download_daily": 1324229,
-                "favers": 3929,
+                "download_total": 975446278,
+                "download_monthly": 36621832,
+                "download_daily": 790223,
+                "favers": 3930,
                 "name": "symfony\/yaml",
                 "installed": "7.4.27",
                 "required": "^7.4 || ^8.0",
@@ -35906,9 +35906,9 @@
                 "github_watchers": 19,
                 "github_forks": 89,
                 "github_open_issues": 0,
-                "download_total": 44441091,
-                "download_monthly": 1632416,
-                "download_daily": 44289,
+                "download_total": 44518346,
+                "download_monthly": 1517284,
+                "download_daily": 30414,
                 "favers": 1657,
                 "name": "symplify\/easy-coding-standard",
                 "installed": "13.3.28",
@@ -35930,9 +35930,9 @@
                 "github_watchers": 30,
                 "github_forks": 173,
                 "github_open_issues": 35,
-                "download_total": 167645263,
-                "download_monthly": 11702176,
-                "download_daily": 398991,
+                "download_total": 168335043,
+                "download_monthly": 11103900,
+                "download_daily": 227860,
                 "favers": 2501,
                 "name": "thecodingmachine\/safe",
                 "installed": "3.5.0",
@@ -35954,9 +35954,9 @@
                 "github_watchers": 207,
                 "github_forks": 1301,
                 "github_open_issues": 60,
-                "download_total": 535031754,
-                "download_monthly": 17012894,
-                "download_daily": 553795,
+                "download_total": 535909210,
+                "download_monthly": 15965233,
+                "download_daily": 277109,
                 "favers": 8731,
                 "name": "twig\/twig",
                 "installed": "3.32.1",
@@ -35983,8 +35983,8 @@
             "phpro\/grumphp-shim": "2.27.2",
             "phpspec\/prophecy": "1.27.0",
             "phpspec\/prophecy-phpunit": "2.5.0",
-            "phpunit\/php-code-coverage": "12.5.10",
-            "phpunit\/phpunit": "12.5.50",
+            "phpunit\/php-code-coverage": "12.5.11",
+            "phpunit\/phpunit": "12.5.51",
             "psr\/clock": "1.0.0",
             "psr\/container": "2.0.2",
             "psr\/log": "3.0.2",
