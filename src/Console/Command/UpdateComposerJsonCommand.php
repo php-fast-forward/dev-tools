@@ -239,11 +239,16 @@ final class UpdateComposerJsonCommand extends Command
             $extra = [];
         }
 
-        $composerJsonData['extra'] = $this->managedConfigPathSynchronizer->synchronize(
+        $extra = $this->managedConfigPathSynchronizer->synchronize(
             $extra,
             \dirname($file),
             $this->fileLocator->locate('grumphp.yml', DevToolsPathResolver::getPackagePath())
         );
+        if ([] === $extra) {
+            unset($composerJsonData['extra']);
+        } else {
+            $composerJsonData['extra'] = $extra;
+        }
 
         return json_encode(
             $composerJsonData,
@@ -261,15 +266,15 @@ final class UpdateComposerJsonCommand extends Command
     private function getScripts(array $manifest): array
     {
         $package = 'fast-forward/dev-tools';
-        $binary = 'bin/dev-tools';
-        if ($package !== ($manifest['name'] ?? '')) {
-            $binary = isset($manifest['require-dev'][$package]) || isset($manifest['require'][$package])
-                ? 'vendor/bin/dev-tools'
-                : '.dev-tools/bin/dev-tools';
-        }
 
         return [
-            'dev-tools' => '@php ' . $binary,
+            'dev-tools' => match (true) {
+                $package === ($manifest['name'] ?? '') => '@php bin/dev-tools',
+                ! isset($manifest['require-dev'][$package]) && ! isset($manifest['require'][$package]) => '@php .dev-tools/bin/dev-tools',
+                // Composer prepends its configured bin directory to PATH for scripts.
+                isset($manifest['config']['bin-dir']) || isset($manifest['config']['vendor-dir']) => 'dev-tools',
+                default => '@php vendor/bin/dev-tools',
+            },
             'dev-tools:fix' => '@dev-tools --fix',
         ];
     }

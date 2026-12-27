@@ -149,6 +149,19 @@ final class UpdateComposerJsonCommandTest extends TestCase
                 'name' => 'fast-forward/dev-tools',
             ])['dev-tools'],
         );
+        foreach (['bin-dir', 'vendor-dir'] as $directory) {
+            self::assertSame(
+                'dev-tools',
+                $scripts->invoke($this->command, [
+                    'require' => [
+                        'fast-forward/dev-tools' => '2.4.1',
+                    ],
+                    'config' => [
+                        $directory => 'tools/qa',
+                    ],
+                ])['dev-tools'],
+            );
+        }
         self::assertSame(
             '@php .dev-tools/bin/dev-tools',
             $scripts->invoke($this->command, [
@@ -208,7 +221,7 @@ final class UpdateComposerJsonCommandTest extends TestCase
 
                 return '@php .dev-tools/bin/dev-tools' === $composerJson['scripts']['dev-tools']
                     && '@dev-tools --fix' === $composerJson['scripts']['dev-tools:fix']
-                    && ! isset($composerJson['extra']['grumphp']['config-default-path']);
+                    && ! isset($composerJson['extra']);
             }),
         )->shouldBeCalledOnce();
 

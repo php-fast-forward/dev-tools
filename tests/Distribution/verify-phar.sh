@@ -65,6 +65,8 @@ for launcher in "$fixture/extracted/bin/dev-tools" "$fixture"/extracted/vendor/b
 done
 "$fixture/extracted/vendor/bin/rector" --version
 "$fixture/extracted/vendor/bin/phpdoc" --version
+composer --working-dir="$fixture/extracted" --no-interaction normalize \
+    --dry-run --no-update-lock "$fixture/package/composer.json"
 cmp "$source_root/resources/docblock/.docheader" "$fixture/extracted/resources/docblock/.docheader"
 
 mkdir src

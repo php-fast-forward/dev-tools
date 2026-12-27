@@ -75,6 +75,7 @@ $manifest = [
         'platform' => $source['config']['platform'],
         'allow-plugins' => [
             'ergebnis/composer-normalize' => true,
+            '*' => false,
         ],
         'platform-check' => true,
     ],

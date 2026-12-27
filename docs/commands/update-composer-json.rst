@@ -14,6 +14,10 @@ dev-tools integration scripts and GrumPHP configuration:
 3. Removes deprecated DevTools-managed GrumPHP default-path metadata while
    preserving consumer-owned settings
 
+When a Composer consumer sets ``config.bin-dir`` or ``config.vendor-dir``, the
+managed script uses Composer's binary lookup. Synchronization omits empty
+``extra`` metadata to keep the lock file consistent with Composer Normalize.
+
 Usage
 -----
 

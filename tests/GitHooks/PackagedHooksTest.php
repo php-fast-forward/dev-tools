@@ -97,6 +97,7 @@ final class PackagedHooksTest extends TestCase
     {
         foreach (['pre-commit', 'commit-msg'] as $hook) {
             yield $hook . ' via Composer' => [$hook, true, 23, 'vendor/bin/dev-tools'];
+            yield $hook . ' via custom Composer bin-dir' => [$hook, true, 23, 'tools/qa bin/dev-tools'];
 
             foreach ([true, false] as $config) {
                 foreach ([0, 23] as $status) {
@@ -128,6 +129,15 @@ final class PackagedHooksTest extends TestCase
         string $runner
     ): void {
         $this->writeRunner($runner);
+        if ('tools/qa bin/dev-tools' === $runner) {
+            file_put_contents($this->project . '/composer.json', '{"config":{"bin-dir":"tools/qa bin"}}');
+            $this->filesystem->dumpFile($this->project . '/bin/composer', <<<'SH'
+                #!/bin/sh
+                test "$*" = '--no-plugins --no-scripts --no-interaction config bin-dir --absolute' || exit 77
+                printf '%s\n' "$PWD/tools/qa bin"
+                SH);
+            chmod($this->project . '/bin/composer', 0o755);
+        }
         if ($config) {
             file_put_contents($this->project . '/grumphp.yml', "grumphp: {}\n");
         }
@@ -334,7 +344,7 @@ final class PackagedHooksTest extends TestCase
         $sync->mustRun();
         foreach ($names as $name) {
             self::assertStringContainsString(
-                'vendor/bin/dev-tools hook:grumphp',
+                '"$bin_dir/dev-tools" hook:grumphp',
                 file_get_contents($directory . $name)
             );
             self::assertTrue(is_executable($directory . $name));
