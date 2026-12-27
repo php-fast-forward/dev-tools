@@ -28,6 +28,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
 use Symfony\Component\Filesystem\Path;
 
 use function Safe\json_decode;
@@ -177,7 +178,12 @@ final class SkillsCommand extends Command
             return [];
         }
 
-        $contents = $this->filesystem->readFile('skills.json');
+        try {
+            $contents = $this->filesystem->readFile('skills.json');
+        } catch (IOExceptionInterface) {
+            return [];
+        }
+
         if (! json_validate($contents)) {
             return [];
         }

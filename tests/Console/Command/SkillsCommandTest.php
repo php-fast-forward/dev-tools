@@ -43,6 +43,7 @@ use FastForward\DevTools\Tests\Container\UsesContainerFactory;
 use ReflectionMethod;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Filesystem\Exception\IOException;
 
 use function Safe\getcwd;
 
@@ -226,6 +227,26 @@ final class SkillsCommandTest extends TestCase
         $this->filesystem->readFile('skills.json')
             ->willReturn($contents);
         $this->synchronizer->synchronize($path, $path, '.agents/skills', $excluded)
+            ->willReturn(new SynchronizeResult())
+            ->shouldBeCalledOnce();
+
+        self::assertSame(SkillsCommand::SUCCESS, $this->invokeExecute());
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function executeStillSynchronizesPackagedSkillsWhenTheManifestCannotBeRead(): void
+    {
+        $path = getcwd() . '/.agents/skills';
+        $this->filesystem->exists($path)
+            ->willReturn(true);
+        $this->filesystem->exists('skills.json')
+            ->willReturn(true);
+        $this->filesystem->readFile('skills.json')
+            ->willThrow(new IOException('File is a directory.'));
+        $this->synchronizer->synchronize($path, $path, '.agents/skills', [])
             ->willReturn(new SynchronizeResult())
             ->shouldBeCalledOnce();
 
