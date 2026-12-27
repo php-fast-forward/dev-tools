@@ -19,4 +19,8 @@ declare(strict_types=1);
 
 use FastForward\DevTools\Config\ECSConfig;
 
+if (! class_exists(ECSConfig::class)) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 return ECSConfig::configure();

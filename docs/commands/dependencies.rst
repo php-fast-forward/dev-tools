@@ -20,8 +20,8 @@ Usage
 
 .. code-block:: bash
 
-   composer dependencies
-   composer dependencies [options]
+   vendor/bin/dev-tools dependencies
+   vendor/bin/dev-tools dependencies [options]
 
    composer deps
    vendor/bin/dev-tools dependencies [options]
@@ -81,43 +81,43 @@ Run dependency analysis:
 
 .. code-block:: bash
 
-   composer dependencies
+   vendor/bin/dev-tools dependencies
 
 Allow up to 10 outdated packages:
 
 .. code-block:: bash
 
-   composer dependencies --max-outdated=10
+   vendor/bin/dev-tools dependencies --max-outdated=10
 
 Report outdated packages without failing on their count:
 
 .. code-block:: bash
 
-   composer dependencies --max-outdated=-1
+   vendor/bin/dev-tools dependencies --max-outdated=-1
 
 Preview the upgrade workflow:
 
 .. code-block:: bash
 
-   composer dependencies --dev
+   vendor/bin/dev-tools dependencies --dev
 
 Dump all matched usages for one package:
 
 .. code-block:: bash
 
-   composer dependencies --dump-usage=symfony/console
+   vendor/bin/dev-tools dependencies --dump-usage=symfony/console
 
 Audit shadow dependencies:
 
 .. code-block:: bash
 
-   composer dependencies --show-shadow-dependencies
+   vendor/bin/dev-tools dependencies --show-shadow-dependencies
 
 Apply the upgrade workflow and then analyze dependencies:
 
 .. code-block:: bash
 
-   composer dependencies --upgrade --dev
+   vendor/bin/dev-tools dependencies --upgrade --dev
 
 Using the alias:
 
@@ -167,3 +167,11 @@ Behavior
 - Returns a non-zero exit code when missing, unused, misplaced, or too many
   outdated dependencies are found.
 - Both tools must be available in ``vendor/bin/``.
+
+Normalization runtime
+---------------------
+
+Composer Normalize executes as a plugin from the isolated runtime root against
+the consumer's absolute manifest path with ``--no-update-lock``. The consumer
+does not need that plugin installed. An explicitly requested dependency upgrade
+may still update its Composer lockfile; normalization itself does not.

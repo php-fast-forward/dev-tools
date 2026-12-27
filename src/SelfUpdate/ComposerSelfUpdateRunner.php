@@ -19,12 +19,14 @@ declare(strict_types=1);
 
 namespace FastForward\DevTools\SelfUpdate;
 
+use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Process\ProcessBuilderInterface;
 use FastForward\DevTools\Process\ProcessQueueInterface;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Updates DevTools through the active Composer executable.
+ * Updates DevTools through the package manager that owns its installation.
  */
 final readonly class ComposerSelfUpdateRunner implements SelfUpdateRunnerInterface
 {
@@ -49,6 +51,11 @@ final readonly class ComposerSelfUpdateRunner implements SelfUpdateRunnerInterfa
      */
     public function update(bool $global, OutputInterface $output): int
     {
+        if (\defined('FAST_FORWARD_DEV_TOOLS_PHAR')
+            && ! DevToolsPathResolver::isInstalledAsDependency(\dirname(\constant('FAST_FORWARD_DEV_TOOLS_PHAR'), 2))) {
+            return Command::FAILURE;
+        }
+
         $command = $global ? 'composer global update' : 'composer update';
         $label = $global ? 'Updating global DevTools installation' : 'Updating project DevTools installation';
 

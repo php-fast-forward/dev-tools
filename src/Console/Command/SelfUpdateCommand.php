@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace FastForward\DevTools\Console\Command;
 
 use FastForward\DevTools\Console\Command\Traits\LogsCommandResults;
+use FastForward\DevTools\Path\DevToolsPathResolver;
 use FastForward\DevTools\Reflection\ClassReflection;
 use FastForward\DevTools\SelfUpdate\SelfUpdateRunnerInterface;
 use FastForward\DevTools\SelfUpdate\SelfUpdateScopeResolverInterface;
@@ -95,6 +96,11 @@ final class SelfUpdateCommand extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if (\defined('FAST_FORWARD_DEV_TOOLS_PHAR')
+            && ! DevToolsPathResolver::isInstalledAsDependency(\dirname(\constant('FAST_FORWARD_DEV_TOOLS_PHAR'), 2))) {
+            return $this->failure('Install a verified replacement PHAR using scripts/phar/install.php.', $input);
+        }
+
         $global = $this->scopeResolver->isGlobalInstallation();
 
         $this->log('Updating DevTools installation...', $input, [

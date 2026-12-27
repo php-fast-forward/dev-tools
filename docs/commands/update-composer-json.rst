@@ -14,13 +14,17 @@ dev-tools integration scripts and GrumPHP configuration:
 3. Removes deprecated DevTools-managed GrumPHP default-path metadata while
    preserving consumer-owned settings
 
+When a Composer consumer sets ``config.bin-dir`` or ``config.vendor-dir``, the
+managed script uses Composer's binary lookup. Synchronization omits empty
+``extra`` metadata to keep the lock file consistent with Composer Normalize.
+
 Usage
 -----
 
 .. code-block:: bash
 
-   composer update-composer-json
-   composer dev-tools update-composer-json -- [options]
+   vendor/bin/dev-tools update-composer-json
+   vendor/bin/dev-tools update-composer-json [options]
    vendor/bin/dev-tools update-composer-json [options]
 
 Options
@@ -52,13 +56,13 @@ Update the default composer.json:
 
 .. code-block:: bash
 
-   composer dev-tools update-composer-json
+   vendor/bin/dev-tools update-composer-json
 
 Update a specific file:
 
 .. code-block:: bash
 
-   composer dev-tools update-composer-json --file=composer.json
+   vendor/bin/dev-tools update-composer-json --file=composer.json
 
 Behavior
 ---------

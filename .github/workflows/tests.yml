@@ -3,6 +3,16 @@ name: Run PHPUnit Tests
 on:
     workflow_call:
         inputs:
+            dev-tools-version:
+                description: Published isolated DevTools runtime version for consumer repositories.
+                required: false
+                type: string
+                default: ''
+            dev-tools-sha256:
+                description: Trusted SHA-256 of dist/dev-tools from the selected release.
+                required: false
+                type: string
+                default: ''
             min-coverage:
                 description: Minimum line coverage percentage enforced by dev-tools tests.
                 required: false
@@ -20,6 +30,16 @@ on:
                 default: false
     workflow_dispatch:
         inputs:
+            dev-tools-version:
+                description: Published isolated DevTools runtime version for consumer repositories.
+                required: false
+                type: string
+                default: ''
+            dev-tools-sha256:
+                description: Trusted SHA-256 of dist/dev-tools from the selected release.
+                required: false
+                type: string
+                default: ''
             min-coverage:
                 description: Minimum line coverage percentage enforced by dev-tools tests.
                 required: false
@@ -74,7 +94,7 @@ jobs:
               with:
                 persist-credentials: false
                 repository: php-fast-forward/dev-tools
-                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || 'main' }}
+                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
                 path: .dev-tools-actions
                 sparse-checkout: |
                   .github/actions
@@ -206,12 +226,14 @@ jobs:
               with:
                 persist-credentials: false
                 repository: php-fast-forward/dev-tools
-                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || 'main' }}
+                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
                 path: .dev-tools-actions
 
             - name: Setup PHP and install dependencies
               uses: ./.dev-tools-actions/.github/actions/php/setup-composer
               with:
+                dev-tools-version: ${{ inputs.dev-tools-version }}
+                dev-tools-sha256: ${{ inputs.dev-tools-sha256 }}
                 php-version: ${{ matrix.php-version }}
                 extensions: pcov, pcntl
                 coverage: pcov
@@ -253,12 +275,14 @@ jobs:
               with:
                 persist-credentials: false
                 repository: php-fast-forward/dev-tools
-                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || 'main' }}
+                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
                 path: .dev-tools-actions
 
             - name: Setup PHP and install dependencies
               uses: ./.dev-tools-actions/.github/actions/php/setup-composer
               with:
+                dev-tools-version: ${{ inputs.dev-tools-version }}
+                dev-tools-sha256: ${{ inputs.dev-tools-sha256 }}
                 php-version: ${{ needs.resolve_php.outputs.php-version }}
                 root-version: ${{ env.TESTS_ROOT_VERSION }}
                 install-options: --prefer-dist --no-progress --no-interaction --no-plugins --no-scripts
@@ -298,7 +322,7 @@ jobs:
               with:
                 persist-credentials: false
                 repository: php-fast-forward/dev-tools
-                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || 'main' }}
+                ref: ${{ github.repository == 'php-fast-forward/dev-tools' && (github.event_name == 'pull_request_target' && github.event.pull_request.base.sha || github.sha) || format('refs/tags/v{0}', inputs.dev-tools-version) }}
                 path: .dev-tools-actions
                 sparse-checkout: |
                   .github/actions

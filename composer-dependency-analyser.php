@@ -19,4 +19,8 @@ declare(strict_types=1);
 
 use FastForward\DevTools\Config\ComposerDependencyAnalyserConfig;
 
+if (! class_exists(ComposerDependencyAnalyserConfig::class)) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 return ComposerDependencyAnalyserConfig::configure();

@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace FastForward\DevTools\Config;
 
-use Composer\InstalledVersions;
 use Ergebnis\Rector\Rules\Faker\GeneratorPropertyFetchToMethodCallRector;
 use FastForward\DevTools\Rector\AddMissingMethodPhpDocRector;
 use FastForward\DevTools\Rector\RemoveEmptyDocBlockRector;
@@ -30,6 +29,7 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveMixedDocblockOverruledByNativeTypeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\Set\ValueObject\SetList;
+
 use function Safe\getcwd;
 
 /**
@@ -131,20 +131,26 @@ final class RectorConfig
     }
 
     /**
-     * Applies the optional Safe migration callback when the package is installed.
+     * Applies the consumer's Safe migration only for a production dependency.
      *
      * @param RectorConfigInterface $rectorConfig
      */
     public static function applySafeMigrationSet(RectorConfigInterface $rectorConfig): void
     {
-        if (! InstalledVersions::isInstalled('thecodingmachine/safe', false)) {
+        // InstalledVersions also sees the PHAR's dependencies, which consumer code cannot use.
+        $manifest = WorkingProjectPathResolver::getProjectPath('vendor/composer/installed.php');
+        if (! is_file($manifest)) {
             return;
         }
 
-        $packageLocation = InstalledVersions::getInstallPath('thecodingmachine/safe');
-        $safeRectorMigrateFile = $packageLocation . '/rector-migrate.php';
+        $installed = require $manifest;
+        $safe = $installed['versions']['thecodingmachine/safe'] ?? [];
+        if (false !== ($safe['dev_requirement'] ?? null) || ! \is_string($safe['install_path'] ?? null)) {
+            return;
+        }
 
-        if (! file_exists($safeRectorMigrateFile)) {
+        $safeRectorMigrateFile = $safe['install_path'] . '/rector-migrate.php';
+        if (! is_file($safeRectorMigrateFile)) {
             return;
         }
 

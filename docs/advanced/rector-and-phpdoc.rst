@@ -39,8 +39,10 @@ Other Packaged Rector Behavior
 ------------------------------
 
 The default ``rector.php`` also loads shared Rector sets, imports names,
-removes unused imports, skips generated directories, and enables Safe migration
-rules when ``thecodingmachine/safe`` is installed.
+removes unused imports, and skips generated directories. Safe migration rules
+run only when the consumer's Composer installation includes
+``thecodingmachine/safe`` as a production dependency. This keeps refactored
+code runnable without DevTools or development dependencies.
 
 Why ``.docheader`` Appears Automatically
 ----------------------------------------

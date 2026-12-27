@@ -54,6 +54,7 @@ use Symplify\CodingStandard\Fixer\Spacing\StandaloneLinePromotedPropertyFixer;
 use Symplify\CodingStandard\Fixer\Strict\BlankLineAfterStrictTypesFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig as ECSConfigInterface;
 use Symplify\EasyCodingStandard\Configuration\ECSConfigBuilder;
+
 use function Safe\getcwd;
 
 /**
@@ -119,6 +120,7 @@ final class ECSConfig
 
     /**
      * @var list<class-string> successors of ECS's bundled malformed PHPDoc-tag fixer
+     *
      * @see https://github.com/ecsphp/ecs-src/pull/334
      */
     private const array PHPDOC_TAG_FIXERS = [
@@ -248,6 +250,8 @@ final class ECSConfig
     }
 
     /**
+     * @param ECSConfigInterface $config
+     *
      * @return list<class-string>
      */
     private static function phpdocTagFixers(ECSConfigInterface $config): array

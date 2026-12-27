@@ -28,18 +28,30 @@ elif [ -f "${DEVTOOLS_GRUMPHP_CONFIG}" ]; then
 fi
 
 # Run GrumPHP
-if [ -x "vendor/bin/grumphp" ]; then
-  GRUMPHP_COMMAND='vendor/bin/grumphp'
-elif [ -x "vendor/bin/grumphp.phar" ]; then
-  GRUMPHP_COMMAND='vendor/bin/grumphp.phar'
-else
-  GRUMPHP_COMMAND='grumphp'
-fi
-
-if [ -n "${GRUMPHP_COMMAND}" ]; then
-  if [ -n "${GRUMPHP_CONFIG_FILE}" ]; then
-    printf "%s\n" "${DIFF}" | exec "${GRUMPHP_COMMAND}" '--config' "${GRUMPHP_CONFIG_FILE}" 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
-  else
-    printf "%s\n" "${DIFF}" | exec "${GRUMPHP_COMMAND}" 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
+run_grumphp() {
+  bin_dir=vendor/bin
+  if [ -f composer.json ] && [ ! -x vendor/bin/dev-tools ] &&
+     configured=$(composer --no-plugins --no-scripts --no-interaction config bin-dir --absolute </dev/null 2>/dev/null) &&
+     [ -n "$configured" ]; then
+    bin_dir=$configured
   fi
+
+  if [ -x "$bin_dir/grumphp" ]; then
+    "$bin_dir/grumphp" "$@"
+  elif [ -x "$bin_dir/grumphp.phar" ]; then
+    "$bin_dir/grumphp.phar" "$@"
+  elif [ -x "./.dev-tools/bin/dev-tools" ]; then
+    ./.dev-tools/bin/dev-tools hook:grumphp "$@"
+  elif [ -x "$bin_dir/dev-tools" ]; then
+    "$bin_dir/dev-tools" hook:grumphp "$@"
+  else
+    printf '%s\n' "DevTools hooks require a project-local GrumPHP binary or the verified DevTools PHAR at .dev-tools/bin/dev-tools or $bin_dir/dev-tools." >&2
+    return 1
+  fi
+}
+
+if [ -n "${GRUMPHP_CONFIG_FILE}" ]; then
+  printf "%s\n" "${DIFF}" | run_grumphp '--config' "${GRUMPHP_CONFIG_FILE}" 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
+else
+  printf "%s\n" "${DIFF}" | run_grumphp 'git:commit-msg' "--git-user=$GIT_USER" "--git-email=$GIT_EMAIL" "$COMMIT_MSG_FILE"
 fi

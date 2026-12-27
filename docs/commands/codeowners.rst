@@ -17,8 +17,8 @@ Usage
 
 .. code-block:: bash
 
-   composer codeowners
-   composer codeowners [options]
+   vendor/bin/dev-tools codeowners
+   vendor/bin/dev-tools codeowners [options]
 
 Options
 -------
@@ -54,25 +54,25 @@ Generate CODEOWNERS from the current repository metadata:
 
 .. code-block:: bash
 
-   composer codeowners
+   vendor/bin/dev-tools codeowners
 
 Preview drift without writing:
 
 .. code-block:: bash
 
-   composer codeowners --dry-run
+   vendor/bin/dev-tools codeowners --dry-run
 
 Fail in CI when CODEOWNERS needs an update:
 
 .. code-block:: bash
 
-   composer codeowners --check
+   vendor/bin/dev-tools codeowners --check
 
 Prompt for explicit owners when metadata is incomplete:
 
 .. code-block:: bash
 
-   composer codeowners --interactive
+   vendor/bin/dev-tools codeowners --interactive
 
 Behavior
 --------

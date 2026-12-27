@@ -44,10 +44,10 @@ Common Examples
 
 .. code-block:: bash
 
-   composer docs
+   vendor/bin/dev-tools docs
    vendor/bin/dev-tools docs --source=docs --target=.dev-tools
-   composer wiki
-   composer reports
+   vendor/bin/dev-tools wiki
+   vendor/bin/dev-tools reports
 
 What Each Command Is For
 ------------------------

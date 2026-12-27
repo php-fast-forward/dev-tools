@@ -14,10 +14,10 @@ Usage
 
 .. code-block:: bash
 
-   composer refactor
-   composer refactor --fix
-   composer dev-tools:fix refactor
-   composer dev-tools refactor -- [options]
+   vendor/bin/dev-tools refactor
+   vendor/bin/dev-tools refactor --fix
+   vendor/bin/dev-tools standards --fix refactor
+   vendor/bin/dev-tools refactor [options]
    vendor/bin/dev-tools refactor [options]
 
 Options
@@ -47,13 +47,13 @@ Run Rector in dry-run mode:
 
 .. code-block:: bash
 
-   composer refactor
+   vendor/bin/dev-tools refactor
 
 Apply fixes automatically:
 
 .. code-block:: bash
 
-   composer refactor --fix
+   vendor/bin/dev-tools refactor --fix
 
 Exit Codes
 ---------

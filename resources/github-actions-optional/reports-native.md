@@ -4,7 +4,7 @@ Use this optional wrapper only when the consumer's Pages settings use GitHub Act
 
 Copy `reports-native.yml` into the consumer as `.github/workflows/reports.yml`. Review existing triggers before replacing a customized workflow. The wrapper builds PR artifacts, and deploys only `refs/heads/main`; it does not implement preview publication or cleanup schedules. It is intentionally outside automatic `dev-tools:sync` resources.
 
-This wrapper requires the consumer to install `fast-forward/dev-tools` locally through its own Composer manifest. It verifies the template under that consumer's vendor directory; it is not a projectless fallback-runtime wrapper. The ten audited native Pages consumers satisfy this precondition.
+Before adopting this wrapper, verify that the pinned DevTools release exists and set `DEV_TOOLS_SHA256` to the trusted SHA-256 of that release's `dist/dev-tools`. The workflow verifies and runs the PHAR independently of the consumer's Composer dependencies. It selects the installed consumer template when present and uses the bundled template otherwise.
 
 The caller's `contents: read`, `pages: write` and `id-token: write` values are ceilings. The build job overrides them to read-only; the checkout-free deployment job alone receives Pages/OIDC writes. Package installation skips plugins and scripts. The official phpDocumentor shim is installed in a separate temporary Composer project allowing only that plugin, verifies the PHAR signature, and exposes the generated binary under the consumer's vendor/bin. The consumer's plugin allowlist is preserved.
 

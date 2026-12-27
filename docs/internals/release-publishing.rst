@@ -28,9 +28,8 @@ configuration plus the owner-approved ``name: Fast Forward Changelog`` and
 ``publish: true`` and ``version-pr-title`` overrides: ``main``,
 historical source ``tags``, feedback ``always`` and release preparation enabled. The external
 defaults provide the Ubuntu runner and GitHub token. Local Changelog execution
-uses the latest published CLI through CPX and PHP 8.5, without changing the consumer PHP 8.3
-requirement. The workflow uses Docker on Linux with Bash and Git instead of the
-consumer Composer environment. Read :doc:`../usage/github-actions` for caller
+uses the verified executable from an exact release. The external workflow
+provisions its own tooling on the runner. Read :doc:`../usage/github-actions` for caller
 contracts and :doc:`../commands/changelog` for local commands. The Changelog
 status and independent repository tests must be inspected on the exact version
 PR head; successful changelog validation does not prove that other CI ran.
@@ -43,7 +42,7 @@ Run the project gate against the reviewed candidate:
 .. code-block:: bash
 
    composer install
-   composer dev-tools
+   vendor/bin/dev-tools standards
 
 When guides or generated output change, inspect reports and wiki artifacts as
 well. Test history-writing Changelog commands only in disposable checkouts,
@@ -69,7 +68,7 @@ and integrated. Extract each version with the external ``notes`` command:
 
 .. code-block:: bash
 
-   cpx --skip-local fast-forward/changelog notes <version> --no-interaction
+   changelog notes <version> --no-interaction
 
 A GitHub Release body contains that version's notes, preserving Markdown and
 links. Verify reference-style links in isolation and include only definitions

@@ -17,10 +17,10 @@ Usage
 
 .. code-block:: bash
 
-   composer docs
-   composer dev-tools docs
-   composer docs [options]
-   composer dev-tools docs -- [options]
+   vendor/bin/dev-tools docs
+   vendor/bin/dev-tools docs
+   vendor/bin/dev-tools docs [options]
+   vendor/bin/dev-tools docs [options]
    vendor/bin/dev-tools docs [options]
 
 Options
@@ -67,25 +67,25 @@ Generate docs with defaults:
 
 .. code-block:: bash
 
-   composer docs
+   vendor/bin/dev-tools docs
 
 Generate to custom directory:
 
 .. code-block:: bash
 
-   composer docs --target=dist/docs
+   vendor/bin/dev-tools docs --target=dist/docs
 
 Use custom source:
 
 .. code-block:: bash
 
-   composer docs --source=docs/user-guide
+   vendor/bin/dev-tools docs --source=docs/user-guide
 
 Generate without cache:
 
 .. code-block:: bash
 
-   composer docs --no-cache
+   vendor/bin/dev-tools docs --no-cache
 
 Exit Codes
 ---------

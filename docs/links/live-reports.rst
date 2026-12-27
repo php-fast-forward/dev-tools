@@ -14,5 +14,5 @@ If you need the same artifacts locally, run:
 
 .. code-block:: bash
 
-   composer dev-tools reports
-   composer dev-tools wiki
+   vendor/bin/dev-tools reports
+   vendor/bin/dev-tools wiki

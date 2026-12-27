@@ -14,9 +14,9 @@ Usage
 
 .. code-block:: bash
 
-   composer license
-   composer license [options]
-   composer dev-tools license -- [options]
+   vendor/bin/dev-tools license
+   vendor/bin/dev-tools license [options]
+   vendor/bin/dev-tools license [options]
    vendor/bin/dev-tools license [options]
 
 Options
@@ -48,13 +48,13 @@ Generate LICENSE file:
 
 .. code-block:: bash
 
-   composer license
+   vendor/bin/dev-tools license
 
 Generate to custom path:
 
 .. code-block:: bash
 
-   composer license --target=LICENCE
+   vendor/bin/dev-tools license --target=LICENCE
 
 Exit Codes
 ---------
