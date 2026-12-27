@@ -91,17 +91,20 @@ final class PackagedHooksTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{string, bool, int}>
+     * @return iterable<string, array{string, bool, int, string}>
      */
     public static function hookExecutions(): iterable
     {
         foreach (['pre-commit', 'commit-msg'] as $hook) {
+            yield $hook . ' via Composer' => [$hook, true, 23, 'vendor/bin/dev-tools'];
+
             foreach ([true, false] as $config) {
                 foreach ([0, 23] as $status) {
                     yield $hook . ($config ? ' with config ' : ' without config ') . $status => [
                         $hook,
                         $config,
                         $status,
+                        '.dev-tools/bin/dev-tools',
                     ];
                 }
             }
@@ -112,6 +115,7 @@ final class PackagedHooksTest extends TestCase
      * @param string $hook
      * @param bool $config
      * @param int $status
+     * @param string $runner
      *
      * @return void
      */
@@ -120,9 +124,10 @@ final class PackagedHooksTest extends TestCase
     public function packagedHookWillInvokeSelectedPharOnceWithArgumentsDiffAndOriginalExitStatus(
         string $hook,
         bool $config,
-        int $status
+        int $status,
+        string $runner
     ): void {
-        $this->writeRunner('.dev-tools/bin/dev-tools');
+        $this->writeRunner($runner);
         if ($config) {
             file_put_contents($this->project . '/grumphp.yml', "grumphp: {}\n");
         }
@@ -312,10 +317,38 @@ final class PackagedHooksTest extends TestCase
      * @return void
      */
     #[Test]
+    public function synchronizationWillUpgradeOnlyExactComposerHooks(): void
+    {
+        $names = ['pre-commit', 'commit-msg'];
+        $directory = $this->project . '/.git/hooks/';
+        $sync = new Process(
+            [\PHP_BINARY, \dirname(__DIR__, 2) . '/bin/dev-tools', 'git-hooks'],
+            $this->project,
+            self::ISOLATED_GIT_ENVIRONMENT,
+        );
+        foreach ($names as $name) {
+            $contents = file_get_contents(__DIR__ . '/../Fixtures/GitHooks/' . $name . '.composer');
+            file_put_contents($directory . $name, $contents);
+        }
+
+        $sync->mustRun();
+        foreach ($names as $name) {
+            self::assertStringContainsString(
+                'vendor/bin/dev-tools hook:grumphp',
+                file_get_contents($directory . $name)
+            );
+            self::assertTrue(is_executable($directory . $name));
+        }
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function synchronizationWillPreserveAnUnknownHookAndInstallTheMissingHook(): void
     {
         $unknownHook = $this->project . '/.git/hooks/pre-commit';
-        $unknownContents = "#!/bin/sh\nexit 73\n";
+        $unknownContents = file_get_contents(__DIR__ . '/../Fixtures/GitHooks/pre-commit.composer') . "exit 73\n";
         file_put_contents($unknownHook, $unknownContents);
         chmod($unknownHook, 0o700);
         $managedHook = $this->project . '/.git/hooks/commit-msg';

@@ -40,7 +40,17 @@
     ],
     "require": {
         "php": "^8.3",
+        "ext-date": "*",
+        "ext-dom": "*",
+        "ext-filter": "*",
+        "ext-hash": "*",
+        "ext-iconv": "*",
+        "ext-json": "*",
+        "ext-libxml": "*",
         "ext-phar": "*",
+        "ext-reflection": "*",
+        "ext-tokenizer": "*",
+        "ext-xmlwriter": "*",
         "ext-zlib": "*"
     },
     "require-dev": {
@@ -172,7 +182,8 @@
                 "symplify/easy-coding-standard",
                 "thecodingmachine/safe",
                 "twig/twig"
-            ]
+            ],
+            "version": "2.0.0"
         },
         "skills": {
             "source": "resources/skills"

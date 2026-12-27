@@ -33,8 +33,9 @@ from the consumer root:
    php /path/to/install.php /path/to/dist/dev-tools "$DEV_TOOLS_SHA256" "$DEV_TOOLS_VERSION"
    .dev-tools/bin/dev-tools tests
 
-The trusted digest identifies the exact release bytes. Setup checks that digest
-and verifies PHP runtime compatibility before replacing the selected executable. Execution uses the installed copy offline.
+The trusted digest identifies the exact release bytes. Setup checks the digest,
+the embedded version and PHP runtime compatibility before replacing the selected
+executable. Execution uses the installed copy offline.
 For rollback, run the same installer with the previous verified artifact,
 version and digest. Keep that artifact and provenance when upgrading.
 

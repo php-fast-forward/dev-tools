@@ -35,8 +35,10 @@ run_grumphp() {
     vendor/bin/grumphp.phar "$@"
   elif [ -x "./.dev-tools/bin/dev-tools" ]; then
     ./.dev-tools/bin/dev-tools hook:grumphp "$@"
+  elif [ -x "vendor/bin/dev-tools" ]; then
+    vendor/bin/dev-tools hook:grumphp "$@"
   else
-    printf '%s\n' 'DevTools hooks require a project-local GrumPHP binary or the verified DevTools PHAR at .dev-tools/bin/dev-tools.' >&2
+    printf '%s\n' 'DevTools hooks require a project-local GrumPHP binary or the verified DevTools PHAR at .dev-tools/bin/dev-tools or vendor/bin/dev-tools.' >&2
     return 1
   fi
 }

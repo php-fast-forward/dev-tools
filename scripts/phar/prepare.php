@@ -58,7 +58,7 @@ foreach ($source['extra']['phar']['runtime-packages'] as $name) {
 $manifest = [
     'name' => $source['name'],
     'license' => $source['license'],
-    'version' => $source['version'] ?? 'dev-main',
+    'version' => $source['extra']['phar']['version'],
     'require' => $require,
     'autoload' => [
         'psr-4' => [

@@ -65,13 +65,21 @@ try {
             throw new RuntimeException('The staged PHAR failed verification.');
         }
         $process = proc_open(
-            [\PHP_BINARY, $staged, '--version', '--no-interaction', '--no-ansi'],
-            [\STDIN, \STDOUT, \STDERR],
+            [\PHP_BINARY, $staged, 'runtime', '--json', '--no-interaction', '--no-ansi'],
+            [\STDIN, ['pipe', 'w'], \STDERR],
             $pipes,
             $project,
         );
-        if (! \is_resource($process) || 0 !== proc_close($process)) {
+        if (! \is_resource($process)) {
+            throw new RuntimeException('Could not start the staged PHAR.');
+        }
+        $metadata = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        if (0 !== proc_close($process)) {
             throw new RuntimeException('The staged PHAR is incompatible with this PHP runtime.');
+        }
+        if ((json_decode($metadata, true, flags: \JSON_THROW_ON_ERROR)['version'] ?? null) !== $version) {
+            throw new RuntimeException('The staged PHAR does not match the requested version.');
         }
         if ((! is_file($target) || hash_file('sha256', $target) !== $digest || ! is_executable($target))
             && ! rename($staged, $target)) {

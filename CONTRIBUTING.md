@@ -71,7 +71,10 @@ helpers that already exist in this repository:
 Install the locked development dependencies and use Box to build the executable
 from a clean staging tree. The staging manifest selects exact package records
 from `composer.lock` using `extra.phar.runtime-packages`. Box and the root
-development dependencies are build-time inputs.
+development dependencies are build-time inputs. Set `extra.phar.version` in
+`composer.json` to the exact release being prepared. Keep that value aligned
+with the consumer workflow pins and the version in the distribution smoke test.
+The standalone installer rejects artifacts reporting a different version.
 
 ```bash
 work_dir=$(mktemp -d)

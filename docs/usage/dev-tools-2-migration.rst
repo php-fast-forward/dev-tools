@@ -49,8 +49,9 @@ Version 2 contract
   installations, select verified bytes through explicit setup.
 * Composer Normalize runs as a plugin from the isolated runtime root against
   the absolute consumer manifest with ``--no-update-lock``.
-* Hooks prefer local GrumPHP, then the selected standalone PHAR; explicit sync copies
-  local ``grumphp.yml`` without persisting temporary runtime/cache paths.
+* Hooks prefer local GrumPHP, then the selected standalone PHAR, then
+  ``vendor/bin/dev-tools``. Explicit sync upgrades unmodified legacy Composer
+  hooks, preserves local edits and copies missing local ``grumphp.yml``.
 * LLM Skills replaces DevTools skill installation. ``skills`` and ``agents``
   commands and generic symlink synchronization are removed. Custom project
   role prompts remain repository-owned.

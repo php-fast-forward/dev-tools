@@ -50,7 +50,10 @@ final class SkillsDistributionTest extends TestCase
         self::assertArrayHasKey('llm/skills', $composer['suggest']);
         self::assertSame('library', $composer['type']);
         self::assertSame(['dist/dev-tools'], $composer['bin']);
-        self::assertSame(['php', 'ext-phar', 'ext-zlib'], array_keys($composer['require']));
+        self::assertSame([
+            'php', 'ext-date', 'ext-dom', 'ext-filter', 'ext-hash', 'ext-iconv', 'ext-json',
+            'ext-libxml', 'ext-phar', 'ext-reflection', 'ext-tokenizer', 'ext-xmlwriter', 'ext-zlib',
+        ], array_keys($composer['require']));
         self::assertArrayNotHasKey('autoload', $composer);
         self::assertArrayNotHasKey('class', $composer['extra']);
 

@@ -36,6 +36,15 @@ register_shutdown_function(static function () use ($runtime, &$keepRuntime): voi
 (new Phar(__FILE__))->extractTo($runtime);
 require $runtime . '/vendor/composer/platform_check.php';
 
+if ('\\' !== \DIRECTORY_SEPARATOR) {
+    foreach ([$runtime . '/bin/dev-tools', ...new FilesystemIterator($runtime . '/vendor/bin')] as $launcher) {
+        $launcher = (string) $launcher;
+        if (! chmod($launcher, 0o755)) {
+            throw new RuntimeException('Cannot mark the extracted launcher executable: ' . $launcher);
+        }
+    }
+}
+
 if ($extract) {
     $keepRuntime = true;
     exit(0);

@@ -99,9 +99,9 @@ targets are compared without replacement or permission changes.
 Runtime and durable configuration
 ---------------------------------
 
-Hooks prefer ``vendor/bin/grumphp`` or ``vendor/bin/grumphp.phar``; otherwise
-they use bundled GrumPHP from the verified standalone executable at
-``.dev-tools/bin/dev-tools``. Install one of those executors before activating
+Hooks prefer ``vendor/bin/grumphp`` or ``vendor/bin/grumphp.phar``. They next
+try bundled GrumPHP from the selected standalone ``.dev-tools/bin/dev-tools``,
+then the Composer binary ``vendor/bin/dev-tools``. Install one of those executors before activating
 the hooks. A missing executor fails with a diagnostic. Hooks run offline.
 Explicit ``dev-tools:sync`` copies a missing ``grumphp.yml`` into the consumer
 root. Local overrides remain authoritative; hooks do not persist temporary

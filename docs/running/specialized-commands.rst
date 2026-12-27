@@ -351,8 +351,8 @@ Important details:
   .gitignore;
 - it calls ``gitattributes`` to manage export-ignore rules in .gitattributes;
 - it copies a missing local ``grumphp.yml`` and refreshes hooks that prefer
-  local GrumPHP, otherwise the explicitly selected standalone PHAR. Temporary
-  runtime/cache paths are not stored in hooks;
+  local GrumPHP, then the explicitly selected standalone PHAR, then the Composer
+  DevTools binary. Temporary runtime/cache paths are not stored in hooks.
 
 ``gitattributes``
 ----------------

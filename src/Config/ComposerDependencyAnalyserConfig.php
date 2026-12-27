@@ -117,8 +117,11 @@ final class ComposerDependencyAnalyserConfig
      */
     public static function applyPackagedRepositoryIgnores(Configuration $configuration): Configuration
     {
-        // The compiled PHAR uses zlib internally to read its compressed entries.
-        $configuration->ignoreErrorsOnExtension('ext-zlib', [ErrorType::UNUSED_DEPENDENCY]);
+        // The bundled tools and PHAR compression need these extensions outside the scanned source.
+        $configuration->ignoreErrorsOnExtensions(
+            ['ext-dom', 'ext-filter', 'ext-iconv', 'ext-libxml', 'ext-tokenizer', 'ext-xmlwriter', 'ext-zlib'],
+            [ErrorType::UNUSED_DEPENDENCY],
+        );
 
         return $configuration;
     }
