@@ -2,7 +2,7 @@
 name: fast-forward-changelog
 description: Adopt Fast Forward Changelog's GitHub lifecycle, write and check independent fragments, review version PRs, and perform authorized release maintenance. Discover the selected release's documentation and CLI capabilities before choosing integration details.
 license: MIT
-compatibility: Requires access to the application repository and the selected release's documentation. Verify that release's runner or PHP requirements before execution. Local CLI examples use CPX; PHP integration uses the application's Composer installation. GitHub credentials are needed only for authorized remote operations.
+compatibility: Requires access to the application repository and the selected release's documentation. Verify that release's runner or PHP requirements before execution. Local CLI examples use the Composer-installed compiled binary; PHP service examples require a source development checkout. GitHub credentials are needed only for authorized remote operations.
 metadata:
   author: php-fast-forward
   source: original
@@ -28,14 +28,17 @@ approval.
 2. For new adoption or a requested update, discover the latest published stable
    release in the [official repository](https://github.com/php-fast-forward/changelog/releases).
    Confirm the complete release tag and its commit, exclude drafts/prereleases,
-   and respect any explicitly selected maintenance line. For CPX or PHP use,
+   and respect any explicitly selected maintenance line. For Composer or PHP use,
    confirm the same version is available on
    [Packagist](https://packagist.org/packages/fast-forward/changelog).
 3. Read that tag's README and relevant documentation, not `main` or an old copy
    of this skill. Before adding a workflow, inspect its
    `resources/workflows/changelog.yml`, companion README and the reusable workflow
    they reference. Copy the release's caller, review inputs/permissions and set
-   its product references to that verified full tag or immutable release commit;
+   its product references to the explicitly selected verified channel, full tag
+   or immutable release commit. For a channel such as `v0`, verify its current
+   published commit and retain the chosen channel rather than silently replacing
+   it with a SHA. A channel can advance after verification;
    do not retain an obsolete embedded pin blindly. After setting the final ref,
    inspect the reusable workflow at that exact ref and confirm its inputs,
    permissions and runner requirements before saving the application caller.
@@ -52,27 +55,31 @@ approval.
    release, without the tag's `v`. Discover commands and inspect their arguments:
 
    ```sh
-   cpx --skip-local "fast-forward/changelog:$CHANGELOG_VERSION" list --raw
-   cpx --skip-local "fast-forward/changelog:$CHANGELOG_VERSION" help add
-   cpx --skip-local "fast-forward/changelog:$CHANGELOG_VERSION" help check
+   composer require --dev "fast-forward/changelog:$CHANGELOG_VERSION"
+   vendor/bin/changelog list --raw
+   vendor/bin/changelog help add
+   vendor/bin/changelog help check
    ```
 
-   Use [CPX's official setup](https://github.com/laravel/cpx) when installation is
-   authorized; do not pin the executor in these commands. `--skip-local` selects
-   its separate tool installation. CPX may handle `--help` or `--version` itself,
-   so use `help <command>` for changelog help. An existing reviewed project binary
-   may be used directly instead. Confirm prerequisites from the chosen release.
+   Install only when authorized; preserve an existing reviewed project version.
+   Composer exposes the ready-built PHAR, without a consumer build. All runtime libraries
+   are embedded, leaving only PHP/extensions in the consumer graph. PHP service
+   classes require a source development installation. Confirm prerequisites from the chosen release.
 
-Installing this skill installs instructions, independently of the runtime. If
-the selected CLI offers skill installation/check/update operations, inspect
-their help and use only the supported operation and requested scope. Otherwise
-follow that release's skill-installation guide; do not invent a command.
+Installing this skill installs instructions, independently of the runtime. The
+project route uses `llm/skills` with the `php-fast-forward/changelog` GitHub source:
+`composer require --dev llm/skills`, `composer skills:init`, then
+`composer skills:add php-fast-forward/changelog`. Follow the selected release's
+skill guide for plugin approval, target and source settings. Version the manager's
+manifest/lock changes and `skills.json`; keep generated `.agents/` content ignored
+and excluded from archives. The approved plugin restores it on normal Composer
+installs when auto-sync and development dependencies are enabled.
+Do not add the Changelog runtime to the project just to obtain instructions.
 
-Native installation can record the source package version, commit and payload
-integrity. Compare an installed copy with the selected CLI through its documented
-check operation; do not confuse that local comparison with a latest-version
-lookup. Preserve NPX or other installer ownership and its lockfile rather than
-trying to adopt the copy or rewrite metadata into a merely similar JSON format.
+Preserve an existing installer's ownership. NPX and legacy native `skill:install`
+copies retain their own management procedures; a native receipt is not
+`skills.json` or an NPX lock. Inspect help before using version-specific commands,
+and do not replace another installer's files during an ordinary contribution.
 
 This procedure avoids a frozen API inventory. A breaking release can still
 change the lifecycle or these entrypoints: when documentation and capabilities
@@ -103,8 +110,8 @@ After help confirms these arguments, the CLI can create and validate that note
 from the application directory instead of writing the example manually:
 
 ```sh
-cpx --skip-local "fast-forward/changelog:$CHANGELOG_VERSION" add "Preserves meaningful Markdown spaces when parsing fragments." --category=fixed --no-interaction
-cpx --skip-local "fast-forward/changelog:$CHANGELOG_VERSION" check --no-interaction
+vendor/bin/changelog add "Preserves meaningful Markdown spaces when parsing fragments." --category=fixed --no-interaction
+vendor/bin/changelog check --no-interaction
 ```
 
 Verify that exactly one intended fragment was created and central history stayed
@@ -114,7 +121,7 @@ fetch the intended baseline under existing authority, then use its supported
 comparison option, for example:
 
 ```sh
-cpx --skip-local "fast-forward/changelog:$CHANGELOG_VERSION" check --since=origin/main --no-interaction
+vendor/bin/changelog check --since=origin/main --no-interaction
 ```
 
 That comparison requires committed contribution changes. A local uncommitted
@@ -140,6 +147,11 @@ malformed note and any enabled bot route. Inspect the generated version PR:
 planned version/impact, exact notes, central-history changes and only the accepted
 fragment deletions. Review again after its head changes. The workflow does not
 merge its own version PR.
+
+Prefer version-PR titles that identify the package and transition, for example
+`chore(release): fast-forward/container v1.10.0 → v1.10.1`. Inspect the selected
+workflow's title setting and supported placeholders; preserve an existing custom
+title. A literal Composer package label need not match the GitHub owner/name.
 
 For the selected release, verify how committed history and ancestral tags define
 the version baseline. The current lifecycle advances from the greatest stable
