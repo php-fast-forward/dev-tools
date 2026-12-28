@@ -3229,6 +3229,32 @@ terminal inspection.</li>
 
     </section>
 
+            <section class="section " id="changelog-ownership">
+            <h2>Changelog ownership</h2>
+
+            
+    <p>When the project&#039;s <code>skills.json</code>
+ selects <code>fast-forward-changelog</code>
+ from the
+GitHub donor <code>php-fast-forward/changelog</code>
+ for <code>.agents/skills</code>
+, DevTools
+leaves that entry to <code>llm/skills</code>
+. This also applies during automatic
+<code>dev-tools:sync</code>
+ and when the directory has not yet been created. Other
+packaged skills retain their normal link behavior.</p>
+
+            
+    <p>Existing links remain untouched. An older link to the DevTools bundle can
+still make the manager skip that destination. Before changing ownership,
+inspect the link and preserve the existing files outside skill discovery.
+After an authorized migration, run <code>composer skills:update --from=github</code>
+
+and verify the installed files against the selected donor.</p>
+
+    </section>
+
     </section>
 
                                     </div>

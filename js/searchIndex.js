@@ -1806,10 +1806,20 @@ Search.appendIndex(
             "summary": "Executes\u0020the\u0020skills\u0020synchronization\u0020workflow.",
             "url": "classes/FastForward-DevTools-Console-Command-SkillsCommand.html#method_execute"
         },                {
+            "fqsen": "\\FastForward\\DevTools\\Console\\Command\\SkillsCommand\u003A\u003AexternallyManagedSkills\u0028\u0029",
+            "name": "externallyManagedSkills",
+            "summary": "Leave\u0020the\u0020Changelog\u0020destination\u0020to\u0020llm\/skills\u0020even\u0020when\u0020DevTools\u0020runs\u0020first\u0020after\u0020Composer\u0020install.",
+            "url": "classes/FastForward-DevTools-Console-Command-SkillsCommand.html#method_externallyManagedSkills"
+        },                {
             "fqsen": "\\FastForward\\DevTools\\Console\\Command\\SkillsCommand\u003A\u003ASKILLS_DIRECTORY",
             "name": "SKILLS_DIRECTORY",
             "summary": "",
             "url": "classes/FastForward-DevTools-Console-Command-SkillsCommand.html#constant_SKILLS_DIRECTORY"
+        },                {
+            "fqsen": "\\FastForward\\DevTools\\Console\\Command\\SkillsCommand\u003A\u003ACHANGELOG_SKILL",
+            "name": "CHANGELOG_SKILL",
+            "summary": "",
+            "url": "classes/FastForward-DevTools-Console-Command-SkillsCommand.html#constant_CHANGELOG_SKILL"
         },                {
             "fqsen": "\\FastForward\\DevTools\\Console\\Command\\SkillsCommand\u003A\u003A\u0024synchronizer",
             "name": "synchronizer",
