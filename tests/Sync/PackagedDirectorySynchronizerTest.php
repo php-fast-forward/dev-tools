@@ -95,6 +95,38 @@ final class PackagedDirectorySynchronizerTest extends TestCase
      * @return void
      */
     #[Test]
+    public function synchronizeLeavesReservedEntriesUntouchedAndLinksOtherEntries(): void
+    {
+        $target = '/consumer/.agents/agents';
+        $package = '/package/.agents/agents';
+        $this->mockFinder(
+            $this->createEntry('reserved', $package . '/reserved'),
+            $this->createEntry('other', $package . '/other'),
+        );
+        $this->filesystem->exists($package)
+            ->willReturn(true);
+        $this->filesystem->exists($target)
+            ->willReturn(true);
+        $this->filesystem->exists($target . '/reserved')->shouldNotBeCalled();
+        $this->filesystem->remove($target . '/reserved')->shouldNotBeCalled();
+        $this->filesystem->exists($target . '/other')->willReturn(false);
+        $this->filesystem->getDirectory($target . '/other')->willReturn($target);
+        $this->filesystem->makePathRelative($package . '/other', $target)->willReturn(
+            '../../../package/.agents/agents/other/'
+        );
+        $this->filesystem->symlink('../../../package/.agents/agents/other/', $target . '/other')->shouldBeCalledOnce();
+
+        $result = $this->createSynchronizer()
+            ->synchronize($target, $package, '.agents/agents', ['reserved']);
+
+        self::assertSame(['other'], $result->getCreatedLinks());
+        self::assertSame([], $result->getRemovedBrokenLinks());
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function synchronizeWithMissingTargetDirWillCreateItAndCreateLinks(): void
     {
         $entryPath = '/package/.agents/agents/issue-editor';
