@@ -28,6 +28,10 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
+use Symfony\Component\Filesystem\Path;
+
+use function Safe\json_decode;
 
 /**
  * Synchronizes packaged Fast Forward skills into the consumer repository.
@@ -54,6 +58,8 @@ final class SkillsCommand extends Command
     use LogsCommandResults;
 
     private const string SKILLS_DIRECTORY = '.agents/skills';
+
+    private const string CHANGELOG_SKILL = 'fast-forward-changelog';
 
     /**
      * Initializes the command with an optional skills synchronizer instance.
@@ -131,7 +137,12 @@ final class SkillsCommand extends Command
             $this->log('Created .agents/skills directory.', $input);
         }
 
-        $result = $this->synchronizer->synchronize($skillsDir, $packageSkillsPath, self::SKILLS_DIRECTORY);
+        $result = $this->synchronizer->synchronize(
+            $skillsDir,
+            $packageSkillsPath,
+            self::SKILLS_DIRECTORY,
+            $this->externallyManagedSkills(),
+        );
 
         if ($result->failed()) {
             return $this->failure(
@@ -154,5 +165,49 @@ final class SkillsCommand extends Command
                 'directory_created' => $directoryCreated,
             ],
         );
+    }
+
+    /**
+     * Leave the Changelog destination to llm/skills even when DevTools runs first after Composer install.
+     *
+     * @return list<string> Packaged skills selected from the upstream GitHub donor for this target
+     */
+    private function externallyManagedSkills(): array
+    {
+        if (! $this->filesystem->exists('skills.json')) {
+            return [];
+        }
+
+        try {
+            $contents = $this->filesystem->readFile('skills.json');
+        } catch (IOExceptionInterface) {
+            return [];
+        }
+
+        if (! json_validate($contents)) {
+            return [];
+        }
+
+        $manifest = json_decode($contents, true);
+        $target = $manifest['target'] ?? self::SKILLS_DIRECTORY;
+        $sources = $manifest['sources'] ?? [];
+        if (! \is_string($target) || self::SKILLS_DIRECTORY !== Path::canonicalize($target) || ! \is_array($sources)) {
+            return [];
+        }
+
+        foreach ($sources as $source) {
+            if (($source['from'] ?? null) !== 'github'
+                || ($source['package'] ?? null) !== 'php-fast-forward/changelog'
+                || ! \in_array($source['host'] ?? 'github.com', ['github.com', 'https://github.com'], true)) {
+                continue;
+            }
+
+            $skills = $source['skills'] ?? [self::CHANGELOG_SKILL];
+            if (\is_array($skills) && \in_array(self::CHANGELOG_SKILL, $skills, true)) {
+                return [self::CHANGELOG_SKILL];
+            }
+        }
+
+        return [];
     }
 }

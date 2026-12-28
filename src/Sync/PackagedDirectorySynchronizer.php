@@ -48,11 +48,16 @@ final readonly class PackagedDirectorySynchronizer
      * @param string $targetDir Absolute path to the consumer directory to populate
      * @param string $packagePath Absolute path to the packaged directory to mirror
      * @param string $directoryLabel Human-readable directory label used in log messages
+     * @param list<string> $excludedEntries Names reserved for another manager, including absent or broken links
      *
      * @return SynchronizeResult Result containing counts of created, preserved, and removed links
      */
-    public function synchronize(string $targetDir, string $packagePath, string $directoryLabel): SynchronizeResult
-    {
+    public function synchronize(
+        string $targetDir,
+        string $packagePath,
+        string $directoryLabel,
+        array $excludedEntries = [],
+    ): SynchronizeResult {
         $result = new SynchronizeResult();
 
         if (! $this->filesystem->exists($packagePath)) {
@@ -74,6 +79,12 @@ final readonly class PackagedDirectorySynchronizer
 
         foreach ($finder as $packagedEntry) {
             $entryName = $packagedEntry->getFilename();
+            if (\in_array($entryName, $excludedEntries, true)) {
+                $this->logger->info('Skipped externally managed entry: ' . $entryName);
+
+                continue;
+            }
+
             $targetLink = Path::makeAbsolute($entryName, $targetDir);
             $sourcePath = $packagedEntry->getRealPath();
             $isDirectory = $packagedEntry->isDir();

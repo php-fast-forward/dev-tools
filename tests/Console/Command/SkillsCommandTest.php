@@ -31,6 +31,7 @@ use FastForward\DevTools\Environment\Environment as DevToolsEnvironment;
 use FastForward\DevTools\Environment\RuntimeEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\UsesTrait;
 use PHPUnit\Framework\TestCase;
@@ -42,6 +43,8 @@ use FastForward\DevTools\Tests\Container\UsesContainerFactory;
 use ReflectionMethod;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Filesystem\Exception\IOException;
+
 use function Safe\getcwd;
 
 #[UsesClass(ContainerFactory::class)]
@@ -88,6 +91,8 @@ final class SkillsCommandTest extends TestCase
         $this->output = $this->prophesize(OutputInterface::class);
         $this->filesystem->getAbsolutePath('.agents/skills')
             ->willReturn(getcwd() . '/.agents/skills');
+        $this->filesystem->exists('skills.json')
+            ->willReturn(false);
 
         $this->command = new SkillsCommand($this->synchronizer->reveal(), $this->filesystem->reveal());
     }
@@ -135,7 +140,7 @@ final class SkillsCommandTest extends TestCase
             ->willReturn(true, false);
         $this->filesystem->mkdir($skillsPath)
             ->shouldBeCalledOnce();
-        $this->synchronizer->synchronize($skillsPath, $skillsPath, '.agents/skills')
+        $this->synchronizer->synchronize($skillsPath, $skillsPath, '.agents/skills', [])
             ->willReturn($result)
             ->shouldBeCalledOnce();
         $this->logger->log('info', 'Starting skills synchronization...', [
@@ -172,7 +177,7 @@ final class SkillsCommandTest extends TestCase
 
         $this->filesystem->exists($skillsPath)
             ->willReturn(true, true);
-        $this->synchronizer->synchronize($skillsPath, $skillsPath, '.agents/skills')
+        $this->synchronizer->synchronize($skillsPath, $skillsPath, '.agents/skills', [])
             ->willReturn($result)
             ->shouldBeCalledOnce();
         $this->logger->log('info', 'Starting skills synchronization...', [
@@ -192,6 +197,60 @@ final class SkillsCommandTest extends TestCase
         )->shouldBeCalledOnce();
 
         self::assertSame(SkillsCommand::FAILURE, $this->invokeExecute());
+    }
+
+    /**
+     * @param list<string> $excluded
+     */
+    #[Test]
+    #[TestWith([
+        '{"sources":[{"from":"github","package":"php-fast-forward/changelog","ref":"^0.7.1"}]}',
+        ['fast-forward-changelog'],
+    ])]
+    #[TestWith([
+        '{"target":"./.agents/skills/","sources":[{"from":"dir"},{"from":"github","package":"php-fast-forward/changelog","skills":["fast-forward-changelog"]}]}',
+        ['fast-forward-changelog'],
+    ])]
+    #[TestWith(['{"target":"other","sources":[{"from":"github","package":"php-fast-forward/changelog"}]}', []])]
+    #[TestWith(['{"sources":[{"from":"github","package":"php-fast-forward/changelog","skills":[]}]}', []])]
+    #[TestWith(['{"sources":[{"from":"github","package":"php-fast-forward/changelog","host":"other.example"}]}', []])]
+    #[TestWith(['{"sources":[{"from":"github","package":"other/changelog"}]}', []])]
+    #[TestWith(['{"sources":[{"from":"gitlab","package":"php-fast-forward/changelog"}]}', []])]
+    #[TestWith(['{', []])]
+    public function executeReservesOnlyTheSelectedChangelogDestination(string $contents, array $excluded): void
+    {
+        $path = getcwd() . '/.agents/skills';
+        $this->filesystem->exists($path)
+            ->willReturn(true);
+        $this->filesystem->exists('skills.json')
+            ->willReturn(true);
+        $this->filesystem->readFile('skills.json')
+            ->willReturn($contents);
+        $this->synchronizer->synchronize($path, $path, '.agents/skills', $excluded)
+            ->willReturn(new SynchronizeResult())
+            ->shouldBeCalledOnce();
+
+        self::assertSame(SkillsCommand::SUCCESS, $this->invokeExecute());
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function executeStillSynchronizesPackagedSkillsWhenTheManifestCannotBeRead(): void
+    {
+        $path = getcwd() . '/.agents/skills';
+        $this->filesystem->exists($path)
+            ->willReturn(true);
+        $this->filesystem->exists('skills.json')
+            ->willReturn(true);
+        $this->filesystem->readFile('skills.json')
+            ->willThrow(new IOException('File is a directory.'));
+        $this->synchronizer->synchronize($path, $path, '.agents/skills', [])
+            ->willReturn(new SynchronizeResult())
+            ->shouldBeCalledOnce();
+
+        self::assertSame(SkillsCommand::SUCCESS, $this->invokeExecute());
     }
 
     /**

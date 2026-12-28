@@ -23,12 +23,17 @@ documented confirmation option. For a new caller, select the published release
 through that command's supported release option; its installer can pin `uses`
 to the verified commit and retain the version as a readable comment. Confirm
 both identities in the preview. Preserve the selected pin of an existing caller.
-The workflow and bundled skill may have separate
-provenance: a workflow ref does not change the executing CLI's instructions.
+The workflow and installed instructions have separate source selections: a
+workflow ref does not rewrite `skills.json` or upgrade an existing skill. The
+default project route manages the GitHub donor through llm/skills; keep another
+owner's copy under that owner's procedure.
 
 For manual setup, copy the caller into the application's `.github/workflows/`, review its events,
 inputs and effective permissions, then set its product references to the selected
-published complete tag or verified immutable release commit. Review older pins
+published complete tag, verified immutable release commit or explicitly selected
+verified channel, such as `v0`. Resolve a channel to its current commit and
+published full tag for contract inspection, while retaining the owner's selected
+channel in `uses`. Do not replace a requested channel with a SHA. Review older pins
 embedded in the copied caller. After replacing a pin, inspect the reusable
 workflow at the final selected ref and verify its actual inputs, permissions and
 runner requirements before saving the application caller.
@@ -47,7 +52,7 @@ Choose base and managed branches,
 fragment/history paths, historical sources and PR-reference policy consistently
 across enabled operations. For parallel maintenance, select a separate managed
 branch per release line and verify its actual planned version; a branch's name
-does not enforce a SemVer range. Use individual workflows or Docker actions only
+does not enforce a SemVer range. Use individual workflows or composite Actions only
 when their release-specific contracts suit the application's orchestration.
 
 Full tags identify concrete releases; an immutable commit pin also keeps execution
